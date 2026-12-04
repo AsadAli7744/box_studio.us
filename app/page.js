@@ -11,7 +11,7 @@ export async function generateMetadata() {
       seo.metaDescription ||
       'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
     path: '/',
-    image: absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp'),
+    image: absoluteSeoUrl('/images/home hero/wcb-home-image.jpg'),
   });
 }
 
@@ -21,7 +21,15 @@ export default function Page() {
       <link
         rel="preload"
         as="image"
-        href="/images/hcp-home/hero-fantasy-eyes.webp"
+        href="/images/home hero/wcb-home-image.jpg"
+        media="(min-width: 768px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/images/home hero/weccustomboxes-home-image.jpg"
+        media="(max-width: 767px)"
         fetchPriority="high"
       />
       <HomePage />

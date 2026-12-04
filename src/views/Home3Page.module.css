@@ -1,0 +1,419 @@
+.home {
+  overflow: hidden;
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  background: var(--theme-bg);
+  color: var(--theme-ink-strong);
+}
+
+.home h1,
+.home h2,
+.home h3,
+.home p {
+  margin-top: 0;
+}
+
+/* ── Hero: copy + sliding packaging columns ── */
+.heroSection {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 70% 80% at 85% 40%, rgba(251, 198, 141, 0.45), transparent 60%),
+    linear-gradient(135deg, #faf7f2 0%, #f3eee6 48%, #efe8dc 100%);
+  overflow: hidden;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: min(1240px, calc(100% - 3rem));
+  min-height: clamp(420px, 62vh, 560px);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+}
+
+.heroBrand {
+  margin: 0 0 0.85rem;
+  color: var(--theme-primary);
+  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.heroCopy h1 {
+  margin: 0 0 1rem;
+  color: var(--theme-ink-strong);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.heroLead {
+  margin: 0 0 1.5rem;
+  max-width: 32rem;
+  color: var(--theme-ink-muted);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.heroPrimaryCta,
+.heroSecondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.heroPrimaryCta {
+  background: var(--theme-accent);
+  color: var(--theme-hero-btn-text);
+}
+
+.heroPrimaryCta:hover {
+  background: var(--theme-accent-hover);
+}
+
+.heroSecondaryCta {
+  border: 1px solid var(--theme-border-strong);
+  background: transparent;
+  color: var(--theme-ink-strong);
+}
+
+.heroSecondaryCta:hover {
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+.heroPrimaryCta svg,
+.heroSecondaryCta svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.heroVisual {
+  position: relative;
+  z-index: 1;
+  height: clamp(380px, 56vh, 540px);
+  min-height: 380px;
+}
+
+/* ── Floating Left-Edge Quick Contact Dock (Desktop) ── */
+.leftDock {
+  position: fixed;
+  left: 0;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 44;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.leftDockBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  color: var(--theme-dock-text);
+  box-shadow: var(--theme-shadow-sm);
+  text-decoration: none;
+  transition: width 0.18s ease, filter 0.18s ease;
+}
+
+.leftDockBtn:hover {
+  width: 52px;
+  filter: brightness(1.06);
+}
+
+.leftDockBtn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.dockPhone {
+  background: var(--theme-dock-phone);
+}
+
+.dockEmail {
+  background: var(--theme-dock-email);
+}
+
+.dockWhatsapp {
+  background: var(--theme-dock-whatsapp);
+}
+
+/* ── Active Current Industry Section ── */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  color: var(--theme-ink-strong);
+  font-size: 0.98rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.textLink span {
+  background-image: linear-gradient(
+    transparent 48%,
+    var(--theme-highlight) 48% 100%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.textLink svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform 0.25s ease;
+}
+
+.textLink:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.section {
+  padding: clamp(4rem, 7vw, 7rem) 5vw;
+}
+
+.sectionInner {
+  position: relative;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+}
+
+.beige {
+  background: var(--theme-bg-warm);
+}
+
+.industrySection {
+  padding-right: 1.5vw;
+  padding-bottom: clamp(2.5rem, 4vw, 4rem);
+  padding-left: 1.5vw;
+}
+
+.industrySection .sectionInner {
+  width: min(1320px, 100%);
+}
+
+.copyGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(340px, 1fr);
+  gap: clamp(2.5rem, 9vw, 8rem);
+  align-items: start;
+}
+
+.copyGrid > h2 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--theme-ink-strong);
+}
+
+.copyGrid > div {
+  max-width: 38rem;
+  padding-top: 0.35rem;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--theme-ink);
+}
+
+.copyGrid p {
+  margin-bottom: 1.1rem;
+}
+
+.industryIntro {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.updates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.5rem) clamp(1rem, 2vw, 1.75rem);
+  margin-bottom: 1.5rem;
+}
+
+.updateCard a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.updateCard img {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  background: var(--theme-surface);
+  transition: transform 0.45s ease;
+}
+
+.updateCard a:hover img {
+  transform: scale(1.02);
+}
+
+.updateCard h3 {
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 650;
+  line-height: 1.28;
+  text-align: center;
+  color: var(--theme-ink-strong);
+}
+
+.industryMobile {
+  display: none;
+}
+
+.industryInlineLink {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 980px) {
+  .updates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .copyGrid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    width: min(1240px, calc(100% - 2rem));
+    min-height: 0;
+    padding: 2rem 0 0;
+    gap: 1.25rem;
+  }
+
+  .heroCopy {
+    max-width: none;
+    text-align: left;
+  }
+
+  .heroVisual {
+    height: 320px;
+    min-height: 280px;
+    margin: 0 -1rem -0.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .leftDock {
+    display: none;
+  }
+
+  .heroBrand {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(1.35rem, 5.6vw, 1.7rem);
+  }
+
+  .heroActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .heroPrimaryCta,
+  .heroSecondaryCta {
+    justify-content: center;
+    padding-inline: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .heroSecondaryCta span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .heroVisual {
+    height: 260px;
+    min-height: 240px;
+  }
+
+  .section {
+    padding: 3rem 1.25rem;
+  }
+
+  .industrySection {
+    padding-bottom: 2.5rem;
+  }
+
+  .industryDesktop {
+    display: none;
+  }
+
+  .industryMobile {
+    display: block;
+  }
+
+  .industryMobile p {
+    display: none;
+  }
+
+  .industryMobile a,
+  .industryMobile img {
+    display: block;
+    width: 100%;
+  }
+
+  .industryMobile img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .copyGrid > h2 {
+    font-size: clamp(1.9rem, 7.5vw, 2.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .updateCard img,
+  .textLink svg,
+  .leftDockBtn {
+    transition: none;
+  }
+}

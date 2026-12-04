@@ -33,6 +33,7 @@ export default function Layout({ children }) {
   const { getProduct } = useCatalog();
   const slug = pathname.replace(/^\//, '');
   const admin = pathname.startsWith('/admin');
+  const isHome = pathname === '/';
   const dock = !admin && Boolean(slug) && !slug.includes('/') && Boolean(getProduct(slug));
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function Layout({ children }) {
         {children}
       </main>
       {admin ? null : <HcpHomeFooter />}
-      {admin ? null : <WhatsAppButton />}
+      {admin || isHome ? null : <WhatsAppButton />}
     </div>
   );
 }

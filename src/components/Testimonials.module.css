@@ -1,0 +1,206 @@
+.section {
+  --green: #8ed8cf;
+  box-sizing: border-box;
+  max-width: 940px;
+  margin-inline: auto;
+  padding: clamp(3rem, 10vw, 6rem) 24px 4.75rem;
+  color: #161a18;
+  text-align: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.heading {
+  margin: 0 0 5.1rem;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 3.5rem);
+  overflow: visible;
+  padding: 8px 10px 6px;
+}
+
+.card {
+  --avatar-size: 74px;
+  --tilt: 14deg;
+  --shade-x: -15px;
+  --shade-y: -13px;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin-top: 34px;
+  padding: 0 18px 40px;
+  min-height: 207px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.left {
+  grid-column: 1;
+  --shade-x: -16px;
+  --shade-y: -14px;
+}
+
+.center {
+  --avatar-size: 98px;
+  --shade-x: 16px;
+  --shade-y: -14px;
+  grid-column: 2;
+  min-height: 265px;
+  margin-top: 0;
+}
+
+.right {
+  grid-column: 3;
+  --shade-x: -15px;
+  --shade-y: 12px;
+}
+
+/* Shared shape shell: white face + green shade peek */
+.backing,
+.surface {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18%;
+  bottom: 0;
+  border-radius: 40px;
+  pointer-events: none;
+  transform-origin: center top;
+}
+
+.backing {
+  z-index: 0;
+  background: var(--green);
+  transform: translate(var(--shade-x), var(--shade-y)) skewY(var(--tilt));
+}
+
+.surface {
+  z-index: 1;
+  background: #fff;
+  box-shadow: 0 10px 34px rgb(22 42 30 / 12%);
+  transform: skewY(var(--tilt));
+}
+
+/* Keep a flatter rounded crown so the avatar sits cleanly */
+.surface::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22%;
+  height: 58%;
+  border-radius: 40px 40px 0 0;
+  background: #fff;
+  transform: skewY(calc(-1 * var(--tilt)));
+  transform-origin: center top;
+}
+
+.backing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22%;
+  height: 58%;
+  border-radius: 40px 40px 0 0;
+  background: var(--green);
+  transform: skewY(calc(-1 * var(--tilt)));
+  transform-origin: center top;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+.avatar {
+  display: block;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  margin: calc(var(--avatar-size) * -0.46) auto 5px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e2ebe5;
+}
+
+.name { margin: 0; font-size: 1.34rem; line-height: 1.2; font-weight: 500; }
+.center .name { font-size: 1.7rem; }
+.company { margin: 4px 0 0; color: #626a65; font-size: 0.82rem; }
+.mark { display: block; height: 31px; color: var(--green); font: 2.7rem/1 Georgia, serif; }
+.quote { margin: 0 auto; max-width: 23ch; color: #626a65; font-size: 0.84rem; line-height: 1.5; font-style: italic; }
+.center .quote { font-size: 0.92rem; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 4.3rem;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #111111;
+  border-radius: 999px;
+  background: #fff;
+  color: #111111;
+  cursor: pointer;
+}
+
+.arrow svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.arrow:hover {
+  background: #111111;
+  border-color: #111111;
+  color: #fff;
+}
+
+.arrow:focus-visible,
+.dots button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.dots { display: flex; justify-content: center; }
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.dots button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid #111111;
+  border-radius: 50%;
+}
+.dots button[aria-pressed="true"]::before { border-color: #111111; background: #111111; }
+
+@media (max-width: 680px) {
+  .section { padding-inline: 26px; }
+  .heading { margin-bottom: 4.5rem; }
+  .cards { grid-template-columns: minmax(0, 315px); justify-content: center; }
+  .center { grid-column: 1; min-height: 245px; }
+  .left, .right { display: none; }
+  .nav { margin-top: 3.3rem; }
+}

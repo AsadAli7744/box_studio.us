@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Script from 'next/script';
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-KPP5W583';
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-N8STDSL9';
 
 export function trackEvent(eventName, params = {}) {
   if (!GTM_ID || typeof window === 'undefined') return;

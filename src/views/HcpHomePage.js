@@ -1,21 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Testimonials from '../components/Testimonials';
+import BoxByStyle from '../components/BoxByStyle';
+import HomeBlogs from '../components/HomeBlogs';
+import HomeFaq from '../components/HomeFaq';
+import HomeFeatures from '../components/HomeFeatures';
+import HowItWorksAdvanced from '../components/HowItWorksAdvanced';
+import TrustedByBar from '../components/TrustedByBar';
 import { useCatalog } from '../context/CatalogContext';
-import { getHighlightCards } from '../data/highlights';
 import { buildIndustryGroups } from '../data/industries';
 import { absoluteUrl, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './HcpHomePage.module.css';
 
-const highlightItems = getHighlightCards({ limit: 4 });
-
-const heroImages = [
-  '/images/hcp-home/hero-fantasy-eyes.webp',
-  '/images/hcp-home/hero-solar-capsule.webp',
-  '/images/hcp-home/hero-velora.webp',
-];
+const HERO_DESKTOP_SRC = '/images/home hero/desktop.webp';
+const HERO_MOBILE_SRC = '/images/home hero/mobile.webp';
+const WHATSAPP_NUMBER = '12254835392';
 
 function Arrow() {
   return (
@@ -25,39 +26,35 @@ function Arrow() {
   );
 }
 
-function FadeImages({ images, alt, interval = 4800, eager = false, className = '' }) {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    if (images.length < 2) return undefined;
-    // Warm later frames in the background without blocking first paint.
-    images.slice(1).forEach((src) => {
-      const image = new Image();
-      image.src = src;
-    });
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % images.length);
-    }, interval);
-    return () => window.clearInterval(timer);
-    // images is a stable constant array from the section that mounts this.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [images.length, interval]);
-
+function PhoneIcon() {
   return (
-    <div className={`${styles.fadeImages} ${className}`.trim()}>
-      {images.map((src, index) => (
-        <img
-          key={src}
-          src={src}
-          alt={index === 0 ? alt : ''}
-          aria-hidden={index === 0 ? undefined : true}
-          className={index === active ? styles.isActive : ''}
-          loading={eager && index === 0 ? 'eager' : 'lazy'}
-          fetchPriority={eager && index === 0 ? 'high' : 'low'}
-          decoding="async"
-        />
-      ))}
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
+    </svg>
+  );
+}
+
+function EmailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.2l8 5 8-5V7H4Zm0 2.55V17h16V9.55l-7.47 4.67a1 1 0 0 1-1.06 0L4 9.55Z" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+    </svg>
+  );
+}
+
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2 .01 7Z" />
+    </svg>
   );
 }
 
@@ -71,66 +68,79 @@ function TextLink({ href, children }) {
 }
 
 function Hero({ hero }) {
-  const [active, setActive] = useState(0);
-  const slides = (hero?.slides && hero.slides.length > 0) ? hero.slides.map((s) => s.src) : heroImages;
-
-  useEffect(() => {
-    slides.slice(1).forEach((src) => {
-      const image = new Image();
-      image.src = src;
-    });
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % slides.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [slides]);
-
-  const imageLayers = (className) =>
-    slides.map((src, index) => (
-      <img
-        key={`${className}-${src}`}
-        src={src}
-        alt={index === 0 ? 'A curated collection of luxury cosmetic packaging.' : ''}
-        aria-hidden={index === 0 ? undefined : true}
-        className={index === active ? styles.isActive : ''}
-        loading={index === 0 ? 'eager' : 'lazy'}
-        fetchPriority={index === 0 ? 'high' : 'low'}
-        decoding="async"
-      />
-    ));
-
-  const kicker = hero?.kicker || 'CUSTOM PRINTED PACKAGING BOXES FOR BRANDS';
-  const headingLines = (hero?.heading || 'Custom\nPackaging\nBoxes').split('\n');
-  const copyParagraphs = hero?.copy
-    ? hero.copy.split('\n\n').filter(Boolean)
-    : [
-        'Custom printed packaging boxes designed around cosmetics, skincare, fragrance, food, healthcare, gifts and retail products.',
-        'From structure and artwork to print and finishing, Box Studio helps brands create packaging that fits the product and stands out on the shelf.',
-      ];
+  const headingText = (hero?.heading || 'Custom Packaging Boxes').replace(/\n+/g, ' ');
+  const quoteHref = hero?.primaryHref || '/quote';
 
   return (
-    <section className={styles.hero} aria-labelledby="hcp-home-heading">
-      <div className={styles.heroLarge}>{imageLayers('large')}</div>
-      <div className={styles.heroRight}>
-        <div className={styles.heroIntro}>
-          <div className={styles.heroPreview}>{imageLayers('preview')}</div>
-          <p className={styles.heroKicker}>{kicker}</p>
-          <div className={styles.heroTitleWrap}>
-            <h1 id="hcp-home-heading">
-              {headingLines.map((line, i) => (
-                <span key={i}>
-                  {line}
-                  {i < headingLines.length - 1 && <br />}
-                </span>
-              ))}
-            </h1>
-          </div>
-        </div>
-        <div className={styles.heroCopy}>
-          {copyParagraphs.map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-          <TextLink href={hero?.primaryHref || '/quote'}>{hero?.primaryLabel || 'Get in touch'}</TextLink>
+    <section className={styles.heroSection} aria-labelledby="hcp-home-heading">
+      <h1 id="hcp-home-heading" className="sr-only">
+        {headingText}
+      </h1>
+
+      <Link href={quoteHref} className={styles.heroDesktopLink} aria-label="Custom Packaging Solution — Get a Quote">
+        <img
+          src={HERO_DESKTOP_SRC}
+          alt="Premium custom printed packaging boxes — Custom Packaging Solution"
+          width={2091}
+          height={752}
+          className={styles.heroDesktopImg}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+        />
+      </Link>
+
+      <div className={styles.leftDock} aria-label="Quick contact">
+        <a
+          href="tel:+12254835392"
+          className={`${styles.leftDockBtn} ${styles.dockPhone}`}
+          aria-label={`Call ${site.phone}`}
+          title={`Call ${site.phone}`}
+        >
+          <PhoneIcon />
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          className={`${styles.leftDockBtn} ${styles.dockEmail}`}
+          aria-label={`Email ${site.email}`}
+          title={`Email ${site.email}`}
+        >
+          <EmailIcon />
+        </a>
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.leftDockBtn} ${styles.dockWhatsapp}`}
+          aria-label="Chat on WhatsApp"
+          title="Chat on WhatsApp"
+        >
+          <WhatsAppIcon />
+        </a>
+      </div>
+
+      <div className={styles.heroMobileWrap}>
+        <Link href={quoteHref} aria-label="Custom Packaging Solution — Get a Quote">
+          <img
+            src={HERO_MOBILE_SRC}
+            alt="Premium custom printed packaging boxes — Custom Packaging Solution"
+            width={1106}
+            height={1422}
+            className={styles.heroMobileImg}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+          />
+        </Link>
+        <div className={styles.heroMobileCtas}>
+          <Link href={quoteHref} className={styles.heroMobileBtn}>
+            <SendIcon />
+            <span>Get Free Quote</span>
+          </Link>
+          <a href="tel:+12254835392" className={styles.heroMobileBtn}>
+            <PhoneIcon />
+            <span>Call Now</span>
+          </a>
         </div>
       </div>
     </section>
@@ -139,10 +149,13 @@ function Hero({ hero }) {
 
 function LatestUpdates({ industries, config }) {
   const heading = config?.heading || 'Custom Packaging Boxes by Industry';
-  const lead = config?.lead || 'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.';
+  const lead =
+    config?.lead ||
+    'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.';
   const linkText = config?.linkText || 'Shop By Industry...';
   const linkHref = config?.linkHref || '/industries';
-  const bannerHeadline = config?.bannerHeadline || 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.';
+  const bannerHeadline =
+    config?.bannerHeadline || 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.';
   const bannerLinkText = config?.bannerLinkText || 'View all industries';
   const bannerLinkHref = config?.bannerLinkHref || '/industries';
 
@@ -177,148 +190,21 @@ function LatestUpdates({ industries, config }) {
         <div className={styles.industryMobile}>
           <p>
             {bannerHeadline}{' '}
-            <Link href={bannerLinkHref} className={styles.industryInlineLink}>{bannerLinkText}</Link>
+            <Link href={bannerLinkHref} className={styles.industryInlineLink}>
+              {bannerLinkText}
+            </Link>
           </p>
           <Link href={bannerLinkHref} aria-label="View all packaging industries">
             <img
               src="/images/Premium products in six elegant arches.png"
               alt="Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches."
-              loading="eager"
-              fetchPriority="high"
+              loading="lazy"
               decoding="async"
             />
           </Link>
         </div>
       </div>
     </section>
-  );
-}
-
-function Discover({ config }) {
-  const heading = config?.heading || 'Discover what we do';
-  const lead = config?.lead || 'Box Studio creates custom printed boxes for cosmetics, skincare, fragrance, food, and other retail products. We help you choose the right box style, size, and finish, then turn your idea into packaging ready for production.';
-  const cardTitle = config?.cardTitle || 'Explore folding cartons, window boxes, kraft boxes, packaging sleeves, trays, and gift boxes. Add details like gold or silver foil stamping and embossing to make your packaging stand out on the shelf.';
-  const cardLinkText = config?.cardLinkText || 'Learn About Box Studio';
-  const cardLinkHref = config?.cardLinkHref || '/about';
-  const galleryImages = (config?.gallery && config.gallery.length > 0)
-    ? config.gallery.map((g) => g.src)
-    : [
-        '/images/what we do/Brow Obsession premium carton flatlay-4.webp',
-        '/images/what we do/Aqua Skincare Carton Quartet-1.webp',
-        '/images/what we do/Honey-Gold Art Deco Cosmetic Packaging-3.webp',
-      ];
-
-  return (
-    <>
-      <section className={`${styles.section} ${styles.beige} ${styles.discoverSection}`}>
-        <div className={`${styles.sectionInner} ${styles.copyGrid}`}>
-          <h2>{heading}</h2>
-          <div>
-            <p>{lead}</p>
-            {cardTitle ? <p>{cardTitle}</p> : null}
-            <TextLink href={cardLinkHref}>{cardLinkText}</TextLink>
-          </div>
-        </div>
-      </section>
-      <div className={styles.beigeToWhite}>
-        <FadeImages
-          images={galleryImages}
-          alt="A collection of premium custom cosmetic and skincare packaging."
-          className={styles.featureImage}
-          interval={2800}
-        />
-      </div>
-    </>
-  );
-}
-
-function LatestHighlights() {
-  return (
-    <section className={`${styles.section} ${styles.beige} ${styles.highlightsSection}`}>
-      <div className={styles.highlightsInner}>
-        <h2>Latest updates &amp; Highlights</h2>
-        <div className={styles.updates}>
-          {highlightItems.map((item) => (
-            <article key={item.slug} className={styles.updateCard}>
-              <Link href={item.href || `/updates/${item.slug}`}>
-                <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
-                <h3>{item.title}</h3>
-              </Link>
-            </article>
-          ))}
-        </div>
-        <TextLink href="/updates">Read more</TextLink>
-      </div>
-    </section>
-  );
-}
-
-function EditorialSection({ title, paragraphs, images, alt, href, linkLabel }) {
-  return (
-    <>
-      <section className={`${styles.section} ${styles.white}`}>
-        <div className={`${styles.sectionInner} ${styles.copyGrid}`}>
-          <h2>{title}</h2>
-          <div>
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <TextLink href={href}>{linkLabel}</TextLink>
-          </div>
-        </div>
-      </section>
-      <div className={styles.white}>
-        <FadeImages images={images} alt={alt} className={styles.featureImage} />
-      </div>
-    </>
-  );
-}
-
-function DeferredBelowFold({ children }) {
-  const [show, setShow] = useState(false);
-  const sentinelRef = useRef(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const node = sentinelRef.current;
-    const reveal = () => {
-      if (!cancelled) setShow(true);
-    };
-
-    if (!node || typeof window.IntersectionObserver !== 'function') {
-      const timeoutId = window.setTimeout(reveal, 1200);
-      return () => {
-        cancelled = true;
-        window.clearTimeout(timeoutId);
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          reveal();
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '280px 0px' },
-    );
-    observer.observe(node);
-
-    // Fallback if the user never scrolls far enough for the sentinel.
-    const timeoutId = window.setTimeout(reveal, 2500);
-
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      window.clearTimeout(timeoutId);
-    };
-  }, []);
-
-  return (
-    <>
-      <div ref={sentinelRef} aria-hidden="true" className={styles.belowFoldSentinel} />
-      {show ? children : null}
-    </>
   );
 }
 
@@ -329,23 +215,6 @@ export default function HcpHomePage() {
   const seo = homeData.seo || {};
   const hero = homeData.hero || {};
   const industriesSection = homeData.industriesSection || {};
-  const discoverSection = homeData.discoverSection || {};
-  const futureSection = homeData.futureSection || {};
-  const trendsSection = homeData.trendsSection || {};
-
-  const futureParagraphs = futureSection?.body
-    ? futureSection.body.split('\n\n').filter(Boolean)
-    : [
-        'Better packaging begins with considered choices: the right structure, the right amount of material and finishes selected for a clear purpose.',
-        'We help brands compare paperboard, kraft and recyclable options while keeping protection, print quality and shelf presence in view.',
-      ];
-
-  const trendsParagraphs = trendsSection?.lead
-    ? trendsSection.lead.split('\n\n').filter(Boolean)
-    : [
-        'A distinctive finish, proportion or opening detail can turn a familiar packaging box into something memorable.',
-        'Use current colour, material and decoration ideas as a starting point, then make the final packaging recognisably yours.',
-      ];
 
   usePageMeta({
     title: seo.metaTitle || 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
@@ -353,7 +222,7 @@ export default function HcpHomePage() {
       seo.metaDescription ||
       'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
     path: '/',
-    image: absoluteUrl(hero.slides?.[0]?.src || heroImages[0]),
+    image: absoluteUrl(HERO_DESKTOP_SRC),
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -366,37 +235,14 @@ export default function HcpHomePage() {
   return (
     <div className={styles.home}>
       <Hero hero={hero} />
+      <TrustedByBar />
+      <HomeFeatures />
+      <BoxByStyle />
       <LatestUpdates industries={industries} config={industriesSection} />
-      <DeferredBelowFold>
-        <Discover config={discoverSection} />
-        <EditorialSection
-          title={futureSection?.heading || 'A beautiful future'}
-          paragraphs={futureParagraphs}
-          images={[
-            '/images/beautiful future/mmckewtrojgeinzxiw4j.webp',
-            '/images/beautiful future/Drift beauty cartons on ivory stone-6.webp',
-            '/images/beautiful future/ioxxesfonf8hzb05og3z.webp',
-          ]}
-          alt={futureSection?.alt || 'A refined collection of modern beauty packaging.'}
-          href={futureSection?.ctaHref || '/beautiful-future'}
-          linkLabel={futureSection?.ctaLabel || 'Find out more'}
-        />
-        <EditorialSection
-          title={trendsSection?.heading || 'Be inspired by packaging trends'}
-          paragraphs={trendsParagraphs}
-          images={[
-            '/images/trends/Paradiso Botanical Folding Carton Collection-3.webp',
-            '/images/trends/Caresse rose-peach embossed carton collection-4.webp',
-            '/images/trends/Pastel Creams Folding Carton Showcase-5.webp',
-            '/images/trends/Turquoise luxury folding carton showcase-2.webp',
-            '/images/trends/Dreamy starlight skincare carton collection-1.webp',
-          ]}
-          alt={trendsSection?.alt || 'A collection of contemporary packaging box trends.'}
-          href={trendsSection?.highlightHref || '/trends'}
-          linkLabel={trendsSection?.highlightTitle || 'Explore Packaging Design Trends'}
-        />
-        {/* <LatestHighlights /> */}
-      </DeferredBelowFold>
+      <HowItWorksAdvanced />
+      <Testimonials />
+      <HomeBlogs />
+      <HomeFaq />
     </div>
   );
 }

@@ -1,0 +1,87 @@
+/**
+ * Centralized Base Theme Variables
+ * ---------------------------------------------------------------------------
+ * Black & white Box Studio palette. Layout/styling stays in component CSS;
+ * swap these values to recolor the site.
+ */
+:root {
+  /* Core Surfaces */
+  --theme-bg: #ffffff;
+  --theme-bg-warm: #f5f5f5;
+  --theme-bg-alt: #f0f0f0;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #fafafa;
+  --theme-surface-muted: #ececec;
+
+  /* Brand & Accent Colors */
+  --theme-primary: #111111;
+  --theme-primary-hover: #000000;
+  --theme-secondary: #1a1a1a;
+  --theme-accent: #8ed8cf;
+  --theme-accent-hover: #6fc4ba;
+  --theme-accent-soft: #e8f7f5;
+  --theme-accent-text: #111111;
+  --theme-highlight: #8ed8cf;
+  --theme-gold: #8ed8cf;
+
+  /* Typography & Ink */
+  --theme-ink: #222222;
+  --theme-ink-strong: #111111;
+  --theme-ink-muted: #666666;
+  --theme-ink-subtle: #777777;
+  --theme-ink-inverse: #ffffff;
+
+  /* Top Utility Bar */
+  --theme-topbar-bg: #111111;
+  --theme-topbar-text: #ffffff;
+  --theme-topbar-btn-bg: var(--theme-accent);
+  --theme-topbar-btn-hover: var(--theme-accent-hover);
+  --theme-topbar-btn-text: #111111;
+
+  /* Header & Navigation */
+  --theme-header-bg: #ffffff;
+  --theme-nav-bg: #ffffff;
+  --theme-nav-text: #111111;
+  --theme-nav-hover: var(--theme-accent);
+  --theme-nav-cta-bg: var(--theme-accent);
+  --theme-nav-cta-hover: var(--theme-accent-hover);
+  --theme-nav-cta-text: #111111;
+  --theme-search-bg: #ffffff;
+  --theme-search-border: #d0d0d0;
+
+  /* Mega Menu Dropdown */
+  --theme-megamenu-bg: #ffffff;
+  --theme-megamenu-border: #e0e0e0;
+  --theme-megamenu-promo-bg: #8ed8cf;
+  --theme-megamenu-promo-text: #111111;
+  --theme-megamenu-promo-cta-bg: #111111;
+  --theme-megamenu-promo-cta-text: #ffffff;
+
+  /* Home Hero Section */
+  --theme-hero-bg: #f2f2f2;
+  --theme-hero-frame-bg: #ffffff;
+  --theme-hero-text: #111111;
+  --theme-hero-btn-bg: var(--theme-accent);
+  --theme-hero-btn-hover: var(--theme-accent-hover);
+  --theme-hero-btn-text: #111111;
+
+  /* Floating Contact Dock */
+  --theme-dock-phone: #111111;
+  --theme-dock-email: #111111;
+  --theme-dock-whatsapp: #111111;
+  --theme-dock-text: #ffffff;
+
+  /* Footer */
+  --theme-footer-bg: #8ed8cf;
+  --theme-footer-text: #111111;
+  --theme-footer-muted: #3a3a3a;
+  --theme-footer-accent: #111111;
+
+  /* Borders, Lines & Elevation */
+  --theme-border: rgba(17, 17, 17, 0.12);
+  --theme-border-strong: rgba(17, 17, 17, 0.28);
+  --theme-danger: #8c3a32;
+  --theme-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --theme-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --theme-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
+}

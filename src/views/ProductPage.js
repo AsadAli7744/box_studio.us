@@ -1,19 +1,25 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Accordion from '../components/Accordion';
 import { breadcrumbJson } from '../components/Breadcrumbs';
 import RelatedSlider from '../components/RelatedSlider';
+import { trackEvent } from '../components/Analytics';
 import { getFinish, getInsert, getMaterial } from '../data/catalog';
 import { buildProductSeoGuide, getProductCommerceNotes } from '../data/productSeoGuide';
-import { absoluteUrl } from '../data/site';
+import { absoluteUrl, site } from '../data/site';
 import { useCatalog } from '../context/CatalogContext';
 import { useLoading } from '../context/LoadingContext';
 import { useRequest } from '../context/RequestContext';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { submitQuoteRequest } from '../services/submissions';
+import { FILE_ACCEPT } from '../utils/files';
 import { selectionFromProduct, withPreservedContact } from '../utils/quoteDraft';
+import { buildQuoteSummary } from '../utils/summary';
 import NotFoundPage from './NotFoundPage';
+
+const WHATSAPP_NUMBER = '12254835392';
 
 const INFO_TABS = [
   { id: 'description', label: 'Description' },
@@ -21,10 +27,26 @@ const INFO_TABS = [
   { id: 'faqs', label: "FAQ's" },
 ];
 
-function QuoteArrow() {
+function PhoneIcon() {
   return (
-    <svg viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M3 15 15 3M7 3h8v8" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3.2 8.2 6.4 11.4 12.8 4.6" />
     </svg>
   );
 }
@@ -282,9 +304,12 @@ export default function ProductPage() {
   const { slug } = useParams();
   const { getProduct, getCategory } = useCatalog();
   const product = getProduct(slug);
-  const router = useRouter();
-  const { startLoading } = useLoading();
-  const { updateQuote } = useRequest();
+  const { withLoading } = useLoading();
+  const { quote, updateQuote, addFiles, removeFile } = useRequest();
+  const [errors, setErrors] = useState({});
+  const [fileErrors, setFileErrors] = useState([]);
+  const [submitError, setSubmitError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const category = product ? getCategory(product.category) : null;
   const related = product?.related
     ? product.related
@@ -338,58 +363,278 @@ export default function ProductPage() {
       : null,
   });
 
+  useEffect(() => {
+    if (!product) return;
+    updateQuote((current) => {
+      if (current.productSlug === product.slug) return current;
+      return withPreservedContact(current, {
+        ...selectionFromProduct(product),
+        quantity: current.quantity || '1000',
+        step: 'specs',
+      });
+    });
+    setSubmitted(false);
+    setErrors({});
+    setSubmitError('');
+  }, [product, updateQuote]);
+
   if (!product) return <NotFoundPage />;
 
   const image = product.images[0];
+  const artwork = quote.files[0];
+  const tags = [
+    product.categoryLabel,
+    product.applications?.[0],
+    site.name,
+  ].filter(Boolean);
 
-  function carry(step) {
-    updateQuote((current) =>
-      withPreservedContact(current, {
-        ...selectionFromProduct(product),
-        step,
-        length: current.productSlug === product.slug && current.length !== '' ? current.length : product.defaults.length,
-        width: current.productSlug === product.slug && current.width !== '' ? current.width : product.defaults.width,
-        height: current.productSlug === product.slug && current.height !== '' ? current.height : product.defaults.height,
-        unit: current.productSlug === product.slug && current.unit ? current.unit : product.defaults.unit,
-        materialId: current.productSlug === product.slug && current.materialId ? current.materialId : product.materialIds[0],
-      })
-    );
+  function setField(key, value) {
+    updateQuote({ [key]: value, prepared: false });
+    setSubmitError('');
+    setSubmitted(false);
   }
 
-  function goToQuote() {
-    carry('specs');
-    startLoading();
-    router.push(`/quote?product=${product.slug}`);
+  function onArtwork(list) {
+    const file = list?.[0];
+    if (!file) return;
+    quote.files.forEach((item) => removeFile(item.id));
+    setFileErrors(addFiles([file]));
+    setSubmitError('');
+    setSubmitted(false);
+  }
+
+  async function onInquirySubmit(event) {
+    event.preventDefault();
+    const next = {};
+    const email = quote.email.trim();
+    const phone = quote.phone.trim();
+    if (!quote.name || quote.name.trim().length < 2) next.name = 'Enter your name.';
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Enter a valid email address.';
+    if (phone && !/^[0-9+().\-\s]{6,}$/.test(phone)) next.phone = 'Enter a contact number using digits, or leave it blank.';
+    if (!email && !phone) next.email = 'Enter an email or a contact number.';
+    const quantityValue = String(quote.quantity || '').trim();
+    const quantityNumber = Number(quantityValue);
+    if (!quantityValue) next.quantity = 'Enter your quantity.';
+    else if (!Number.isInteger(quantityNumber) || quantityNumber < 1000) {
+      next.quantity = 'Minimum order quantity is 1,000 pcs.';
+    }
+    setErrors(next);
+    setSubmitError('');
+    if (Object.keys(next).length || fileErrors.length) return;
+
+    const notesWithBrief = [
+      quote.notes.trim(),
+      `Product: ${product.name}`,
+      product.categoryLabel ? `Category: ${product.categoryLabel}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const draftForSummary = {
+      ...quote,
+      notes: notesWithBrief,
+      finishIds: [],
+      materialId: '',
+      length: '',
+      width: '',
+      height: '',
+      dimensionsUnsure: true,
+    };
+    const text = buildQuoteSummary(draftForSummary, product);
+
+    await withLoading(async () => {
+      try {
+        const formData = new FormData();
+        formData.append('name', quote.name.trim());
+        formData.append('email', email);
+        formData.append('phone', phone);
+        formData.append('company', quote.company.trim());
+        formData.append('quantity', quantityValue);
+        formData.append('productType', product.categoryLabel || product.category || '');
+        formData.append('length', '');
+        formData.append('width', '');
+        formData.append('height', '');
+        formData.append('unit', quote.unit || 'mm');
+        formData.append('dimensionsUnsure', '1');
+        formData.append('materialId', '');
+        formData.append('materialName', '');
+        formData.append('finishIds', '');
+        formData.append('finishNames', '');
+        formData.append('sampleRequest', '0');
+        formData.append('notes', notesWithBrief);
+        formData.append('productSlug', product.slug);
+        formData.append('productName', product.name);
+        formData.append('summary', text);
+        if (artwork?.file) formData.append('artwork', artwork.file, artwork.name);
+        await submitQuoteRequest(formData);
+        setSubmitted(true);
+        updateQuote({ prepared: true });
+        trackEvent('quote_submit', {
+          product_slug: product.slug,
+          has_artwork: Boolean(quote.files.length),
+          quantity: quantityNumber,
+          source: 'product_hero',
+        });
+      } catch (error) {
+        setSubmitError(error.message || 'The quote request could not be submitted.');
+      }
+    });
   }
 
   return (
     <article className="product-page">
-      <section className="product-hero">
-        <div className="product-hero-copy">
-          <h1>{product.name}</h1>
-          <div>
-            <p className="lede">{product.description}</p>
-            <button type="button" className="cta-heading product-text-link" onClick={goToQuote}>
-              <span>Get a Quote for This Box</span>
-              <QuoteArrow />
-            </button>
+      <section className="product-hero" aria-labelledby="product-hero-heading">
+        <div className="product-hero-layout">
+          <div className="product-hero-visual">
+            <div className="product-hero-media">
+              <ProductFadeImages images={product.images} alt={image.alt} />
+            </div>
+            <div className="product-hero-dock" aria-label="Quick contact">
+              <a
+                href="tel:+12254835392"
+                className="product-hero-dock-btn is-phone"
+                aria-label={`Call ${site.phone}`}
+                title={`Call ${site.phone}`}
+              >
+                <PhoneIcon />
+              </a>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="product-hero-dock-btn is-whatsapp"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+              >
+                <WhatsAppIcon />
+              </a>
+            </div>
+          </div>
+
+          <div className="product-hero-panel">
+            <h1 id="product-hero-heading">{product.name}</h1>
+            <p className="product-hero-lead">{product.short || product.description}</p>
+
+            {tags.length ? (
+              <ul className="product-hero-tags">
+                {tags.map((tag) => (
+                  <li key={tag}>
+                    <CheckIcon />
+                    <span>{tag}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {submitted ? (
+              <div className="product-hero-success">
+                <p>Your quote request was submitted. Our team will review it and follow up.</p>
+              </div>
+            ) : (
+              <form className="product-hero-form" onSubmit={onInquirySubmit} noValidate>
+                <div className="product-hero-form-grid">
+                  <label>
+                    Quantity *
+                    <input
+                      type="number"
+                      name="quantity"
+                      inputMode="numeric"
+                      min={1000}
+                      step={1}
+                      placeholder="Minimum 1,000"
+                      value={quote.quantity}
+                      onChange={(event) => setField('quantity', event.target.value)}
+                    />
+                    {errors.quantity ? <small>{errors.quantity}</small> : null}
+                  </label>
+                  <label>
+                    Your name *
+                    <input
+                      type="text"
+                      name="name"
+                      autoComplete="name"
+                      value={quote.name}
+                      onChange={(event) => setField('name', event.target.value)}
+                    />
+                    {errors.name ? <small>{errors.name}</small> : null}
+                  </label>
+                  <label>
+                    Email *
+                    <input
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      value={quote.email}
+                      onChange={(event) => setField('email', event.target.value)}
+                    />
+                    {errors.email ? <small>{errors.email}</small> : null}
+                  </label>
+                  <label>
+                    Phone
+                    <input
+                      type="tel"
+                      name="phone"
+                      autoComplete="tel"
+                      value={quote.phone}
+                      onChange={(event) => setField('phone', event.target.value)}
+                    />
+                    {errors.phone ? <small>{errors.phone}</small> : null}
+                  </label>
+                  <label>
+                    Company
+                    <input
+                      type="text"
+                      name="company"
+                      autoComplete="organization"
+                      value={quote.company}
+                      onChange={(event) => setField('company', event.target.value)}
+                    />
+                  </label>
+                  <div className="product-hero-upload">
+                    <span>Upload artwork</span>
+                    <label className="product-hero-file">
+                      <input
+                        type="file"
+                        accept={FILE_ACCEPT}
+                        onChange={(event) => {
+                          onArtwork(event.target.files);
+                          event.target.value = '';
+                        }}
+                      />
+                      <span className="product-hero-file-btn">Choose file</span>
+                      <span className="product-hero-file-name">
+                        {artwork ? artwork.name : 'No file chosen'}
+                      </span>
+                    </label>
+                    {fileErrors.length ? <small className="is-error">{fileErrors[0]}</small> : null}
+                  </div>
+                </div>
+
+                <label className="product-hero-notes">
+                  Additional information
+                  <textarea
+                    name="notes"
+                    rows={3}
+                    placeholder="Size notes, finish preferences, shipping destination..."
+                    value={quote.notes}
+                    onChange={(event) => setField('notes', event.target.value)}
+                  />
+                </label>
+
+                {submitError ? <small className="is-error">{submitError}</small> : null}
+
+                <button type="submit" className="product-hero-submit">
+                  Submit Quote Request
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </section>
 
-      <div className="product-hero-media">
-        <ProductFadeImages images={product.images} alt={image.alt} />
-      </div>
-
       {seoGuide ? <ProductInfoPanel key={product.slug} product={product} seoGuide={seoGuide} /> : null}
 
       <RelatedSlider items={related} />
-
-      <div className="quote-dock">
-        <button type="button" className="btn btn-gold" onClick={goToQuote}>
-          Get a Quote for This Box
-        </button>
-      </div>
     </article>
   );
 }
