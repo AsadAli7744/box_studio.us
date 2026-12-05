@@ -2,34 +2,34 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #0d0d0d;
-  color: #f5f5f5;
+  background: linear-gradient(180deg, #f7fbfa 0%, #eef8f6 48%, #e7f5f2 100%);
+  color: #111111;
 }
 
 .glowA,
 .glowB {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
+  filter: blur(48px);
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .glowA {
-  top: -18%;
-  left: -8%;
-  width: min(48vw, 420px);
-  height: min(48vw, 420px);
-  background: radial-gradient(circle, rgba(142, 216, 207, 0.45), transparent 68%);
+  top: -16%;
+  left: -6%;
+  width: min(46vw, 400px);
+  height: min(46vw, 400px);
+  background: radial-gradient(circle, rgba(142, 216, 207, 0.55), transparent 68%);
   animation: driftA 12s ease-in-out infinite alternate;
 }
 
 .glowB {
-  right: -10%;
-  bottom: -22%;
-  width: min(52vw, 460px);
-  height: min(52vw, 460px);
-  background: radial-gradient(circle, rgba(142, 216, 207, 0.28), transparent 70%);
+  right: -8%;
+  bottom: -20%;
+  width: min(50vw, 440px);
+  height: min(50vw, 440px);
+  background: radial-gradient(circle, rgba(142, 216, 207, 0.35), transparent 70%);
   animation: driftB 14s ease-in-out infinite alternate;
 }
 
@@ -37,12 +37,12 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 18%, transparent 75%);
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .inner {
@@ -69,7 +69,7 @@
 
 .eyebrow {
   margin: 0 0 0.75rem;
-  color: #8ed8cf;
+  color: #111111;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -78,7 +78,7 @@
 
 .header h2 {
   margin: 0 0 0.9rem;
-  color: #ffffff;
+  color: #111111;
   font-family: var(--font-display, futura-pt, sans-serif);
   font-size: clamp(1.8rem, 3.2vw, 2.55rem);
   font-weight: 700;
@@ -88,7 +88,7 @@
 
 .lead {
   margin: 0 auto;
-  color: rgba(245, 245, 245, 0.72);
+  color: #3a3a3a;
   font-size: 1.02rem;
   font-weight: 500;
   line-height: 1.65;
@@ -147,7 +147,7 @@
   position: absolute;
   width: 4.4rem;
   height: 4.4rem;
-  border: 1px solid rgba(142, 216, 207, 0.25);
+  border: 1px solid rgba(17, 17, 17, 0.18);
   opacity: 0;
   transform: scale(0.86);
   transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
@@ -160,9 +160,10 @@
   place-items: center;
   width: 3.4rem;
   height: 3.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
   transition:
     background 0.3s ease,
     border-color 0.3s ease,
@@ -178,13 +179,13 @@
 
 .node :global(path[opacity]) {
   fill: #8ed8cf;
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .stepIndex {
   display: block;
   margin-top: 0.55rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: #777777;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -197,7 +198,7 @@
 
 .copy h3 {
   margin: 0 0 0.4rem;
-  color: rgba(255, 255, 255, 0.88);
+  color: #222222;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -211,33 +212,33 @@
 }
 
 .stepDone .node {
-  border-color: rgba(142, 216, 207, 0.45);
-  background: rgba(142, 216, 207, 0.12);
-  color: #8ed8cf;
+  border-color: rgba(17, 17, 17, 0.35);
+  background: #f3f3f3;
+  color: #111111;
 }
 
 .stepActive .nodeRing {
   opacity: 1;
   transform: scale(1);
-  border-color: #8ed8cf;
+  border-color: #111111;
   animation: pulseRing 1.8s ease-out infinite;
 }
 
 .stepActive .node {
-  border-color: #8ed8cf;
-  background: #8ed8cf;
-  color: #111111;
+  border-color: #111111;
+  background: #111111;
+  color: #8ed8cf;
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(142, 216, 207, 0.28);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
 }
 
 .stepActive .node :global(path[opacity]) {
-  fill: #111111;
+  fill: #8ed8cf;
 }
 
 .stepActive .stepIndex,
 .stepActive .copy h3 {
-  color: #8ed8cf;
+  color: #111111;
 }
 
 .panel {
@@ -246,10 +247,9 @@
   width: min(520px, 100%);
   margin: 0 auto;
   padding: 1.25rem 1.3rem 1.35rem;
-  border: 1px solid rgba(142, 216, 207, 0.35);
-  background:
-    linear-gradient(145deg, rgba(142, 216, 207, 0.12), rgba(255, 255, 255, 0.03));
-  backdrop-filter: blur(10px);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
   text-align: center;
   opacity: 0;
   transform: translateY(16px);
@@ -262,7 +262,7 @@
 }
 
 .panelLabel {
-  color: #8ed8cf;
+  color: #111111;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -270,7 +270,7 @@
 }
 
 .panel strong {
-  color: #ffffff;
+  color: #111111;
   font-size: clamp(1.15rem, 2vw, 1.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -279,7 +279,7 @@
 
 .panel p {
   margin: 0;
-  color: rgba(245, 245, 245, 0.72);
+  color: #3a3a3a;
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.55;
@@ -293,9 +293,9 @@
   min-height: 48px;
   margin-top: 0.55rem;
   padding: 0.7rem 1.4rem;
-  border: 1px solid #8ed8cf;
-  background: #8ed8cf;
-  color: #111111;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
@@ -303,15 +303,15 @@
 }
 
 .cta:hover {
-  background: transparent;
-  color: #8ed8cf;
+  background: #ffffff;
+  color: #111111;
   transform: translateY(-1px);
 }
 
 @keyframes pulseRing {
   0% {
     transform: scale(0.92);
-    opacity: 0.95;
+    opacity: 0.9;
   }
   100% {
     transform: scale(1.28);
@@ -345,15 +345,14 @@
     left: 7%;
     right: 7%;
     height: 2px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(17, 17, 17, 0.12);
     overflow: hidden;
   }
 
   .progressFill {
     height: 100%;
     width: var(--progress, 0%);
-    background: linear-gradient(90deg, #8ed8cf, #ffffff);
-    box-shadow: 0 0 18px rgba(142, 216, 207, 0.55);
+    background: linear-gradient(90deg, #8ed8cf, #111111);
     transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 

@@ -42,6 +42,10 @@
   line-height: 1.6;
 }
 
+.slider {
+  position: relative;
+}
+
 .row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -49,6 +53,56 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.mobileNav {
+  display: none;
+}
+
+.navBtn,
+.dot {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #111111;
+  color: #ffffff;
+}
+
+.navBtn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.navBtn:hover {
+  background: #000000;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.22);
+  transition: width 0.18s ease, background-color 0.18s ease;
+}
+
+.dotActive {
+  width: 1.35rem;
+  background: #111111;
 }
 
 .card {
@@ -199,33 +253,80 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .inner {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .header,
+  .footer {
     width: min(1180px, calc(100% - 1.5rem));
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .row {
     display: flex;
-    gap: 0.85rem;
+    gap: 0;
+    margin: 0;
+    padding: 0.15rem 0 0.55rem;
     overflow-x: auto;
-    padding-bottom: 0.35rem;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
   }
 
   .card {
-    flex: 0 0 min(78vw, 260px);
+    flex: 0 0 100%;
+    width: 100%;
     scroll-snap-align: start;
+    animation: none;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cardActive {
+    opacity: 1;
+    border-color: rgba(17, 17, 17, 0.28);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .art {
+    min-height: 11rem;
+    overflow: hidden;
+  }
+
+  .art img {
+    width: min(100%, 15rem);
+    transform: scale(1.18);
   }
 
   .card h3 {
     min-height: 0;
+  }
+
+  .mobileNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: min(1180px, calc(100% - 1.5rem));
+    margin: 0.95rem auto 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card {
     animation: none;
+    transition: none;
   }
 
   .cta:hover {

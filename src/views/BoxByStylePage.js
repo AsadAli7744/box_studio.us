@@ -6,7 +6,7 @@ import { absoluteUrl, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './BoxByStylePage.module.css';
 
-const STYLE_IMAGE = '/images/box-styles/style-diagram.jpg';
+const OG_IMAGE = BOX_STYLES[0]?.image || '/images/box-styles/style-diagram.jpg';
 
 export default function BoxByStylePage() {
   usePageMeta({
@@ -14,7 +14,7 @@ export default function BoxByStylePage() {
     description:
       'Explore Box Studio carton and tray styles — reverse tuck, straight tuck, seal end, trays, dispensers, and more. Request a custom packaging quote.',
     path: '/box-by-style',
-    image: absoluteUrl(STYLE_IMAGE),
+    image: absoluteUrl(OG_IMAGE),
   });
 
   return (
@@ -29,7 +29,7 @@ export default function BoxByStylePage() {
       </header>
 
       <ul className={styles.grid}>
-        {BOX_STYLES.map(({ slug, title, code }) => (
+        {BOX_STYLES.map(({ slug, title, code, image }) => (
           <li key={slug} id={slug} className={styles.card}>
             <div className={styles.cardTop}>
               <span className={styles.brand}>{site.name}</span>
@@ -38,8 +38,8 @@ export default function BoxByStylePage() {
 
             <div className={styles.art}>
               <img
-                src={STYLE_IMAGE}
-                alt=""
+                src={image}
+                alt={title}
                 loading="lazy"
                 decoding="async"
               />

@@ -137,9 +137,21 @@ function Hero({ hero }) {
             <SendIcon />
             <span>Get Free Quote</span>
           </Link>
-          <a href="tel:+12254835392" className={styles.heroMobileBtn}>
-            <PhoneIcon />
-            <span>Call Now</span>
+          <a
+            href={`mailto:${site.email}`}
+            className={styles.heroMobileIconBtn}
+            aria-label={`Email ${site.email}`}
+          >
+            <EmailIcon />
+          </a>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.heroMobileIconBtn} ${styles.heroMobileWhatsapp}`}
+            aria-label="Chat on WhatsApp"
+          >
+            <WhatsAppIcon />
           </a>
         </div>
       </div>
@@ -208,6 +220,38 @@ function LatestUpdates({ industries, config }) {
   );
 }
 
+function IndustryPairs({ industries }) {
+  return (
+    <section
+      className={`${styles.section} ${styles.industryPairsSection}`}
+      aria-labelledby="industry-pairs-heading"
+    >
+      <div className={styles.sectionInner}>
+        <header className={styles.industryPairsHeader}>
+          <p className={styles.industryPairsEyebrow}>Shop by industry</p>
+          <h2 id="industry-pairs-heading">Browse packaging by category</h2>
+        </header>
+
+        <div className={styles.industryPairs}>
+          {industries.map((item) => (
+            <article key={item.slug} className={styles.updateCard}>
+              <Link href={item.href}>
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>{item.title}</h3>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HcpHomePage() {
   const { categories, home } = useCatalog();
   const industries = buildIndustryGroups(categories);
@@ -239,6 +283,7 @@ export default function HcpHomePage() {
       <HomeFeatures />
       <BoxByStyle />
       <LatestUpdates industries={industries} config={industriesSection} />
+      <IndustryPairs industries={industries} />
       <HowItWorksAdvanced />
       <Testimonials />
       <HomeBlogs />

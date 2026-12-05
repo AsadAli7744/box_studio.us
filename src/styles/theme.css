@@ -32,22 +32,22 @@
   --theme-ink-inverse: #ffffff;
 
   /* Top Utility Bar */
-  --theme-topbar-bg: #111111;
+  --theme-topbar-bg: #0a0a0a;
   --theme-topbar-text: #ffffff;
-  --theme-topbar-btn-bg: var(--theme-accent);
-  --theme-topbar-btn-hover: var(--theme-accent-hover);
+  --theme-topbar-btn-bg: #ffffff;
+  --theme-topbar-btn-hover: #8ed8cf;
   --theme-topbar-btn-text: #111111;
 
   /* Header & Navigation */
   --theme-header-bg: #ffffff;
   --theme-nav-bg: #ffffff;
   --theme-nav-text: #111111;
-  --theme-nav-hover: var(--theme-accent);
-  --theme-nav-cta-bg: var(--theme-accent);
-  --theme-nav-cta-hover: var(--theme-accent-hover);
-  --theme-nav-cta-text: #111111;
-  --theme-search-bg: #ffffff;
-  --theme-search-border: #d0d0d0;
+  --theme-nav-hover: #000000;
+  --theme-nav-cta-bg: #111111;
+  --theme-nav-cta-hover: #000000;
+  --theme-nav-cta-text: #ffffff;
+  --theme-search-bg: #f7f7f7;
+  --theme-search-border: #cfcfcf;
 
   /* Mega Menu Dropdown */
   --theme-megamenu-bg: #ffffff;

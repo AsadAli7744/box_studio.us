@@ -151,7 +151,23 @@ function BlogCard({ item, variant }) {
   return <ImageCard item={item} />;
 }
 
+function MobileSimpleCard({ item }) {
+  return (
+    <Link href={item.href} className={styles.mobileCard}>
+      <div className={styles.mobileMedia}>
+        <img src={item.image} alt="" loading="lazy" decoding="async" />
+      </div>
+      <div className={styles.mobileBody}>
+        <h3>{item.title}</h3>
+        <p>{item.excerpt}</p>
+      </div>
+    </Link>
+  );
+}
+
 export default function HomeBlogs() {
+  const mobileItems = FEATURED.slice(0, 4);
+
   return (
     <section className={styles.section} aria-labelledby="home-blogs-heading">
       <div className={styles.inner}>
@@ -171,6 +187,14 @@ export default function HomeBlogs() {
             </article>
           ))}
         </div>
+
+        <ul className={styles.mobileList}>
+          {mobileItems.map((item) => (
+            <li key={item.slug}>
+              <MobileSimpleCard item={item} />
+            </li>
+          ))}
+        </ul>
 
         <div className={styles.footer}>
           <Link href="/updates" className={styles.allLink}>

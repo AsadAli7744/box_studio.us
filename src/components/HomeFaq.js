@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import Link from 'next/link';
 import { CiCircleChevDown } from 'react-icons/ci';
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 import { site } from '../data/site';
 import styles from './HomeFaq.module.css';
 
@@ -12,14 +10,8 @@ const FAQS = [
     q: '1. How do I request a custom box quote?',
     a: (
       <>
-        Open the{' '}
-        <Link href="/quote">quote form</Link>, share box style, size, material, finish, and
-        quantity, then attach artwork if you have it. You can also email{' '}
-        <a href={`mailto:${site.email}`}>{site.email}</a> or message us on{' '}
-        <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">
-          Instagram
-        </a>
-        .
+        Open the quote form, share box style, size, material, finish, and quantity, then attach
+        artwork if you have it. You can also email {site.email} or message us on Instagram.
       </>
     ),
   },
@@ -140,36 +132,6 @@ export default function HomeFaq() {
               </article>
             );
           })}
-        </div>
-
-        <div className={styles.socialPill}>
-          <a
-            href={site.social.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Box Studio on Instagram"
-          >
-            <FaInstagram />
-            <span>boxstudio.us</span>
-          </a>
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Box Studio on LinkedIn"
-          >
-            <FaLinkedinIn />
-            <span>Box Studio</span>
-          </a>
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Box Studio on Facebook"
-          >
-            <FaFacebookF />
-            <span>Facebook</span>
-          </a>
         </div>
       </div>
     </section>

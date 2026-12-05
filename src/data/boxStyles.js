@@ -1,9 +1,44 @@
+const STYLE_FALLBACK = '/images/box-styles/style-diagram.jpg';
+
 export const BOX_STYLES = [
   {
     slug: 'double-glue-side-wall-tray-sleeve',
     title: 'Custom Double Glue Side Wall Tray & Sleeve',
     code: 'Tray Sleeve - 01',
     art: 'tray',
+    image: '/images/box-styles/double-glue-side-wall.png',
+    featured: true,
+  },
+  {
+    slug: 'pillow-box',
+    title: 'Custom Pillow Boxes',
+    code: 'Pillow - 01',
+    art: 'pillow',
+    image: '/images/box-styles/pillow-box.png',
+    featured: true,
+  },
+  {
+    slug: 'reverse-tuck-end',
+    title: 'Custom Reverse Tuck End Boxes',
+    code: 'Reverse Tuck - 01',
+    art: 'tuck',
+    image: '/images/box-styles/reverse-tuck-end.png',
+    featured: true,
+  },
+  {
+    slug: 'briefcase-gift-box',
+    title: 'Custom Briefcase Gift Boxes',
+    code: 'Briefcase - 01',
+    art: 'briefcase',
+    image: '/images/box-styles/briefcase-gift-box.png',
+    featured: true,
+  },
+  {
+    slug: 'four-corner-display-lid',
+    title: 'Custom Four Corner With Display Lid',
+    code: 'Four Corner Lid - 01',
+    art: 'tray',
+    image: '/images/box-styles/four-corner-display-lid.png',
     featured: false,
   },
   {
@@ -11,20 +46,15 @@ export const BOX_STYLES = [
     title: 'Custom Multi Purpose Header',
     code: 'Header - 01',
     art: 'header',
+    image: STYLE_FALLBACK,
     featured: false,
-  },
-  {
-    slug: 'reverse-tuck-end',
-    title: 'Custom Reverse Tuck End Boxes',
-    code: 'Reverse Tuck - 01',
-    art: 'tuck',
-    featured: true,
   },
   {
     slug: 'reverse-tuck-end-lock',
     title: 'Custom Reverse Tuck End with Lock',
     code: 'RTE Lock - 01',
     art: 'lock',
+    image: '/images/box-styles/reverse-tuck-end.png',
     featured: false,
   },
   {
@@ -32,13 +62,15 @@ export const BOX_STYLES = [
     title: 'Custom Straight Tuck End',
     code: 'Straight Tuck - 01',
     art: 'straight',
-    featured: true,
+    image: '/images/box-styles/reverse-tuck-end.png',
+    featured: false,
   },
   {
     slug: 'roll-end-tuck-top',
     title: 'Roll End Tuck Top (RETT)',
     code: 'RETT - 01',
     art: 'rett',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -46,13 +78,15 @@ export const BOX_STYLES = [
     title: 'Simplex Tray',
     code: 'Simplex Tray - 01',
     art: 'tray',
-    featured: true,
+    image: '/images/box-styles/four-corner-display-lid.png',
+    featured: false,
   },
   {
     slug: 'roll-end-tray',
     title: 'Roll End Tray',
     code: 'Roll End Tray - 01',
     art: 'tray',
+    image: '/images/box-styles/four-corner-display-lid.png',
     featured: false,
   },
   {
@@ -60,6 +94,7 @@ export const BOX_STYLES = [
     title: 'Custom Tuck End Auto Bottom',
     code: 'Auto Bottom - 01',
     art: 'auto',
+    image: '/images/box-styles/reverse-tuck-end.png',
     featured: false,
   },
   {
@@ -67,6 +102,7 @@ export const BOX_STYLES = [
     title: 'Custom Triangular Tray Lid',
     code: 'Tri Tray - 01',
     art: 'triangle',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -74,6 +110,7 @@ export const BOX_STYLES = [
     title: 'Custom Straight Tuck with Rise up Insert',
     code: 'Rise Insert - 01',
     art: 'insert',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -81,6 +118,7 @@ export const BOX_STYLES = [
     title: 'Custom Straight Tuck with Customizable Window',
     code: 'Window Tuck - 01',
     art: 'window',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -88,6 +126,7 @@ export const BOX_STYLES = [
     title: 'Custom Seal End with Tear Open & Lock',
     code: 'Seal Lock - 01',
     art: 'seal',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -95,6 +134,7 @@ export const BOX_STYLES = [
     title: 'Custom Seal End with Tear Open',
     code: 'Seal Tear - 01',
     art: 'seal',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -102,13 +142,15 @@ export const BOX_STYLES = [
     title: 'Custom Seal End Boxes',
     code: 'Seal End - 01',
     art: 'seal',
-    featured: true,
+    image: STYLE_FALLBACK,
+    featured: false,
   },
   {
     slug: 'roll-end-with-lid',
     title: 'Custom Roll End with Lid',
     code: 'Roll End Lid - 01',
     art: 'rett',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -116,6 +158,7 @@ export const BOX_STYLES = [
     title: 'Custom Pinch Lock Tray',
     code: 'Pinch Tray - 01',
     art: 'tray',
+    image: '/images/box-styles/four-corner-display-lid.png',
     featured: false,
   },
   {
@@ -123,6 +166,7 @@ export const BOX_STYLES = [
     title: 'Custom Perforated Dispenser Boxes',
     code: 'Dispenser - 01',
     art: 'dispenser',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -130,6 +174,7 @@ export const BOX_STYLES = [
     title: 'Custom Panel Hanger Snap Lock Bottom',
     code: 'Panel Hang - 01',
     art: 'hanger',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -137,6 +182,7 @@ export const BOX_STYLES = [
     title: 'Custom Full Overlap Seal End',
     code: 'Full Overlap - 01',
     art: 'seal',
+    image: STYLE_FALLBACK,
     featured: false,
   },
   {
@@ -144,6 +190,7 @@ export const BOX_STYLES = [
     title: 'Custom Four Corner Tray',
     code: 'Four Corner - 01',
     art: 'tray',
+    image: '/images/box-styles/four-corner-display-lid.png',
     featured: false,
   },
   {
@@ -151,6 +198,7 @@ export const BOX_STYLES = [
     title: 'Custom Flip Out Open Dispenser Box',
     code: 'Flip Dispenser - 01',
     art: 'dispenser',
+    image: STYLE_FALLBACK,
     featured: false,
   },
 ];

@@ -153,7 +153,7 @@ export function HcpHomeHeader() {
                 }}
                 onClick={() => setCategoriesOpen((current) => !current)}
               >
-                By Industry
+                Shop By Industry
                 <span className={styles.caret} aria-hidden="true" />
               </button>
               <div
@@ -219,6 +219,7 @@ export function HcpHomeHeader() {
                 </div>
               </div>
             </div>
+            <Link href="/box-by-style">Shop By Style</Link>
             {navLinks.slice(1).map((item) => (
               <Link key={item.href} href={item.href}>{item.label}</Link>
             ))}
@@ -226,7 +227,9 @@ export function HcpHomeHeader() {
 
           <div className={styles.navCtas}>
             <Link href="/quote" className={styles.navCtaBtn}>Request a Quote</Link>
-            <Link href="/industries" className={styles.navCtaBtn}>Shop By Industry</Link>
+            <Link href="/industries" className={`${styles.navCtaBtn} ${styles.navCtaGhost}`}>
+              Shop By Industry
+            </Link>
           </div>
         </div>
       </div>
@@ -238,8 +241,12 @@ export function HcpHomeHeader() {
         </Link>
 
         <div className={styles.mobileActions}>
-          <a href="tel:+12254835392" className={styles.mobilePhoneBtn}>
-            {site.phone}
+          <a
+            href={`mailto:${site.email}`}
+            className={styles.mobileEmailBtn}
+            aria-label={`Email ${site.email}`}
+          >
+            {site.email}
           </a>
           <button
             type="button"
@@ -302,6 +309,9 @@ export function HcpHomeHeader() {
               </Link>
             ))}
           </div>
+          <Link href="/box-by-style" onClick={() => setOpen(false)}>
+            Shop By Style
+          </Link>
           {navLinks.slice(1).map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
