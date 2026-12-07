@@ -25,7 +25,7 @@ function isInternalNavLink(anchor) {
 export function LoadingProvider({ children }) {
   const pathname = usePathname();
   // Skip the blocking boot overlay on home routes so hero can paint immediately.
-  const [boot, setBoot] = useState(() => pathname !== '/' && pathname !== '/home-3');
+  const [boot, setBoot] = useState(() => pathname !== '/');
   const [count, setCount] = useState(0);
   const hideTimer = useRef(0);
 
@@ -54,7 +54,7 @@ export function LoadingProvider({ children }) {
   );
 
   useEffect(() => {
-    if (pathname === '/' || pathname === '/home-3') {
+    if (pathname === '/') {
       setBoot(false);
       setCount(0);
       return undefined;
@@ -73,7 +73,7 @@ export function LoadingProvider({ children }) {
       try {
         const url = new URL(anchor.getAttribute('href'), window.location.origin);
         // Home routes should paint immediately — don't block with the global overlay.
-        if (url.pathname === '/' || url.pathname === '/home-3') return;
+        if (url.pathname === '/') return;
       } catch {
         return;
       }
@@ -86,7 +86,7 @@ export function LoadingProvider({ children }) {
       try {
         const url = new URL(action, window.location.origin);
         if (url.origin !== window.location.origin) return;
-        if (url.pathname === '/' || url.pathname === '/home-3') return;
+        if (url.pathname === '/') return;
       } catch {
         return;
       }

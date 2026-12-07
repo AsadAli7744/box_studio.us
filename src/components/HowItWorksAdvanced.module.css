@@ -2,8 +2,10 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, #f7fbfa 0%, #eef8f6 48%, #e7f5f2 100%);
-  color: #111111;
+  background:
+    radial-gradient(ellipse 45% 50% at 10% 15%, rgba(110, 196, 184, 0.2), transparent 60%),
+    linear-gradient(180deg, #f8fbfa 0%, #eef6f3 55%, #e7f2ef 100%);
+  color: var(--theme-ink-strong);
 }
 
 .glowA,
@@ -147,7 +149,8 @@
   position: absolute;
   width: 4.4rem;
   height: 4.4rem;
-  border: 1px solid rgba(17, 17, 17, 0.18);
+  border: 1px solid rgba(110, 196, 184, 0.45);
+  border-radius: 50%;
   opacity: 0;
   transform: scale(0.86);
   transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
@@ -160,10 +163,11 @@
   place-items: center;
   width: 3.4rem;
   height: 3.4rem;
-  border: 1px solid rgba(17, 17, 17, 0.16);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-sm);
   background: #ffffff;
-  color: #111111;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  color: var(--theme-ink-strong);
+  box-shadow: var(--theme-shadow-sm);
   transition:
     background 0.3s ease,
     border-color 0.3s ease,
@@ -212,33 +216,33 @@
 }
 
 .stepDone .node {
-  border-color: rgba(17, 17, 17, 0.35);
-  background: #f3f3f3;
-  color: #111111;
+  border-color: rgba(22, 48, 42, 0.28);
+  background: var(--theme-accent-soft);
+  color: var(--theme-primary);
 }
 
 .stepActive .nodeRing {
   opacity: 1;
   transform: scale(1);
-  border-color: #111111;
+  border-color: var(--theme-accent);
   animation: pulseRing 1.8s ease-out infinite;
 }
 
 .stepActive .node {
-  border-color: #111111;
-  background: #111111;
-  color: #8ed8cf;
+  border-color: var(--theme-primary);
+  background: var(--theme-primary);
+  color: var(--theme-accent);
   transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--theme-shadow-md);
 }
 
 .stepActive .node :global(path[opacity]) {
-  fill: #8ed8cf;
+  fill: var(--theme-accent);
 }
 
 .stepActive .stepIndex,
 .stepActive .copy h3 {
-  color: #111111;
+  color: var(--theme-primary);
 }
 
 .panel {
@@ -246,10 +250,11 @@
   gap: 0.55rem;
   width: min(520px, 100%);
   margin: 0 auto;
-  padding: 1.25rem 1.3rem 1.35rem;
-  border: 1px solid rgba(17, 17, 17, 0.12);
+  padding: 1.35rem 1.4rem 1.45rem;
+  border: 1px solid var(--theme-card-border);
+  border-radius: var(--theme-radius-md);
   background: #ffffff;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--theme-shadow-md);
   text-align: center;
   opacity: 0;
   transform: translateY(16px);
@@ -293,8 +298,9 @@
   min-height: 48px;
   margin-top: 0.55rem;
   padding: 0.7rem 1.4rem;
-  border: 1px solid #111111;
-  background: #111111;
+  border: 1px solid var(--theme-primary);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-primary);
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;

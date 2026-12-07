@@ -1,87 +1,101 @@
 /**
- * Centralized Base Theme Variables
+ * Box Studio Design System
  * ---------------------------------------------------------------------------
- * Black & white Box Studio palette. Layout/styling stays in component CSS;
- * swap these values to recolor the site.
+ * Elegant mint-charcoal packaging brand language.
+ * Soft surfaces, controlled radius, quiet elevation.
  */
 :root {
   /* Core Surfaces */
-  --theme-bg: #ffffff;
-  --theme-bg-warm: #f5f5f5;
-  --theme-bg-alt: #f0f0f0;
+  --theme-bg: #f6f8f7;
+  --theme-bg-warm: #eef4f2;
+  --theme-bg-alt: #e5efec;
   --theme-surface: #ffffff;
-  --theme-surface-soft: #fafafa;
-  --theme-surface-muted: #ececec;
+  --theme-surface-soft: #f9fbfa;
+  --theme-surface-muted: #e8f0ed;
 
-  /* Brand & Accent Colors */
-  --theme-primary: #111111;
-  --theme-primary-hover: #000000;
-  --theme-secondary: #1a1a1a;
-  --theme-accent: #8ed8cf;
-  --theme-accent-hover: #6fc4ba;
-  --theme-accent-soft: #e8f7f5;
-  --theme-accent-text: #111111;
-  --theme-highlight: #8ed8cf;
-  --theme-gold: #8ed8cf;
+  /* Brand & Accent */
+  --theme-primary: #16302a;
+  --theme-primary-hover: #0f221e;
+  --theme-secondary: #1f3d35;
+  --theme-accent: #6ec4b8;
+  --theme-accent-hover: #54b0a3;
+  --theme-accent-soft: #e4f5f1;
+  --theme-accent-text: #16302a;
+  --theme-highlight: #6ec4b8;
+  --theme-gold: #6ec4b8;
 
   /* Typography & Ink */
-  --theme-ink: #222222;
-  --theme-ink-strong: #111111;
-  --theme-ink-muted: #666666;
-  --theme-ink-subtle: #777777;
+  --theme-ink: #2a3532;
+  --theme-ink-strong: #12241f;
+  --theme-ink-muted: #5c6b66;
+  --theme-ink-subtle: #7a8a84;
   --theme-ink-inverse: #ffffff;
 
+  /* Radius scale — soft for media/cards, tighter for controls */
+  --theme-radius-xs: 8px;
+  --theme-radius-sm: 12px;
+  --theme-radius-md: 16px;
+  --theme-radius-lg: 22px;
+  --theme-radius-xl: 28px;
+
   /* Top Utility Bar */
-  --theme-topbar-bg: #0a0a0a;
+  --theme-topbar-bg: #12241f;
   --theme-topbar-text: #ffffff;
   --theme-topbar-btn-bg: #ffffff;
-  --theme-topbar-btn-hover: #8ed8cf;
-  --theme-topbar-btn-text: #111111;
+  --theme-topbar-btn-hover: #6ec4b8;
+  --theme-topbar-btn-text: #16302a;
 
   /* Header & Navigation */
-  --theme-header-bg: #ffffff;
+  --theme-header-bg: rgba(255, 255, 255, 0.92);
   --theme-nav-bg: #ffffff;
-  --theme-nav-text: #111111;
-  --theme-nav-hover: #000000;
-  --theme-nav-cta-bg: #111111;
-  --theme-nav-cta-hover: #000000;
+  --theme-nav-text: #16302a;
+  --theme-nav-hover: #0f221e;
+  --theme-nav-cta-bg: #16302a;
+  --theme-nav-cta-hover: #0f221e;
   --theme-nav-cta-text: #ffffff;
-  --theme-search-bg: #f7f7f7;
-  --theme-search-border: #cfcfcf;
+  --theme-search-bg: #f3f7f5;
+  --theme-search-border: #d5e2dd;
 
-  /* Mega Menu Dropdown */
+  /* Mega Menu */
   --theme-megamenu-bg: #ffffff;
-  --theme-megamenu-border: #e0e0e0;
-  --theme-megamenu-promo-bg: #8ed8cf;
-  --theme-megamenu-promo-text: #111111;
-  --theme-megamenu-promo-cta-bg: #111111;
+  --theme-megamenu-border: #dce8e4;
+  --theme-megamenu-promo-bg: #6ec4b8;
+  --theme-megamenu-promo-text: #12241f;
+  --theme-megamenu-promo-cta-bg: #16302a;
   --theme-megamenu-promo-cta-text: #ffffff;
 
-  /* Home Hero Section */
-  --theme-hero-bg: #f2f2f2;
+  /* Home Hero */
+  --theme-hero-bg:
+    radial-gradient(ellipse 65% 70% at 88% 35%, rgba(110, 196, 184, 0.28), transparent 58%),
+    linear-gradient(135deg, #fbfcfb 0%, #eef6f3 46%, #e6f1ee 100%);
   --theme-hero-frame-bg: #ffffff;
-  --theme-hero-text: #111111;
+  --theme-hero-text: #12241f;
   --theme-hero-btn-bg: var(--theme-accent);
   --theme-hero-btn-hover: var(--theme-accent-hover);
-  --theme-hero-btn-text: #111111;
+  --theme-hero-btn-text: #12241f;
 
   /* Floating Contact Dock */
-  --theme-dock-phone: #111111;
-  --theme-dock-email: #111111;
-  --theme-dock-whatsapp: #111111;
+  --theme-dock-phone: #16302a;
+  --theme-dock-email: #16302a;
+  --theme-dock-whatsapp: #25d366;
   --theme-dock-text: #ffffff;
 
   /* Footer */
-  --theme-footer-bg: #8ed8cf;
-  --theme-footer-text: #111111;
-  --theme-footer-muted: #3a3a3a;
-  --theme-footer-accent: #111111;
+  --theme-footer-bg: #16302a;
+  --theme-footer-text: #f4faf8;
+  --theme-footer-muted: #b7c9c3;
+  --theme-footer-accent: #6ec4b8;
 
-  /* Borders, Lines & Elevation */
-  --theme-border: rgba(17, 17, 17, 0.12);
-  --theme-border-strong: rgba(17, 17, 17, 0.28);
-  --theme-danger: #8c3a32;
-  --theme-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
-  --theme-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.1);
-  --theme-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
+  /* Borders & Elevation */
+  --theme-border: rgba(22, 48, 42, 0.1);
+  --theme-border-strong: rgba(22, 48, 42, 0.22);
+  --theme-danger: #9b3f38;
+  --theme-shadow-sm: 0 6px 18px rgba(18, 36, 31, 0.06);
+  --theme-shadow-md: 0 14px 36px rgba(18, 36, 31, 0.09);
+  --theme-shadow-lg: 0 28px 64px rgba(18, 36, 31, 0.12);
+
+  /* Shared section helpers */
+  --theme-section-pad-y: clamp(3.5rem, 7vw, 6rem);
+  --theme-card-bg: #ffffff;
+  --theme-card-border: rgba(22, 48, 42, 0.08);
 }

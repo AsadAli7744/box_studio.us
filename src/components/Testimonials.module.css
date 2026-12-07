@@ -1,5 +1,5 @@
 .section {
-  --green: #8ed8cf;
+  --green: var(--theme-accent, #6ec4b8);
   box-sizing: border-box;
   max-width: 940px;
   margin-inline: auto;

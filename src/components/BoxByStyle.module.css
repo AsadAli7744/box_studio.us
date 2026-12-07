@@ -1,7 +1,9 @@
 .section {
   width: 100%;
-  background: #f3f3f3;
-  color: #111111;
+  background:
+    radial-gradient(ellipse 55% 50% at 90% 10%, rgba(110, 196, 184, 0.14), transparent 55%),
+    linear-gradient(180deg, #f4f8f6 0%, #eef4f2 100%);
+  color: var(--theme-ink-strong);
 }
 
 .inner {
@@ -18,7 +20,7 @@
 
 .eyebrow {
   margin: 0 0 0.7rem;
-  color: #111111;
+  color: var(--theme-primary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -36,7 +38,7 @@
 
 .lead {
   margin: 0 auto;
-  color: #3a3a3a;
+  color: var(--theme-ink-muted);
   font-size: 1.02rem;
   font-weight: 500;
   line-height: 1.6;
@@ -72,7 +74,8 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: #111111;
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-primary);
   color: #ffffff;
 }
 
@@ -82,7 +85,7 @@
 }
 
 .navBtn:hover {
-  background: #000000;
+  background: var(--theme-primary-hover);
 }
 
 .dots {
@@ -102,7 +105,7 @@
 
 .dotActive {
   width: 1.35rem;
-  background: #111111;
+  background: var(--theme-primary);
 }
 
 .card {
@@ -110,13 +113,20 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: 1.05rem 1rem 1.15rem;
-  background: #ffffff;
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  padding: 1.15rem 1.05rem 1.2rem;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-card-border);
+  border-radius: var(--theme-radius-md);
+  box-shadow: var(--theme-shadow-sm);
   text-align: center;
   animation: styleRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--style-index, 0) * 60ms);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--theme-shadow-md);
 }
 
 .cardTop {
@@ -129,7 +139,7 @@
 }
 
 .brand {
-  color: #111111;
+  color: var(--theme-ink-strong);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -144,8 +154,9 @@
   align-items: center;
   justify-content: center;
   padding: 0.28rem 0.55rem;
-  background: #8ed8cf;
-  color: #111111;
+  border-radius: var(--theme-radius-xs);
+  background: var(--theme-accent);
+  color: var(--theme-accent-text);
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -158,7 +169,10 @@
   place-items: center;
   width: 100%;
   min-height: 8.25rem;
-  margin: 0.2rem 0 0.1rem;
+  margin: 0.35rem 0 0.25rem;
+  padding: 0.35rem;
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-accent-soft);
 }
 
 .art img {
@@ -170,7 +184,7 @@
 
 .code {
   margin: 0 0 0.55rem;
-  color: #777777;
+  color: var(--theme-ink-subtle);
   font-size: 0.78rem;
   font-style: italic;
   font-weight: 500;
@@ -180,7 +194,7 @@
 .card h3 {
   margin: 0 0 1rem;
   min-height: 2.7em;
-  color: #111111;
+  color: var(--theme-ink-strong);
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -195,8 +209,9 @@
   min-height: 48px;
   margin-top: auto;
   padding: 0.7rem 1rem;
-  border: 1px solid #111111;
-  background: #111111;
+  border: 1px solid var(--theme-primary);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-primary);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 700;
@@ -206,7 +221,7 @@
 
 .cta:hover {
   background: #ffffff;
-  color: #111111;
+  color: var(--theme-primary);
   transform: translateY(-1px);
 }
 
@@ -222,8 +237,9 @@
   justify-content: center;
   min-height: 48px;
   padding: 0.7rem 1.35rem;
-  border: 1px solid #111111;
-  background: #111111;
+  border: 1px solid var(--theme-primary);
+  border-radius: var(--theme-radius-sm);
+  background: var(--theme-primary);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 700;
@@ -233,7 +249,7 @@
 
 .allLink:hover {
   background: #ffffff;
-  color: #111111;
+  color: var(--theme-primary);
 }
 
 @keyframes styleRise {
@@ -285,18 +301,19 @@
   }
 
   .card {
-    flex: 0 0 100%;
-    width: 100%;
-    scroll-snap-align: start;
+    flex: 0 0 calc(100% - 1.5rem);
+    width: calc(100% - 1.5rem);
+    margin-inline: 0.75rem;
+    scroll-snap-align: center;
     animation: none;
-    opacity: 0.72;
+    opacity: 0.78;
     transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .cardActive {
     opacity: 1;
-    border-color: rgba(17, 17, 17, 0.28);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+    border-color: rgba(110, 196, 184, 0.55);
+    box-shadow: var(--theme-shadow-md);
   }
 
   .art {

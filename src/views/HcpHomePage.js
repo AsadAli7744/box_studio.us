@@ -2,21 +2,21 @@
 
 import Link from 'next/link';
 import Testimonials from '../components/Testimonials';
-import BoxByStyle from '../components/BoxByStyle';
+// import BoxByStyle from '../components/BoxByStyle';
 import HomeBlogs from '../components/HomeBlogs';
 import HomeFaq from '../components/HomeFaq';
 import HomeFeatures from '../components/HomeFeatures';
 import HowItWorksAdvanced from '../components/HowItWorksAdvanced';
-import TrustedByBar from '../components/TrustedByBar';
+import SlidingPackColumns from '../components/SlidingPackColumns';
+// import TrustedByBar from '../components/TrustedByBar';
 import { useCatalog } from '../context/CatalogContext';
 import { buildIndustryGroups } from '../data/industries';
 import { absoluteUrl, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './HcpHomePage.module.css';
 
-const DEFAULT_HERO_DESKTOP = '/images/home hero/desktop.webp';
-const DEFAULT_HERO_MOBILE = '/images/home hero/mobile.webp';
 const WHATSAPP_NUMBER = '12254835392';
+const HERO_OG = '/images/cat-cosmetic-lineup.jpg';
 
 function Arrow() {
   return (
@@ -68,31 +68,37 @@ function TextLink({ href, children }) {
 }
 
 function Hero({ hero }) {
-  const headingText = (hero?.heading || 'Custom Packaging Boxes').replace(/\n+/g, ' ');
+  const headingText = (hero?.heading || 'Custom packaging boxes, printed for your brand').replace(/\n+/g, ' ');
+  const lead =
+    hero?.copy ||
+    hero?.p1 ||
+    'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.';
   const quoteHref = hero?.primaryHref || hero?.ctaHref || '/quote';
-  const desktopSrc = hero?.desktopImage || DEFAULT_HERO_DESKTOP;
-  const mobileSrc = hero?.mobileImage || DEFAULT_HERO_MOBILE;
-  const desktopAlt = hero?.desktopAlt || 'Premium custom printed packaging boxes — Custom Packaging Solution';
-  const mobileAlt = hero?.mobileAlt || desktopAlt;
+  const ctaText = hero?.primaryLabel || hero?.ctaText || 'Get a Quote';
 
   return (
     <section className={styles.heroSection} aria-labelledby="hcp-home-heading">
-      <h1 id="hcp-home-heading" className="sr-only">
-        {headingText}
-      </h1>
+      <div className={styles.heroInner}>
+        <div className={styles.heroCopy}>
+          <h1 id="hcp-home-heading">{headingText}</h1>
+          <p className={styles.heroLead}>{lead}</p>
+        </div>
 
-      <Link href={quoteHref} className={styles.heroDesktopLink} aria-label="Custom Packaging Solution — Get a Quote">
-        <img
-          src={desktopSrc}
-          alt={desktopAlt}
-          width={2091}
-          height={752}
-          className={styles.heroDesktopImg}
-          loading="eager"
-          fetchPriority="high"
-          decoding="sync"
-        />
-      </Link>
+        <div className={styles.heroVisual}>
+          <SlidingPackColumns />
+        </div>
+
+        <div className={styles.heroActions}>
+          <Link href={quoteHref} className={styles.heroPrimaryCta}>
+            <SendIcon />
+            <span>{ctaText}</span>
+          </Link>
+          <a href={`mailto:${site.email}`} className={styles.heroSecondaryCta}>
+            <EmailIcon />
+            <span>Email us</span>
+          </a>
+        </div>
+      </div>
 
       <div className={styles.leftDock} aria-label="Quick contact">
         <a
@@ -122,43 +128,6 @@ function Hero({ hero }) {
           <WhatsAppIcon />
         </a>
       </div>
-
-      <div className={styles.heroMobileWrap}>
-        <Link href={quoteHref} aria-label="Custom Packaging Solution — Get a Quote">
-          <img
-            src={mobileSrc}
-            alt={mobileAlt}
-            width={1106}
-            height={1422}
-            className={styles.heroMobileImg}
-            loading="eager"
-            fetchPriority="high"
-            decoding="sync"
-          />
-        </Link>
-        <div className={styles.heroMobileCtas}>
-          <Link href={quoteHref} className={styles.heroMobileBtn}>
-            <SendIcon />
-            <span>Get Free Quote</span>
-          </Link>
-          <a
-            href={`mailto:${site.email}`}
-            className={styles.heroMobileIconBtn}
-            aria-label={`Email ${site.email}`}
-          >
-            <EmailIcon />
-          </a>
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${styles.heroMobileIconBtn} ${styles.heroMobileWhatsapp}`}
-            aria-label="Chat on WhatsApp"
-          >
-            <WhatsAppIcon />
-          </a>
-        </div>
-      </div>
     </section>
   );
 }
@@ -168,7 +137,7 @@ function LatestUpdates({ industries, config }) {
   const lead =
     config?.lead ||
     config?.intro ||
-    'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.';
+    'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more.';
   const linkText = config?.linkText || 'Shop By Industry...';
   const linkHref = config?.linkHref || '/industries';
   const bannerHeadline =
@@ -194,13 +163,15 @@ function LatestUpdates({ industries, config }) {
             {industries.map((item, index) => (
               <article key={item.slug} className={styles.updateCard}>
                 <Link href={item.href}>
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
-                    decoding="async"
-                  />
+                  <div className={styles.updateMedia}>
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                    />
+                  </div>
                   <h3>{item.title}</h3>
                 </Link>
               </article>
@@ -214,7 +185,7 @@ function LatestUpdates({ industries, config }) {
               {bannerLinkText}
             </Link>
           </p>
-          <Link href={bannerLinkHref} aria-label="View all packaging industries">
+          <Link href={bannerLinkHref} aria-label="View all packaging industries" className={styles.industryMobileFrame}>
             <img
               src={mobileImage}
               alt={mobileImageAlt}
@@ -231,30 +202,35 @@ function LatestUpdates({ industries, config }) {
 function IndustryPairs({ industries }) {
   return (
     <section
-      className={`${styles.section} ${styles.industryPairsSection}`}
+      className={styles.industryPairsSection}
       aria-labelledby="industry-pairs-heading"
     >
-      <div className={styles.sectionInner}>
+      <div className={styles.industryPairsInner}>
         <header className={styles.industryPairsHeader}>
           <p className={styles.industryPairsEyebrow}>Shop by industry</p>
           <h2 id="industry-pairs-heading">Browse packaging by category</h2>
+          <p className={styles.industryPairsLead}>
+            Pick a category to explore structures, finishes, and quote-ready options.
+          </p>
         </header>
 
-        <div className={styles.industryPairs}>
+        <ul className={styles.industryPairs}>
           {industries.map((item) => (
-            <article key={item.slug} className={styles.updateCard}>
-              <Link href={item.href}>
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
+            <li key={item.slug} className={styles.industryPairCard}>
+              <Link href={item.href} className={styles.industryPairLink}>
+                <div className={styles.industryPairMedia}>
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <h3>{item.title}</h3>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -267,7 +243,6 @@ export default function HcpHomePage() {
   const seo = homeData.seo || {};
   const hero = homeData.hero || {};
   const industriesSection = homeData.industriesSection || {};
-  const heroDesktop = hero.desktopImage || DEFAULT_HERO_DESKTOP;
 
   usePageMeta({
     title: seo.metaTitle || 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
@@ -275,7 +250,7 @@ export default function HcpHomePage() {
       seo.metaDescription ||
       'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
     path: '/',
-    image: absoluteUrl(heroDesktop),
+    image: absoluteUrl(HERO_OG),
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -288,11 +263,11 @@ export default function HcpHomePage() {
   return (
     <div className={styles.home}>
       <Hero hero={hero} />
-      <TrustedByBar />
-      <HomeFeatures />
-      <BoxByStyle />
-      <LatestUpdates industries={industries} config={industriesSection} />
+      {/* <TrustedByBar /> */}
       <IndustryPairs industries={industries} />
+      <LatestUpdates industries={industries} config={industriesSection} />
+      <HomeFeatures />
+      {/* <BoxByStyle /> */}
       <HowItWorksAdvanced />
       <Testimonials />
       <HomeBlogs />
