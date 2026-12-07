@@ -45,10 +45,10 @@
 .heroCopy h1 {
   margin: 0 0 1rem;
   color: var(--theme-ink-strong);
-  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
   font-weight: 650;
   letter-spacing: -0.02em;
-  line-height: 1.18;
+  line-height: 1.15;
 }
 
 .heroLead {
@@ -484,8 +484,8 @@
 
   .heroCopy h1 {
     margin-bottom: 0.55rem;
-    font-size: clamp(1.55rem, 6.4vw, 1.9rem);
-    line-height: 1.18;
+    font-size: clamp(1.75rem, 7vw, 2.15rem);
+    line-height: 1.15;
   }
 
   .heroLead {
@@ -493,6 +493,8 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    width: 95%;
+    max-width: 95%;
     margin-bottom: 0.35rem;
     font-size: clamp(1rem, 3.6vw, 1.08rem);
     line-height: 1.45;
