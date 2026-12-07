@@ -88,18 +88,20 @@
 
 @media (max-width: 900px) {
   .rail {
-    width: 130%;
-    height: 160%;
-    margin-left: -15%;
-    transform: rotate(10deg) translateY(-10%);
-    gap: 0.55rem;
+    width: 145%;
+    height: 170%;
+    margin-left: -16%;
+    transform: rotate(10deg) translate3d(0, -8%, 0);
+    transform-origin: center center;
+    gap: 0.6rem;
   }
 
   .column {
-    width: clamp(5.75rem, 22vw, 7.25rem);
+    width: clamp(6.75rem, 26vw, 8.25rem);
   }
 
   .tile {
     border-radius: 0;
+    box-shadow: 0 12px 30px rgba(17, 19, 21, 0.16);
   }
 }
