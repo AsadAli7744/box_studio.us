@@ -378,6 +378,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .nodeRing {
+    width: 5.4rem;
+    height: 5.4rem;
+  }
+
+  .node {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .node svg {
+    width: 2.05rem;
+    height: 2.05rem;
+  }
+
   .copy h3 {
     font-size: 0.86rem;
   }

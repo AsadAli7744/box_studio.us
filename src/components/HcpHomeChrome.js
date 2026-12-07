@@ -263,6 +263,19 @@ export function HcpHomeHeader() {
         </div>
       </div>
 
+      <form className={styles.mobileBarSearch} action="/custom-boxes">
+        <label className="sr-only" htmlFor="mobile-bar-search">Search boxes</label>
+        <input
+          id="mobile-bar-search"
+          name="q"
+          type="search"
+          placeholder="Search boxes, styles, industries..."
+        />
+        <button type="submit" aria-label="Search boxes">
+          <SearchIcon />
+        </button>
+      </form>
+
       {/* Mobile Drawer */}
       <nav
         id="hcp-home-menu"

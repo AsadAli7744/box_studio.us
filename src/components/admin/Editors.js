@@ -168,7 +168,7 @@ export function FaqList({ items, onChange }) {
   );
 }
 
-export function ImageList({ images, onChange, upload, multiple }) {
+export function ImageList({ images, onChange, upload, multiple, title, note }) {
   async function addFiles(fileList) {
     try {
       const files = [...fileList];
@@ -201,11 +201,12 @@ export function ImageList({ images, onChange, upload, multiple }) {
     <div className="admin-block">
       <div className="admin-block-head">
         <div>
-          <h2>{multiple ? `Product Photos (${images.length}/8)` : 'Featured Image'}</h2>
+          <h2>{title || (multiple ? `Product Photos (${images.length}/8)` : 'Featured Image')}</h2>
           <p className="admin-note">
-            {multiple
-              ? 'The first photo is the primary cover used in grids and search listings.'
-              : 'Used on banners and category cards.'}
+            {note
+              || (multiple
+                ? 'The first photo is the primary cover used in grids and search listings.'
+                : 'Used on banners and category cards.')}
           </p>
         </div>
         {(!multiple && images.length >= 1) ? null : (
@@ -1189,6 +1190,7 @@ export function HomePageForm({ draft, onChange, upload }) {
     { id: 'industries', label: 'Industries Showcase', icon: '🏭' },
     { id: 'discover', label: 'Discover What We Do', icon: '🔍' },
     { id: 'editorial', label: 'Editorial Stories', icon: '📰' },
+    { id: 'faqs', label: 'Homepage FAQs', icon: '❓' },
     { id: 'seo', label: 'Google Search & SEO', icon: '✨' },
   ];
 
@@ -1198,6 +1200,7 @@ export function HomePageForm({ draft, onChange, upload }) {
   const future = home.futureSection || DEFAULT_HOME_PAGE.futureSection;
   const trends = home.trendsSection || DEFAULT_HOME_PAGE.trendsSection;
   const seo = home.seo || DEFAULT_HOME_PAGE.seo;
+  const faqs = Array.isArray(home.faqs) ? home.faqs : DEFAULT_HOME_PAGE.faqs;
 
   return (
     <div className="admin-form">
@@ -1286,6 +1289,37 @@ export function HomePageForm({ draft, onChange, upload }) {
                 />
               </Field>
             </div>
+          </div>
+
+          <div className="admin-card">
+            <div className="admin-card-head">
+              <h3>Hero Images (Desktop &amp; Mobile)</h3>
+              <p className="admin-note">
+                Upload WebP/JPG/PNG files. Publishing commits these into GitHub under public/assets.
+              </p>
+            </div>
+            <ImageList
+              title="Desktop Hero Image"
+              note="Full-width homepage hero for desktop screens."
+              images={hero.desktopImage ? [{ src: hero.desktopImage, alt: hero.desktopAlt || '' }] : []}
+              multiple={false}
+              upload={upload}
+              onChange={(images) => updateSection('hero', {
+                desktopImage: images[0]?.src || '',
+                desktopAlt: images[0]?.alt || hero.desktopAlt || '',
+              })}
+            />
+            <ImageList
+              title="Mobile Hero Image"
+              note="Homepage hero shown on phones and small tablets."
+              images={hero.mobileImage ? [{ src: hero.mobileImage, alt: hero.mobileAlt || '' }] : []}
+              multiple={false}
+              upload={upload}
+              onChange={(images) => updateSection('hero', {
+                mobileImage: images[0]?.src || '',
+                mobileAlt: images[0]?.alt || hero.mobileAlt || '',
+              })}
+            />
           </div>
 
           <div className="admin-card">
@@ -1392,6 +1426,18 @@ export function HomePageForm({ draft, onChange, upload }) {
               />
             </Field>
           </div>
+
+          <ImageList
+            title="Mobile Industries Banner"
+            note="Single banner image shown in the mobile industries section."
+            images={industries.mobileImage ? [{ src: industries.mobileImage, alt: industries.mobileImageAlt || '' }] : []}
+            multiple={false}
+            upload={upload}
+            onChange={(images) => updateSection('industriesSection', {
+              mobileImage: images[0]?.src || '',
+              mobileImageAlt: images[0]?.alt || industries.mobileImageAlt || '',
+            })}
+          />
         </div>
       )}
 
@@ -1539,6 +1585,21 @@ export function HomePageForm({ draft, onChange, upload }) {
             </Field>
           </div>
         </>
+      )}
+
+      {activeTab === 'faqs' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Homepage FAQs</h3>
+            <p className="admin-note">
+              These questions appear in the homepage FAQ section. Publish commits them with the catalog.
+            </p>
+          </div>
+          <FaqList
+            items={faqs}
+            onChange={(nextFaqs) => onChange({ ...home, faqs: nextFaqs })}
+          />
+        </div>
       )}
 
       {/* 5. Google Search & SEO */}

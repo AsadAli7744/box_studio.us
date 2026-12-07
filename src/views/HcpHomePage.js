@@ -14,8 +14,8 @@ import { absoluteUrl, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './HcpHomePage.module.css';
 
-const HERO_DESKTOP_SRC = '/images/home hero/desktop.webp';
-const HERO_MOBILE_SRC = '/images/home hero/mobile.webp';
+const DEFAULT_HERO_DESKTOP = '/images/home hero/desktop.webp';
+const DEFAULT_HERO_MOBILE = '/images/home hero/mobile.webp';
 const WHATSAPP_NUMBER = '12254835392';
 
 function Arrow() {
@@ -69,7 +69,11 @@ function TextLink({ href, children }) {
 
 function Hero({ hero }) {
   const headingText = (hero?.heading || 'Custom Packaging Boxes').replace(/\n+/g, ' ');
-  const quoteHref = hero?.primaryHref || '/quote';
+  const quoteHref = hero?.primaryHref || hero?.ctaHref || '/quote';
+  const desktopSrc = hero?.desktopImage || DEFAULT_HERO_DESKTOP;
+  const mobileSrc = hero?.mobileImage || DEFAULT_HERO_MOBILE;
+  const desktopAlt = hero?.desktopAlt || 'Premium custom printed packaging boxes — Custom Packaging Solution';
+  const mobileAlt = hero?.mobileAlt || desktopAlt;
 
   return (
     <section className={styles.heroSection} aria-labelledby="hcp-home-heading">
@@ -79,8 +83,8 @@ function Hero({ hero }) {
 
       <Link href={quoteHref} className={styles.heroDesktopLink} aria-label="Custom Packaging Solution — Get a Quote">
         <img
-          src={HERO_DESKTOP_SRC}
-          alt="Premium custom printed packaging boxes — Custom Packaging Solution"
+          src={desktopSrc}
+          alt={desktopAlt}
           width={2091}
           height={752}
           className={styles.heroDesktopImg}
@@ -122,8 +126,8 @@ function Hero({ hero }) {
       <div className={styles.heroMobileWrap}>
         <Link href={quoteHref} aria-label="Custom Packaging Solution — Get a Quote">
           <img
-            src={HERO_MOBILE_SRC}
-            alt="Premium custom printed packaging boxes — Custom Packaging Solution"
+            src={mobileSrc}
+            alt={mobileAlt}
             width={1106}
             height={1422}
             className={styles.heroMobileImg}
@@ -163,13 +167,17 @@ function LatestUpdates({ industries, config }) {
   const heading = config?.heading || 'Custom Packaging Boxes by Industry';
   const lead =
     config?.lead ||
+    config?.intro ||
     'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.';
   const linkText = config?.linkText || 'Shop By Industry...';
   const linkHref = config?.linkHref || '/industries';
   const bannerHeadline =
-    config?.bannerHeadline || 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.';
+    config?.bannerHeadline || config?.mobileHeadline || 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.';
   const bannerLinkText = config?.bannerLinkText || 'View all industries';
   const bannerLinkHref = config?.bannerLinkHref || '/industries';
+  const mobileImage = config?.mobileImage || '/images/Premium products in six elegant arches.png';
+  const mobileImageAlt = config?.mobileImageAlt
+    || 'Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches.';
 
   return (
     <section className={`${styles.section} ${styles.beige} ${styles.industrySection}`}>
@@ -208,8 +216,8 @@ function LatestUpdates({ industries, config }) {
           </p>
           <Link href={bannerLinkHref} aria-label="View all packaging industries">
             <img
-              src="/images/Premium products in six elegant arches.png"
-              alt="Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches."
+              src={mobileImage}
+              alt={mobileImageAlt}
               loading="lazy"
               decoding="async"
             />
@@ -259,6 +267,7 @@ export default function HcpHomePage() {
   const seo = homeData.seo || {};
   const hero = homeData.hero || {};
   const industriesSection = homeData.industriesSection || {};
+  const heroDesktop = hero.desktopImage || DEFAULT_HERO_DESKTOP;
 
   usePageMeta({
     title: seo.metaTitle || 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
@@ -266,7 +275,7 @@ export default function HcpHomePage() {
       seo.metaDescription ||
       'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
     path: '/',
-    image: absoluteUrl(HERO_DESKTOP_SRC),
+    image: absoluteUrl(heroDesktop),
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -287,7 +296,7 @@ export default function HcpHomePage() {
       <HowItWorksAdvanced />
       <Testimonials />
       <HomeBlogs />
-      <HomeFaq />
+      <HomeFaq faqs={homeData.faqs} />
     </div>
   );
 }

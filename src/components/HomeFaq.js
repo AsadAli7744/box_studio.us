@@ -2,68 +2,11 @@
 
 import { useEffect, useId, useState } from 'react';
 import { CiCircleChevDown } from 'react-icons/ci';
-import { site } from '../data/site';
+import { DEFAULT_HOME_FAQS } from '../data/catalogContent';
 import styles from './HomeFaq.module.css';
 
-const FAQS = [
-  {
-    q: '1. How do I request a custom box quote?',
-    a: (
-      <>
-        Open the quote form, share box style, size, material, finish, and quantity, then attach
-        artwork if you have it. You can also email {site.email} or message us on Instagram.
-      </>
-    ),
-  },
-  {
-    q: '2. What is your minimum order quantity?',
-    a: (
-      <>
-        Standard production starts at <strong>1,000 pieces</strong>. Need a sample or prototype
-        first? Note that on the quote form and we will confirm options with pricing.
-      </>
-    ),
-  },
-  {
-    q: '3. Do I approve a proof before production?',
-    a: (
-      <>
-        Yes. After specs and pricing are confirmed, we prepare a digital mockup/proof. Production
-        starts only after you approve it — so artwork and structure stay locked before the press
-        runs.
-      </>
-    ),
-  },
-  {
-    q: '4. How long does production usually take?',
-    a: (
-      <>
-        Many runs move in about <strong>8–12 business days</strong> after proof approval, depending
-        on structure, quantity, and finishing. Delivery timing is confirmed with your quote.
-      </>
-    ),
-  },
-  {
-    q: '5. What packaging styles can you produce?',
-    a: (
-      <>
-        Folding cartons, rigid boxes, kraft formats, sleeves and trays, mailers, and gift packaging —
-        with print finishes like foil, embossing, soft-touch, and windows when the structure allows.
-      </>
-    ),
-  },
-  {
-    q: '6. Where are boxes manufactured and shipped?',
-    a: (
-      <>
-        Manufacturing is based in {site.productionLocation}, with U.S. service support from{' '}
-        {site.usPresence}. Finished orders ship to the confirmed delivery address on your quote.
-      </>
-    ),
-  },
-];
-
-export default function HomeFaq() {
+export default function HomeFaq({ faqs }) {
+  const items = Array.isArray(faqs) && faqs.length ? faqs : DEFAULT_HOME_FAQS;
   const baseId = useId();
   const [openIndexes, setOpenIndexes] = useState(() => new Set());
 
@@ -94,14 +37,14 @@ export default function HomeFaq() {
         </header>
 
         <div className={styles.list}>
-          {FAQS.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = openIndexes.has(index);
             const panelId = `${baseId}-panel-${index}`;
             const buttonId = `${baseId}-button-${index}`;
 
             return (
               <article
-                key={item.q}
+                key={`${item.q}-${index}`}
                 className={`${styles.entry} ${isOpen ? styles.entryOpen : ''}`}
                 style={{ '--faq-index': index }}
               >

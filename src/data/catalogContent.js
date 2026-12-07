@@ -37,7 +37,9 @@ function cleanText(value, max) {
 
 function imagePath(value) {
   const src = String(value || '').trim();
-  if (!/^\/(images|assets)\/[a-zA-Z0-9._-]+$/.test(src)) return '';
+  // Allow nested public image paths, including spaces used by existing assets.
+  if (!/^\/(images|assets)\/[a-zA-Z0-9._\-/ ]+$/.test(src)) return '';
+  if (src.includes('..')) return '';
   return src;
 }
 
@@ -82,6 +84,33 @@ export function blankCategory() {
   };
 }
 
+export const DEFAULT_HOME_FAQS = [
+  {
+    q: '1. How do I request a custom box quote?',
+    a: 'Open the quote form, share box style, size, material, finish, and quantity, then attach artwork if you have it. You can also email info@boxstudio.us or message us on Instagram.',
+  },
+  {
+    q: '2. What is your minimum order quantity?',
+    a: 'Standard production starts at 1,000 pieces. Need a sample or prototype first? Note that on the quote form and we will confirm options with pricing.',
+  },
+  {
+    q: '3. Do I approve a proof before production?',
+    a: 'Yes. After specs and pricing are confirmed, we prepare a digital mockup/proof. Production starts only after you approve it — so artwork and structure stay locked before the press runs.',
+  },
+  {
+    q: '4. How long does production usually take?',
+    a: 'Many runs move in about 8–12 business days after proof approval, depending on structure, quantity, and finishing. Delivery timing is confirmed with your quote.',
+  },
+  {
+    q: '5. What packaging styles can you produce?',
+    a: 'Folding cartons, rigid boxes, kraft formats, sleeves and trays, mailers, and gift packaging — with print finishes like foil, embossing, soft-touch, and windows when the structure allows.',
+  },
+  {
+    q: '6. Where are boxes manufactured and shipped?',
+    a: 'Manufacturing is based in China, with U.S. service support. Finished orders ship to the confirmed delivery address on your quote.',
+  },
+];
+
 export const DEFAULT_HOME_PAGE = {
   seo: {
     metaTitle: 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
@@ -91,27 +120,47 @@ export const DEFAULT_HOME_PAGE = {
   hero: {
     kicker: 'CUSTOM PRINTED PACKAGING BOXES FOR BRANDS',
     heading: 'Custom\nPackaging\nBoxes',
+    copy: 'Custom printed packaging boxes designed around cosmetics, skincare, fragrance, food, healthcare, gifts and retail products.',
     p1: 'Custom printed packaging boxes designed around cosmetics, skincare, fragrance, food, healthcare, gifts and retail products.',
     p2: 'From structure and artwork to print and finishing, Box Studio helps brands create packaging that fits the product and stands out on the shelf.',
     ctaText: 'Get in touch',
     ctaHref: '/quote',
+    primaryLabel: 'Get Free Quote',
+    primaryHref: '/quote',
+    secondaryLabel: 'Explore boxes',
+    secondaryHref: '/custom-boxes',
+    desktopImage: '/images/home hero/desktop.webp',
+    mobileImage: '/images/home hero/mobile.webp',
+    desktopAlt: 'Premium custom printed packaging boxes — Custom Packaging Solution',
+    mobileAlt: 'Premium custom printed packaging boxes — Custom Packaging Solution',
+    slides: [],
   },
   industriesSection: {
     heading: 'Custom Packaging Boxes by Industry',
+    lead:
+      'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.',
     intro:
       'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.',
     linkText: 'Shop By Industry...',
     linkHref: '/industries',
+    bannerHeadline: 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.',
+    bannerLinkText: 'View all industries',
+    bannerLinkHref: '/industries',
     mobileHeadline: 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.',
     mobileImage: '/images/Premium products in six elegant arches.png',
     mobileImageAlt: 'Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches.',
   },
   discoverSection: {
     heading: 'Discover what we do',
+    lead: 'Box Studio creates custom printed boxes for cosmetics, skincare, fragrance, food, and other retail products. We help you choose the right box style, size, and finish, then turn your idea into packaging ready for production.',
     p1: 'Box Studio creates custom printed boxes for cosmetics, skincare, fragrance, food, and other retail products. We help you choose the right box style, size, and finish, then turn your idea into packaging ready for production.',
     p2: 'Explore folding cartons, window boxes, kraft boxes, packaging sleeves, trays, and gift boxes. Add details like gold or silver foil stamping and embossing to make your packaging stand out on the shelf.',
+    cardTitle: 'Explore folding cartons, window boxes, kraft boxes, packaging sleeves, trays, and gift boxes.',
+    cardLinkText: 'Learn About Box Studio',
+    cardLinkHref: '/about',
     linkText: 'Learn About Box Studio',
     linkHref: '/about',
+    gallery: [],
     images: [
       '/images/what we do/Brow Obsession premium carton flatlay-4.webp',
       '/images/what we do/Aqua Skincare Carton Quartet-1.webp',
@@ -121,6 +170,8 @@ export const DEFAULT_HOME_PAGE = {
   },
   futureSection: {
     title: 'A beautiful future',
+    heading: 'A beautiful future',
+    body: 'Better packaging begins with considered choices: the right structure, the right amount of material and finishes selected for a clear purpose.\n\nWe help brands compare paperboard, kraft and recyclable options while keeping protection, print quality and shelf presence in view.',
     paragraphs: [
       'Better packaging begins with considered choices: the right structure, the right amount of material and finishes selected for a clear purpose.',
       'We help brands compare paperboard, kraft and recyclable options while keeping protection, print quality and shelf presence in view.',
@@ -136,6 +187,8 @@ export const DEFAULT_HOME_PAGE = {
   },
   trendsSection: {
     title: 'Be inspired by packaging trends',
+    heading: 'Be inspired by packaging trends',
+    body: 'A distinctive finish, proportion or opening detail can turn a familiar packaging box into something memorable.\n\nUse current colour, material and decoration ideas as a starting point, then make the final packaging recognisably yours.',
     paragraphs: [
       'A distinctive finish, proportion or opening detail can turn a familiar packaging box into something memorable.',
       'Use current colour, material and decoration ideas as a starting point, then make the final packaging recognisably yours.',
@@ -151,7 +204,35 @@ export const DEFAULT_HOME_PAGE = {
     ],
     alt: 'A collection of contemporary packaging box trends.',
   },
+  faqs: DEFAULT_HOME_FAQS,
 };
+
+function normalizeImageList(list, fallback = []) {
+  if (!Array.isArray(list) || !list.length) return fallback.map((item) => (
+    typeof item === 'string' ? { src: item, alt: '' } : { src: item.src, alt: item.alt || '' }
+  ));
+  return list
+    .map((item) => {
+      if (typeof item === 'string') {
+        const src = imagePath(item) || cleanText(item, 300);
+        return src ? { src, alt: '' } : null;
+      }
+      const src = imagePath(item?.src) || cleanText(item?.src, 300);
+      if (!src) return null;
+      return { src, alt: cleanText(item?.alt, 240) };
+    })
+    .filter(Boolean)
+    .slice(0, 8);
+}
+
+function paragraphsFromBody(body, fallback = []) {
+  const parts = cleanText(body, 6000)
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .slice(0, 6);
+  return parts.length ? parts : fallback;
+}
 
 export function normalizeHomePage(input) {
   const source = input && typeof input === 'object' ? input : {};
@@ -164,73 +245,97 @@ export function normalizeHomePage(input) {
   };
 
   const rawHero = source.hero || {};
+  const copy = cleanText(rawHero.copy, 1600) || cleanText(rawHero.p1, 800) || d.hero.copy;
+  const primaryHref = pagePath(rawHero.primaryHref || rawHero.ctaHref, d.hero.primaryHref);
   const hero = {
     kicker: cleanText(rawHero.kicker, 140) || d.hero.kicker,
     heading: cleanText(rawHero.heading, 200) || d.hero.heading,
-    p1: cleanText(rawHero.p1, 800) || d.hero.p1,
+    copy,
+    p1: copy,
     p2: cleanText(rawHero.p2, 800) || d.hero.p2,
-    ctaText: cleanText(rawHero.ctaText, 60) || d.hero.ctaText,
-    ctaHref: pagePath(rawHero.ctaHref, d.hero.ctaHref),
+    ctaText: cleanText(rawHero.primaryLabel || rawHero.ctaText, 60) || d.hero.ctaText,
+    ctaHref: primaryHref,
+    primaryLabel: cleanText(rawHero.primaryLabel || rawHero.ctaText, 60) || d.hero.primaryLabel,
+    primaryHref,
+    secondaryLabel: cleanText(rawHero.secondaryLabel, 60) || d.hero.secondaryLabel,
+    secondaryHref: pagePath(rawHero.secondaryHref, d.hero.secondaryHref),
+    desktopImage: imagePath(rawHero.desktopImage) || cleanText(rawHero.desktopImage, 300) || d.hero.desktopImage,
+    mobileImage: imagePath(rawHero.mobileImage) || cleanText(rawHero.mobileImage, 300) || d.hero.mobileImage,
+    desktopAlt: cleanText(rawHero.desktopAlt, 240) || d.hero.desktopAlt,
+    mobileAlt: cleanText(rawHero.mobileAlt, 240) || d.hero.mobileAlt,
+    slides: normalizeImageList(rawHero.slides, d.hero.slides),
   };
 
   const rawInd = source.industriesSection || {};
+  const lead = cleanText(rawInd.lead || rawInd.intro, 1200) || d.industriesSection.lead;
   const industriesSection = {
     heading: cleanText(rawInd.heading, 160) || d.industriesSection.heading,
-    intro: cleanText(rawInd.intro, 1200) || d.industriesSection.intro,
+    lead,
+    intro: lead,
     linkText: cleanText(rawInd.linkText, 80) || d.industriesSection.linkText,
     linkHref: pagePath(rawInd.linkHref, d.industriesSection.linkHref),
-    mobileHeadline: cleanText(rawInd.mobileHeadline, 200) || d.industriesSection.mobileHeadline,
-    mobileImage: cleanText(rawInd.mobileImage, 300) || d.industriesSection.mobileImage,
+    bannerHeadline: cleanText(rawInd.bannerHeadline || rawInd.mobileHeadline, 200) || d.industriesSection.bannerHeadline,
+    bannerLinkText: cleanText(rawInd.bannerLinkText, 80) || d.industriesSection.bannerLinkText,
+    bannerLinkHref: pagePath(rawInd.bannerLinkHref || rawInd.linkHref, d.industriesSection.bannerLinkHref),
+    mobileHeadline: cleanText(rawInd.mobileHeadline || rawInd.bannerHeadline, 200) || d.industriesSection.mobileHeadline,
+    mobileImage: imagePath(rawInd.mobileImage) || cleanText(rawInd.mobileImage, 300) || d.industriesSection.mobileImage,
     mobileImageAlt: cleanText(rawInd.mobileImageAlt, 300) || d.industriesSection.mobileImageAlt,
   };
 
   const rawDisc = source.discoverSection || {};
-  const discoverImages = Array.isArray(rawDisc.images) && rawDisc.images.length
-    ? rawDisc.images.map((s) => cleanText(s, 300)).filter(Boolean).slice(0, 8)
-    : d.discoverSection.images;
+  const discoverGallery = normalizeImageList(rawDisc.gallery || rawDisc.images, d.discoverSection.images.map((src) => ({ src, alt: '' })));
   const discoverSection = {
     heading: cleanText(rawDisc.heading, 160) || d.discoverSection.heading,
-    p1: cleanText(rawDisc.p1, 1200) || d.discoverSection.p1,
-    p2: cleanText(rawDisc.p2, 1200) || d.discoverSection.p2,
-    linkText: cleanText(rawDisc.linkText, 80) || d.discoverSection.linkText,
-    linkHref: pagePath(rawDisc.linkHref, d.discoverSection.linkHref),
-    images: discoverImages,
+    lead: cleanText(rawDisc.lead || rawDisc.p1, 1200) || d.discoverSection.lead,
+    p1: cleanText(rawDisc.p1 || rawDisc.lead, 1200) || d.discoverSection.p1,
+    p2: cleanText(rawDisc.p2 || rawDisc.cardTitle, 1200) || d.discoverSection.p2,
+    cardTitle: cleanText(rawDisc.cardTitle || rawDisc.p2, 1200) || d.discoverSection.cardTitle,
+    cardLinkText: cleanText(rawDisc.cardLinkText || rawDisc.linkText, 80) || d.discoverSection.cardLinkText,
+    cardLinkHref: pagePath(rawDisc.cardLinkHref || rawDisc.linkHref, d.discoverSection.cardLinkHref),
+    linkText: cleanText(rawDisc.linkText || rawDisc.cardLinkText, 80) || d.discoverSection.linkText,
+    linkHref: pagePath(rawDisc.linkHref || rawDisc.cardLinkHref, d.discoverSection.linkHref),
+    gallery: discoverGallery,
+    images: discoverGallery.map((item) => item.src),
     imagesAlt: cleanText(rawDisc.imagesAlt, 300) || d.discoverSection.imagesAlt,
   };
 
   const rawFuture = source.futureSection || {};
   const futureParagraphs = Array.isArray(rawFuture.paragraphs) && rawFuture.paragraphs.length
     ? rawFuture.paragraphs.map((p) => cleanText(p, 1000)).filter(Boolean).slice(0, 6)
-    : d.futureSection.paragraphs;
-  const futureImages = Array.isArray(rawFuture.images) && rawFuture.images.length
-    ? rawFuture.images.map((s) => cleanText(s, 300)).filter(Boolean).slice(0, 8)
-    : d.futureSection.images;
+    : paragraphsFromBody(rawFuture.body, d.futureSection.paragraphs);
+  const futureImages = normalizeImageList(rawFuture.images || rawFuture.gallery, d.futureSection.images.map((src) => ({ src, alt: '' })));
   const futureSection = {
-    title: cleanText(rawFuture.title, 160) || d.futureSection.title,
+    title: cleanText(rawFuture.title || rawFuture.heading, 160) || d.futureSection.title,
+    heading: cleanText(rawFuture.heading || rawFuture.title, 160) || d.futureSection.heading,
+    body: cleanText(rawFuture.body, 6000) || futureParagraphs.join('\n\n'),
     paragraphs: futureParagraphs,
     linkText: cleanText(rawFuture.linkText, 80) || d.futureSection.linkText,
     linkHref: pagePath(rawFuture.linkHref, d.futureSection.linkHref),
-    images: futureImages,
+    images: futureImages.map((item) => item.src),
+    gallery: futureImages,
     alt: cleanText(rawFuture.alt, 300) || d.futureSection.alt,
   };
 
   const rawTrends = source.trendsSection || {};
   const trendsParagraphs = Array.isArray(rawTrends.paragraphs) && rawTrends.paragraphs.length
     ? rawTrends.paragraphs.map((p) => cleanText(p, 1000)).filter(Boolean).slice(0, 6)
-    : d.trendsSection.paragraphs;
-  const trendsImages = Array.isArray(rawTrends.images) && rawTrends.images.length
-    ? rawTrends.images.map((s) => cleanText(s, 300)).filter(Boolean).slice(0, 8)
-    : d.trendsSection.images;
+    : paragraphsFromBody(rawTrends.body, d.trendsSection.paragraphs);
+  const trendsImages = normalizeImageList(rawTrends.images || rawTrends.gallery, d.trendsSection.images.map((src) => ({ src, alt: '' })));
   const trendsSection = {
-    title: cleanText(rawTrends.title, 160) || d.trendsSection.title,
+    title: cleanText(rawTrends.title || rawTrends.heading, 160) || d.trendsSection.title,
+    heading: cleanText(rawTrends.heading || rawTrends.title, 160) || d.trendsSection.heading,
+    body: cleanText(rawTrends.body, 6000) || trendsParagraphs.join('\n\n'),
     paragraphs: trendsParagraphs,
     linkText: cleanText(rawTrends.linkText, 80) || d.trendsSection.linkText,
     linkHref: pagePath(rawTrends.linkHref, d.trendsSection.linkHref),
-    images: trendsImages,
+    images: trendsImages.map((item) => item.src),
+    gallery: trendsImages,
     alt: cleanText(rawTrends.alt, 300) || d.trendsSection.alt,
   };
 
-  return { seo, hero, industriesSection, discoverSection, futureSection, trendsSection };
+  const faqs = cleanFaqs(source.faqs?.length ? source.faqs : d.faqs);
+
+  return { seo, hero, industriesSection, discoverSection, futureSection, trendsSection, faqs };
 }
 
 export const DEFAULT_HERO_SLIDES = [

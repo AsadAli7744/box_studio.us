@@ -218,6 +218,16 @@
     border-top: 1px solid rgba(17, 19, 21, 0.08);
   }
 
+  .iconWrap {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+
+  .icon svg {
+    width: 3.15rem;
+    height: 3.15rem;
+  }
+
   .item p {
     max-width: 22rem;
   }
