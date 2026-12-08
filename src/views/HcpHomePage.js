@@ -18,14 +18,6 @@ import styles from './HcpHomePage.module.css';
 const WHATSAPP_NUMBER = '12254835392';
 const HERO_OG = '/images/cat-cosmetic-lineup.jpg';
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M3 15 15 3M7 3h8v8" />
-    </svg>
-  );
-}
-
 function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -58,15 +50,6 @@ function SendIcon() {
   );
 }
 
-function TextLink({ href, children }) {
-  return (
-    <Link href={href} className={styles.textLink}>
-      <span>{children}</span>
-      <Arrow />
-    </Link>
-  );
-}
-
 function Hero({ hero }) {
   const headingText = (hero?.heading || 'Custom packaging boxes, printed for your brand').replace(/\n+/g, ' ');
   const lead =
@@ -85,7 +68,7 @@ function Hero({ hero }) {
         </div>
 
         <div className={styles.heroVisual}>
-          <SlidingPackColumns />
+          <SlidingPackColumns slides={hero?.slides || []} />
         </div>
 
         <div className={styles.heroActions}>
@@ -132,73 +115,6 @@ function Hero({ hero }) {
   );
 }
 
-function LatestUpdates({ industries, config }) {
-  const heading = config?.heading || 'Custom Packaging Boxes by Industry';
-  const lead =
-    config?.lead ||
-    config?.intro ||
-    'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more.';
-  const linkText = config?.linkText || 'Shop By Industry...';
-  const linkHref = config?.linkHref || '/industries';
-  const bannerHeadline =
-    config?.bannerHeadline || config?.mobileHeadline || 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.';
-  const bannerLinkText = config?.bannerLinkText || 'View all industries';
-  const bannerLinkHref = config?.bannerLinkHref || '/industries';
-  const mobileImage = config?.mobileImage || '/images/Premium products in six elegant arches.png';
-  const mobileImageAlt = config?.mobileImageAlt
-    || 'Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches.';
-
-  return (
-    <section className={`${styles.section} ${styles.beige} ${styles.industrySection}`}>
-      <div className={`${styles.sectionInner} ${styles.copyGrid} ${styles.industryIntro}`}>
-        <h2>{heading}</h2>
-        <div>
-          <p>{lead}</p>
-          <TextLink href={linkHref}>{linkText}</TextLink>
-        </div>
-      </div>
-      <div className={styles.sectionInner}>
-        <div className={styles.industryDesktop}>
-          <div className={styles.updates}>
-            {industries.map((item, index) => (
-              <article key={item.slug} className={styles.updateCard}>
-                <Link href={item.href}>
-                  <div className={styles.updateMedia}>
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                      decoding="async"
-                    />
-                  </div>
-                  <h3>{item.title}</h3>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-        <div className={styles.industryMobile}>
-          <p>
-            {bannerHeadline}{' '}
-            <Link href={bannerLinkHref} className={styles.industryInlineLink}>
-              {bannerLinkText}
-            </Link>
-          </p>
-          <Link href={bannerLinkHref} aria-label="View all packaging industries" className={styles.industryMobileFrame}>
-            <img
-              src={mobileImage}
-              alt={mobileImageAlt}
-              loading="lazy"
-              decoding="async"
-            />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function IndustryPairs({ industries }) {
   return (
     <section
@@ -208,9 +124,9 @@ function IndustryPairs({ industries }) {
       <div className={styles.industryPairsInner}>
         <header className={styles.industryPairsHeader}>
           <p className={styles.industryPairsEyebrow}>Shop by industry</p>
-          <h2 id="industry-pairs-heading">Browse packaging by category</h2>
+          <h2 id="industry-pairs-heading">Browse packaging by industry</h2>
           <p className={styles.industryPairsLead}>
-            Pick a category to explore structures, finishes, and quote-ready options.
+            Pick an industry to explore structures, finishes, and quote-ready options.
           </p>
         </header>
 
@@ -226,7 +142,7 @@ function IndustryPairs({ industries }) {
                     decoding="async"
                   />
                 </div>
-                <h3>{item.title}</h3>
+                <h3>{item.name || item.title}</h3>
               </Link>
             </li>
           ))}
@@ -242,7 +158,6 @@ export default function HcpHomePage() {
   const homeData = home || {};
   const seo = homeData.seo || {};
   const hero = homeData.hero || {};
-  const industriesSection = homeData.industriesSection || {};
 
   usePageMeta({
     title: seo.metaTitle || 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
@@ -265,7 +180,6 @@ export default function HcpHomePage() {
       <Hero hero={hero} />
       {/* <TrustedByBar /> */}
       <IndustryPairs industries={industries} />
-      <LatestUpdates industries={industries} config={industriesSection} />
       <HomeFeatures />
       {/* <BoxByStyle /> */}
       <HowItWorksAdvanced />

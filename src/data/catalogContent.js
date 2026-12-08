@@ -118,21 +118,21 @@ export const DEFAULT_HOME_PAGE = {
       'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
   },
   hero: {
-    kicker: 'CUSTOM PRINTED PACKAGING BOXES FOR BRANDS',
-    heading: 'Custom\nPackaging\nBoxes',
-    copy: 'Custom printed packaging boxes designed around cosmetics, skincare, fragrance, food, healthcare, gifts and retail products.',
-    p1: 'Custom printed packaging boxes designed around cosmetics, skincare, fragrance, food, healthcare, gifts and retail products.',
+    kicker: '',
+    heading: 'Custom packaging boxes, printed for your brand',
+    copy: 'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.',
+    p1: 'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.',
     p2: 'From structure and artwork to print and finishing, Box Studio helps brands create packaging that fits the product and stands out on the shelf.',
-    ctaText: 'Get in touch',
+    ctaText: 'Get a Quote',
     ctaHref: '/quote',
-    primaryLabel: 'Get Free Quote',
+    primaryLabel: 'Get a Quote',
     primaryHref: '/quote',
-    secondaryLabel: 'Explore boxes',
-    secondaryHref: '/custom-boxes',
-    desktopImage: '/images/home hero/desktop.webp',
-    mobileImage: '/images/home hero/mobile.webp',
-    desktopAlt: 'Premium custom printed packaging boxes — Custom Packaging Solution',
-    mobileAlt: 'Premium custom printed packaging boxes — Custom Packaging Solution',
+    secondaryLabel: 'Email us',
+    secondaryHref: '',
+    desktopImage: '',
+    mobileImage: '',
+    desktopAlt: '',
+    mobileAlt: '',
     slides: [],
   },
   industriesSection: {
@@ -225,6 +225,26 @@ function normalizeImageList(list, fallback = []) {
     .slice(0, 8);
 }
 
+function normalizeHeroPackSlides(list, fallback = []) {
+  const source = Array.isArray(list) && list.length ? list : fallback;
+  return source
+    .map((item) => {
+      if (typeof item === 'string') {
+        const src = imagePath(item) || cleanText(item, 300);
+        return src ? { src, alt: '', href: '' } : null;
+      }
+      const src = imagePath(item?.src) || cleanText(item?.src, 300);
+      if (!src) return null;
+      return {
+        src,
+        alt: cleanText(item?.alt, 240),
+        href: optionalPagePath(item?.href || item?.linkHref, ''),
+      };
+    })
+    .filter(Boolean)
+    .slice(0, 24);
+}
+
 function paragraphsFromBody(body, fallback = []) {
   const parts = cleanText(body, 6000)
     .split(/\n{2,}/)
@@ -258,12 +278,13 @@ export function normalizeHomePage(input) {
     primaryLabel: cleanText(rawHero.primaryLabel || rawHero.ctaText, 60) || d.hero.primaryLabel,
     primaryHref,
     secondaryLabel: cleanText(rawHero.secondaryLabel, 60) || d.hero.secondaryLabel,
-    secondaryHref: pagePath(rawHero.secondaryHref, d.hero.secondaryHref),
+    // Secondary CTA on the live hero is a fixed mailto; keep optional path data if present.
+    secondaryHref: optionalPagePath(rawHero.secondaryHref, d.hero.secondaryHref),
     desktopImage: imagePath(rawHero.desktopImage) || cleanText(rawHero.desktopImage, 300) || d.hero.desktopImage,
     mobileImage: imagePath(rawHero.mobileImage) || cleanText(rawHero.mobileImage, 300) || d.hero.mobileImage,
     desktopAlt: cleanText(rawHero.desktopAlt, 240) || d.hero.desktopAlt,
     mobileAlt: cleanText(rawHero.mobileAlt, 240) || d.hero.mobileAlt,
-    slides: normalizeImageList(rawHero.slides, d.hero.slides),
+    slides: normalizeHeroPackSlides(rawHero.slides, d.hero.slides),
   };
 
   const rawInd = source.industriesSection || {};
@@ -386,6 +407,13 @@ function pagePath(value, fallback) {
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(src)) {
     throw new Error('Hero button links must start with / and use a site path.');
   }
+  return src;
+}
+
+function optionalPagePath(value, fallback = '') {
+  const src = String(value || '').trim();
+  if (!src) return fallback || '';
+  if (!/^\/[a-zA-Z0-9/_-]*$/.test(src)) return fallback || '';
   return src;
 }
 

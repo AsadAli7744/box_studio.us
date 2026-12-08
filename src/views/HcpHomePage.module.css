@@ -22,15 +22,15 @@
 
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr);
   grid-template-rows: auto auto;
   align-items: center;
-  column-gap: clamp(1.5rem, 4vw, 3rem);
+  column-gap: clamp(1.25rem, 3vw, 2.25rem);
   row-gap: 1.25rem;
   width: min(1240px, calc(100% - 3rem));
-  min-height: clamp(420px, 62vh, 560px);
+  min-height: clamp(480px, 72vh, 620px);
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  padding: clamp(0.65rem, 1.4vw, 1.1rem) 0;
 }
 
 .heroCopy {
@@ -117,16 +117,18 @@
   z-index: 1;
   grid-column: 2;
   grid-row: 1 / span 2;
-  height: clamp(380px, 56vh, 540px);
-  min-height: 380px;
+  height: clamp(450px, 70vh, 640px);
+  min-height: 450px;
   border-radius: var(--theme-radius-lg);
   overflow: hidden;
+  box-shadow: none;
 }
 
 /* ── Floating dock ── */
 .leftDock {
   position: fixed;
-  left: 0;
+  right: 0;
+  left: auto;
   top: 52%;
   transform: translateY(-50%);
   z-index: 44;
@@ -141,7 +143,7 @@
   justify-content: center;
   width: 46px;
   height: 46px;
-  border-radius: 0 var(--theme-radius-sm) var(--theme-radius-sm) 0;
+  border-radius: var(--theme-radius-sm) 0 0 var(--theme-radius-sm);
   color: var(--theme-dock-text);
   box-shadow: var(--theme-shadow-sm);
   text-decoration: none;
@@ -162,155 +164,6 @@
 .dockPhone { background: var(--theme-dock-phone); }
 .dockEmail { background: var(--theme-dock-email); }
 .dockWhatsapp { background: var(--theme-dock-whatsapp); }
-
-.textLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 1rem;
-  color: var(--theme-ink-strong);
-  font-size: 0.98rem;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.textLink span {
-  background-image: linear-gradient(
-    transparent 48%,
-    var(--theme-highlight) 48% 100%
-  );
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.textLink svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  transition: transform 0.25s ease;
-}
-
-.textLink:hover svg {
-  transform: translate(3px, -3px);
-}
-
-.section {
-  padding: var(--theme-section-pad-y) 5vw;
-}
-
-.sectionInner {
-  position: relative;
-  width: min(1320px, 100%);
-  margin: 0 auto;
-}
-
-.beige {
-  background: var(--theme-bg-warm);
-}
-
-.industrySection {
-  padding-right: 1.5vw;
-  padding-bottom: clamp(2.5rem, 4vw, 4rem);
-  padding-left: 1.5vw;
-}
-
-.industrySection .sectionInner {
-  width: min(1320px, 100%);
-}
-
-.copyGrid {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(340px, 1fr);
-  gap: clamp(2.5rem, 9vw, 8rem);
-  align-items: start;
-}
-
-.copyGrid > h2 {
-  margin-bottom: 0;
-  font-size: clamp(2rem, 3.8vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  color: var(--theme-ink-strong);
-}
-
-.copyGrid > div {
-  max-width: 38rem;
-  padding-top: 0.35rem;
-  font-size: clamp(1rem, 1.25vw, 1.12rem);
-  line-height: 1.75;
-  color: var(--theme-ink);
-}
-
-.copyGrid p {
-  margin-bottom: 1.1rem;
-}
-
-.industryIntro {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.updates {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.35rem, 2.4vw, 2.2rem);
-  margin-bottom: 1.5rem;
-}
-
-.updateCard a {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-.updateMedia {
-  overflow: hidden;
-  border-radius: var(--theme-radius-md);
-  background: var(--theme-surface);
-  box-shadow: var(--theme-shadow-sm);
-  border: 1px solid var(--theme-card-border);
-}
-
-.updateCard img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1.05;
-  object-fit: cover;
-  transition: transform 0.45s ease;
-}
-
-.updateCard a:hover img {
-  transform: scale(1.035);
-}
-
-.updateCard h3 {
-  margin: 0.95rem 0.15rem 0;
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  font-weight: 650;
-  line-height: 1.28;
-  text-align: center;
-  color: var(--theme-ink-strong);
-}
-
-.industryMobile {
-  display: none;
-}
-
-.industryInlineLink {
-  color: inherit;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.industryMobileFrame {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--theme-radius-md);
-  box-shadow: var(--theme-shadow-md);
-}
 
 .industryPairsSection {
   display: block;
@@ -440,16 +293,6 @@
   .industryPairs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .updates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2rem;
-  }
-
-  .copyGrid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
 }
 
 @media (max-width: 767px) {
@@ -523,10 +366,6 @@
     font-size: 0.9rem;
   }
 
-  .section {
-    padding: 3rem 1.25rem;
-  }
-
   .industryPairsInner {
     width: min(640px, calc(100% - 1.75rem));
   }
@@ -535,19 +374,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
-
-  .industrySection {
-    display: none;
-  }
-
-  .copyGrid > h2 {
-    font-size: clamp(1.9rem, 7.5vw, 2.4rem);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .updateCard img,
-  .textLink svg,
   .leftDockBtn,
   .heroPrimaryCta {
     transition: none;

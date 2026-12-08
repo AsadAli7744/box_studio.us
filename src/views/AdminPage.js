@@ -530,7 +530,10 @@ export default function AdminPage() {
       <aside className="admin-list">
         <div className="admin-sidebar-head">
           <div>
-            <p className="admin-brand">Box Studio</p>
+            <p className="admin-brand">
+              BOX STUDIO
+              <span className="admin-brand-tag">The next generation packaging</span>
+            </p>
             <h1>Catalog</h1>
             <div className="admin-section-bar is-compact">
               <button type="button" className="btn btn-dark" aria-pressed="true">

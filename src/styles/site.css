@@ -187,7 +187,7 @@ html.is-loading body {
   text-decoration: none;
   border-bottom: 1px solid var(--orange);
 }
-.logo { width: 236px; height: auto; background: transparent; }
+.logo { width: auto; height: auto; background: transparent; }
 .logo-link { display: flex; }
 
 .site-header {
@@ -1589,6 +1589,10 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   border: 1px solid rgba(17, 17, 17, 0.08);
   overflow: hidden;
 }
+.product-gallery {
+  display: grid;
+  gap: 0.75rem;
+}
 .product-fade-images {
   position: relative;
   overflow: hidden;
@@ -1608,6 +1612,38 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
 }
 .product-fade-images img.is-active {
   opacity: 1;
+}
+.product-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.55rem;
+  padding: 0 0.75rem 0.75rem;
+}
+.product-gallery-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  border-radius: 10px;
+  background: #f3f3f3;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.product-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-gallery-thumb:hover {
+  border-color: rgba(17, 17, 17, 0.35);
+  transform: translateY(-1px);
+}
+.product-gallery-thumb.is-active {
+  border-color: #16302a;
+  box-shadow: 0 0 0 2px rgba(110, 196, 184, 0.55);
 }
 .product-hero-dock {
   display: flex;
@@ -2738,7 +2774,7 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
 
 @media (max-width: 420px) {
   .header-quote { padding-inline: 0.7rem; }
-  .logo { width: 188px; }
+  .logo { width: auto; }
   .header-bar { padding-inline: 0.8rem; }
 }
 
@@ -2914,11 +2950,22 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   flex-shrink: 0;
 }
 .admin-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   margin: 0;
   color: var(--forest);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.admin-brand-tag {
+  font-size: 0.48rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
+  opacity: 0.78;
   text-transform: uppercase;
 }
 .admin-list h1 { margin: 0; font-size: 2rem; }
@@ -3744,37 +3791,52 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   font-weight: 600;
 }
 .admin-hero-preview-box {
-  background: #103429;
-  color: #fff;
+  background: linear-gradient(135deg, #fbfcfb 0%, #eef6f3 46%, #e6f1ee 100%);
+  color: #12241f;
   border-radius: 14px;
   padding: 1.35rem 1.5rem;
   margin-bottom: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #d5e2dd;
 }
-.admin-hero-preview-kicker {
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  color: #d4af37;
-  text-transform: uppercase;
+.admin-hero-preview-heading {
+  font-size: 1.55rem;
+  line-height: 1.18;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  margin: 0 0 0.7rem 0;
+  color: #12241f;
 }
-.admin-hero-preview-h1 {
-  font-size: 1.85rem;
-  line-height: 1.15;
-  font-weight: 700;
-  margin: 0 0 0.75rem 0;
-  white-space: pre-line;
+.admin-hero-preview-copy {
+  margin: 0;
+  color: #5c6b66;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.admin-hero-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
 }
 .admin-hero-preview-cta {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  background: #d4af37;
-  color: #103429;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #6ec4b8;
+  color: #12241f;
   font-weight: 700;
   font-size: 0.85rem;
-  border-radius: 999px;
-  margin-top: 0.5rem;
+  border-radius: 12px;
+}
+.admin-hero-preview-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  color: #16302a;
+  border: 1px solid #d5e2dd;
+  font-weight: 650;
+  font-size: 0.85rem;
+  border-radius: 12px;
 }
 
 .admin-target-products-section {

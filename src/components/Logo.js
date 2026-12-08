@@ -1,19 +1,21 @@
-export default function Logo({ className = '' }) {
+import { Outfit } from 'next/font/google';
+import styles from './Logo.module.css';
+
+const logoFont = Outfit({
+  subsets: ['latin'],
+  weight: ['500', '700', '800'],
+  display: 'swap',
+});
+
+export default function Logo({ className = '', light = false }) {
   return (
-    <svg
-      className={`logo ${className}`.trim()}
-      viewBox="0 82 1024 176"
+    <span
+      className={`logo ${logoFont.className} ${styles.mark} ${light ? styles.light : ''} ${className}`.trim()}
       role="img"
-      aria-label="Box Studio, next generation packaging"
+      aria-label="Box Studio, the next generation packaging"
     >
-      <image
-        href="/images/Sleek Box Studio Packaging Logo.webp"
-        x="0"
-        y="0"
-        width="1024"
-        height="341"
-        preserveAspectRatio="xMidYMid meet"
-      />
-    </svg>
+      <span className={styles.word}>Box Studio</span>
+      <span className={styles.tag}>The next generation packaging</span>
+    </span>
   );
 }

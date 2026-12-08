@@ -114,7 +114,7 @@
 }
 
 .logoLink :global(.logo) {
-  width: 215px;
+  width: auto;
   height: auto;
   color: var(--theme-ink-strong);
 }
@@ -552,8 +552,9 @@
 }
 
 .footerLogo :global(.logo) {
-  width: min(168px, 100%);
-  filter: brightness(0) invert(1);
+  width: auto;
+  max-width: 100%;
+  color: #ffffff;
 }
 
 .footerAbout {
@@ -700,7 +701,7 @@
 
 .copyright {
   margin: 1.35rem 0 0;
-  color: #3a3a3a;
+  color: var(--theme-footer-muted);
   font-size: 0.82rem;
   font-weight: 500;
 }
@@ -712,7 +713,7 @@
   }
 
   .logoLink :global(.logo) {
-    width: 180px;
+    width: auto;
   }
 
   .navLinks {
@@ -786,10 +787,13 @@
     display: inline-flex;
     align-items: center;
     min-width: 0;
+    color: var(--theme-ink-strong);
+    text-decoration: none;
   }
 
   .mobileLogoLink :global(.logo) {
-    width: 168px;
+    width: auto;
+    max-width: min(100%, 13.5rem);
     height: auto;
   }
 
@@ -798,25 +802,7 @@
     align-items: center;
     gap: 0.6rem;
     flex-shrink: 0;
-  }
-
-  .mobileEmailBtn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.62rem 1.05rem;
-    border: 1px solid #111111;
-    border-radius: 0;
-    background: #111111;
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .mobileEmailBtn:hover {
-    background: #000000;
+    margin-left: auto;
   }
 
   .menuButton {

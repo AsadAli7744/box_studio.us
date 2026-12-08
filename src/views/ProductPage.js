@@ -36,11 +36,13 @@ function CheckIcon() {
 function ProductFadeImages({ images, alt, interval = 2800 }) {
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
   const sources = useMemo(() => images.map((image) => image.src), [images]);
 
   useEffect(() => {
     setActive(0);
     setReady(false);
+    setPaused(false);
     let cancelled = false;
     Promise.all(
       sources.map(
@@ -68,28 +70,59 @@ function ProductFadeImages({ images, alt, interval = 2800 }) {
   }, [sources]);
 
   useEffect(() => {
-    if (!ready || sources.length < 2) return undefined;
+    if (!ready || paused || sources.length < 2) return undefined;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % sources.length);
     }, interval);
     return () => window.clearInterval(timer);
-  }, [sources.length, interval, ready]);
+  }, [sources.length, interval, ready, paused]);
+
+  function selectImage(index) {
+    setActive(index);
+    setPaused(true);
+  }
 
   return (
-    <div className="product-fade-images">
-      {images.map((image, index) => (
-        <img
-          key={image.src}
-          src={image.src}
-          alt={index === 0 ? alt : ''}
-          aria-hidden={index === 0 ? undefined : true}
-          className={index === active ? 'is-active' : ''}
-          loading={index === 0 ? 'eager' : 'lazy'}
-          fetchPriority={index === 0 ? 'high' : 'auto'}
-          decoding="async"
-          style={{ objectFit: 'cover', objectPosition: 'center center' }}
-        />
-      ))}
+    <div className="product-gallery">
+      <div className="product-fade-images">
+        {images.map((image, index) => (
+          <img
+            key={image.src}
+            src={image.src}
+            alt={index === active ? (image.alt || alt) : ''}
+            aria-hidden={index === active ? undefined : true}
+            className={index === active ? 'is-active' : ''}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+            style={{ objectFit: 'cover', objectPosition: 'center center' }}
+          />
+        ))}
+      </div>
+
+      {images.length > 1 ? (
+        <div className="product-gallery-thumbs" role="list" aria-label="Product images">
+          {images.map((image, index) => (
+            <button
+              key={`${image.src}-thumb`}
+              type="button"
+              role="listitem"
+              className={`product-gallery-thumb${index === active ? ' is-active' : ''}`}
+              aria-label={`Show image ${index + 1}${image.alt ? `: ${image.alt}` : ''}`}
+              aria-current={index === active ? 'true' : undefined}
+              onClick={() => selectImage(index)}
+            >
+              <img
+                src={image.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

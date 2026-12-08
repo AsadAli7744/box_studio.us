@@ -241,13 +241,6 @@ export function HcpHomeHeader() {
         </Link>
 
         <div className={styles.mobileActions}>
-          <a
-            href={`mailto:${site.email}`}
-            className={styles.mobileEmailBtn}
-            aria-label={`Email ${site.email}`}
-          >
-            {site.email}
-          </a>
           <button
             type="button"
             className={open ? `${styles.menuButton} ${styles.isOpen}` : styles.menuButton}
@@ -419,7 +412,7 @@ export function HcpHomeFooter() {
           <div className={styles.footerCol}>
             <h2 className={styles.footerHeading}>About Us</h2>
             <Link href="/" className={styles.footerLogo} aria-label={`${site.name} home`}>
-              <Logo />
+              <Logo light />
             </Link>
             <p className={styles.footerAbout}>
               Box Studio designs and manufactures custom printed packaging for brand

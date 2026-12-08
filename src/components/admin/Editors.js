@@ -168,17 +168,28 @@ export function FaqList({ items, onChange }) {
   );
 }
 
-export function ImageList({ images, onChange, upload, multiple, title, note }) {
+export function ImageList({
+  images,
+  onChange,
+  upload,
+  multiple,
+  title,
+  note,
+  maxCount = 8,
+  withProductLinks = false,
+}) {
+  const limit = Math.max(1, Number(maxCount) || 8);
+
   async function addFiles(fileList) {
     try {
       const files = [...fileList];
       const next = [...images];
       for (const file of files) {
         const src = await upload(file);
-        next.push({ src, alt: '' });
+        next.push({ src, alt: '', href: '' });
         if (!multiple) break;
       }
-      onChange(multiple ? next.slice(0, 8) : next.slice(-1));
+      onChange(multiple ? next.slice(0, limit) : next.slice(-1));
     } catch {
       // The screen shows the upload error.
     }
@@ -201,7 +212,7 @@ export function ImageList({ images, onChange, upload, multiple, title, note }) {
     <div className="admin-block">
       <div className="admin-block-head">
         <div>
-          <h2>{title || (multiple ? `Product Photos (${images.length}/8)` : 'Featured Image')}</h2>
+          <h2>{title || (multiple ? `Product Photos (${images.length}/${limit})` : 'Featured Image')}</h2>
           <p className="admin-note">
             {note
               || (multiple
@@ -273,11 +284,19 @@ export function ImageList({ images, onChange, upload, multiple, title, note }) {
                 placeholder="Alt description (SEO)"
                 onChange={(event) => update(index, { alt: event.target.value })}
               />
+              {withProductLinks ? (
+                <input
+                  value={image.href || ''}
+                  placeholder="Product path, e.g. /lipstick-boxes"
+                  onChange={(event) => update(index, { href: event.target.value.trim() })}
+                  style={{ marginTop: '0.4rem' }}
+                />
+              ) : null}
             </div>
           </div>
         ))}
 
-        {(!multiple && images.length >= 1) ? null : images.length < 8 ? (
+        {(!multiple && images.length >= 1) ? null : images.length < limit ? (
           <label className="admin-gallery-dropzone">
             <input
               type="file"
@@ -823,10 +842,20 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
         <div className="admin-media-wrap">
           <div className="admin-card" style={{ marginBottom: '16px' }}>
             <p className="admin-note" style={{ margin: 0 }}>
-              💡 <strong>Primary Cover Image:</strong> The first image below is the main display cover used across product grids, category cards, and search listings.
+              <strong>Product gallery:</strong> the first image is the main cover on grids, cards, and search.
+              Extra images also appear as small cards under the main photo on the product detail page so shoppers can switch views.
+              Add clear alt text for every image.
             </p>
           </div>
-          <ImageList images={draft.images} multiple upload={upload} onChange={(images) => onChange({ ...draft, images })} />
+          <ImageList
+            title={`Product Photos (${draft.images?.length || 0}/8)`}
+            note="Upload up to 8 photos. Image 1 is the hero/cover; images 2–8 show as small gallery cards on the product detail page."
+            images={draft.images}
+            multiple
+            maxCount={8}
+            upload={upload}
+            onChange={(images) => onChange({ ...draft, images })}
+          />
         </div>
       )}
 
@@ -1187,7 +1216,6 @@ export function HomePageForm({ draft, onChange, upload }) {
 
   const TABS = [
     { id: 'hero', label: 'Hero Header', icon: '🚀' },
-    { id: 'industries', label: 'Industries Showcase', icon: '🏭' },
     { id: 'discover', label: 'Discover What We Do', icon: '🔍' },
     { id: 'editorial', label: 'Editorial Stories', icon: '📰' },
     { id: 'faqs', label: 'Homepage FAQs', icon: '❓' },
@@ -1195,7 +1223,6 @@ export function HomePageForm({ draft, onChange, upload }) {
   ];
 
   const hero = home.hero || DEFAULT_HOME_PAGE.hero;
-  const industries = home.industriesSection || DEFAULT_HOME_PAGE.industriesSection;
   const discover = home.discoverSection || DEFAULT_HOME_PAGE.discoverSection;
   const future = home.futureSection || DEFAULT_HOME_PAGE.futureSection;
   const trends = home.trendsSection || DEFAULT_HOME_PAGE.trendsSection;
@@ -1226,32 +1253,26 @@ export function HomePageForm({ draft, onChange, upload }) {
             <div className="admin-card-head">
               <h3>Homepage Hero Section</h3>
               <p className="admin-note">
-                Controls the main headline, tagline, and call-to-action buttons shown at the top of the homepage.
+                The live homepage uses a single H1, supporting description, primary quote button,
+                fixed &quot;Email us&quot; mailto button, and the sliding pack image columns.
+                Brand logo text is coded in the site header (not managed here).
               </p>
             </div>
 
-            <Field label="Hero Kicker / Pre-heading" hint="Small caps label above main heading">
-              <input
-                value={hero.kicker}
-                placeholder="CUSTOM PRINTED PACKAGING BOXES FOR BRANDS"
-                onChange={(e) => updateSection('hero', { kicker: e.target.value })}
-              />
-            </Field>
-
-            <Field label="Hero Main Heading (H1)" hint="Supports line breaks (press Enter)">
+            <Field label="Hero Main Heading (H1)" hint="Primary SEO heading. Keep to one clear line when possible.">
               <textarea
-                rows={3}
+                rows={2}
                 value={hero.heading}
-                placeholder="Custom&#10;Packaging&#10;Boxes"
+                placeholder="Custom packaging boxes, printed for your brand"
                 onChange={(e) => updateSection('hero', { heading: e.target.value })}
               />
             </Field>
 
-            <Field label="Hero Introduction Copy" hint="Paragraphs under the main heading">
+            <Field label="Hero Description" hint="Short supporting copy under the H1 (shown on mobile and desktop)">
               <textarea
                 rows={4}
                 value={hero.copy}
-                placeholder="Custom printed packaging boxes designed around cosmetics, skincare..."
+                placeholder="From structure and finish options to proof approval and production..."
                 onChange={(e) => updateSection('hero', { copy: e.target.value })}
               />
             </Field>
@@ -1260,7 +1281,7 @@ export function HomePageForm({ draft, onChange, upload }) {
               <Field label="Primary Button Text">
                 <input
                   value={hero.primaryLabel}
-                  placeholder="Get in touch"
+                  placeholder="Get a Quote"
                   onChange={(e) => updateSection('hero', { primaryLabel: e.target.value })}
                 />
               </Field>
@@ -1273,175 +1294,55 @@ export function HomePageForm({ draft, onChange, upload }) {
               </Field>
             </div>
 
-            <div className="admin-grid-2">
-              <Field label="Secondary Button Text" hint="Optional secondary CTA">
-                <input
-                  value={hero.secondaryLabel}
-                  placeholder="Explore boxes"
-                  onChange={(e) => updateSection('hero', { secondaryLabel: e.target.value })}
-                />
-              </Field>
-              <Field label="Secondary Button Link">
-                <input
-                  value={hero.secondaryHref}
-                  placeholder="/custom-boxes"
-                  onChange={(e) => updateSection('hero', { secondaryHref: e.target.value })}
-                />
-              </Field>
-            </div>
-          </div>
-
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>Hero Images (Desktop &amp; Mobile)</h3>
-              <p className="admin-note">
-                Upload WebP/JPG/PNG files. Publishing commits these into GitHub under public/assets.
-              </p>
-            </div>
-            <ImageList
-              title="Desktop Hero Image"
-              note="Full-width homepage hero for desktop screens."
-              images={hero.desktopImage ? [{ src: hero.desktopImage, alt: hero.desktopAlt || '' }] : []}
-              multiple={false}
-              upload={upload}
-              onChange={(images) => updateSection('hero', {
-                desktopImage: images[0]?.src || '',
-                desktopAlt: images[0]?.alt || hero.desktopAlt || '',
-              })}
-            />
-            <ImageList
-              title="Mobile Hero Image"
-              note="Homepage hero shown on phones and small tablets."
-              images={hero.mobileImage ? [{ src: hero.mobileImage, alt: hero.mobileAlt || '' }] : []}
-              multiple={false}
-              upload={upload}
-              onChange={(images) => updateSection('hero', {
-                mobileImage: images[0]?.src || '',
-                mobileAlt: images[0]?.alt || hero.mobileAlt || '',
-              })}
-            />
-          </div>
-
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>Live Hero Card Preview</h3>
-              <p className="admin-note">Preview of how your hero title and copy will look to visitors.</p>
-            </div>
-            <div className="admin-hero-preview-box">
-              <div className="admin-hero-preview-kicker">{hero.kicker || 'CUSTOM PRINTED PACKAGING BOXES FOR BRANDS'}</div>
-              <div className="admin-hero-preview-heading">
-                {(hero.heading || 'Custom\nPackaging\nBoxes').split('\n').map((line, i) => (
-                  <span key={i} style={{ display: 'block' }}>{line}</span>
-                ))}
-              </div>
-              <p className="admin-hero-preview-copy">
-                {hero.copy || 'Custom printed packaging boxes designed around cosmetics, skincare...'}
-              </p>
-              <div style={{ marginTop: '14px' }}>
-                <span className="btn btn-dark btn-sm">{hero.primaryLabel || 'Get in touch'} →</span>
-              </div>
-            </div>
-          </div>
-
-          <ImageList
-            images={hero.slides || []}
-            multiple={true}
-            upload={upload}
-            onChange={(slides) => updateSection('hero', { slides })}
-          />
-        </>
-      )}
-
-      {/* 2. Industries Showcase Section */}
-      {activeTab === 'industries' && (
-        <div className="admin-card">
-          <div className="admin-card-head">
-            <h3>Shop by Industry Section</h3>
-            <p className="admin-note">
-              Configures the intro heading, overview paragraph, and links above the industry cards grid.
+            <p className="admin-note" style={{ marginTop: '0.35rem' }}>
+              Secondary CTA is fixed as <strong>Email us</strong> and always opens the site mailto address.
+              Right-side phone / email / WhatsApp contact icons are also site chrome (not edited here).
             </p>
           </div>
 
-          <Field label="Section Heading">
-            <input
-              value={industries.heading}
-              placeholder="Custom Packaging Boxes by Industry"
-              onChange={(e) => updateSection('industriesSection', { heading: e.target.value })}
-            />
-          </Field>
-
-          <Field label="Section Introduction Paragraph">
-            <textarea
-              rows={4}
-              value={industries.lead}
-              placeholder="Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance..."
-              onChange={(e) => updateSection('industriesSection', { lead: e.target.value })}
-            />
-          </Field>
-
-          <div className="admin-grid-2">
-            <Field label="Main Link Label">
-              <input
-                value={industries.linkText}
-                placeholder="Shop By Industry..."
-                onChange={(e) => updateSection('industriesSection', { linkText: e.target.value })}
-              />
-            </Field>
-            <Field label="Main Link Target">
-              <input
-                value={industries.linkHref}
-                placeholder="/industries"
-                onChange={(e) => updateSection('industriesSection', { linkHref: e.target.value })}
-              />
-            </Field>
+          <div className="admin-card">
+            <div className="admin-card-head">
+              <h3>Live Hero Preview</h3>
+              <p className="admin-note">Matches the current homepage hero hierarchy (H1 + description + primary CTA).</p>
+            </div>
+            <div className="admin-hero-preview-box">
+              <div className="admin-hero-preview-heading">
+                {(hero.heading || 'Custom packaging boxes, printed for your brand').replace(/\n+/g, ' ')}
+              </div>
+              <p className="admin-hero-preview-copy">
+                {hero.copy || 'From structure and finish options to proof approval and production...'}
+              </p>
+              <div className="admin-hero-preview-actions">
+                <span className="admin-hero-preview-cta">{hero.primaryLabel || 'Get a Quote'}</span>
+                <span className="admin-hero-preview-cta-ghost">Email us</span>
+              </div>
+            </div>
           </div>
 
-          <div className="admin-card-head" style={{ marginTop: '24px' }}>
-            <h4>Mobile Banner Text &amp; Link</h4>
-            <p className="admin-note">Displayed on mobile screens under the industry cards.</p>
-          </div>
-
-          <Field label="Mobile Headline Text">
-            <textarea
-              rows={2}
-              value={industries.bannerHeadline}
-              placeholder="Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food."
-              onChange={(e) => updateSection('industriesSection', { bannerHeadline: e.target.value })}
+          <div className="admin-card">
+            <div className="admin-card-head">
+              <h3>Sliding Pack Images</h3>
+              <p className="admin-note">
+                Optional. Upload pack shots for the moving hero columns. Each image can link to a product path
+                (example: <code>/lipstick-boxes</code>). If empty, the site uses the default linked packaging set.
+                Publishing commits uploads into GitHub under public/assets.
+              </p>
+            </div>
+            <ImageList
+              title="Hero pack column images"
+              note="Add product/pack shots (up to 24). They are split across the animated columns and each tile links to its product path."
+              images={hero.slides || []}
+              multiple={true}
+              maxCount={24}
+              withProductLinks
+              upload={upload}
+              onChange={(slides) => updateSection('hero', { slides })}
             />
-          </Field>
-
-          <div className="admin-grid-2">
-            <Field label="Mobile Link Label">
-              <input
-                value={industries.bannerLinkText}
-                placeholder="View all industries"
-                onChange={(e) => updateSection('industriesSection', { bannerLinkText: e.target.value })}
-              />
-            </Field>
-            <Field label="Mobile Link Target">
-              <input
-                value={industries.bannerLinkHref}
-                placeholder="/industries"
-                onChange={(e) => updateSection('industriesSection', { bannerLinkHref: e.target.value })}
-              />
-            </Field>
           </div>
-
-          <ImageList
-            title="Mobile Industries Banner"
-            note="Single banner image shown in the mobile industries section."
-            images={industries.mobileImage ? [{ src: industries.mobileImage, alt: industries.mobileImageAlt || '' }] : []}
-            multiple={false}
-            upload={upload}
-            onChange={(images) => updateSection('industriesSection', {
-              mobileImage: images[0]?.src || '',
-              mobileImageAlt: images[0]?.alt || industries.mobileImageAlt || '',
-            })}
-          />
-        </div>
+        </>
       )}
 
-      {/* 3. Discover What We Do */}
+      {/* 2. Discover What We Do */}
       {activeTab === 'discover' && (
         <>
           <div className="admin-card">
