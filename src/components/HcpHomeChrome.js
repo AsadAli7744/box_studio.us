@@ -58,8 +58,8 @@ export function HcpHomeHeader() {
   const categoriesButtonRef = useRef(null);
   const categoriesId = useId();
   const mobileCategoriesId = useId();
-  const { categories } = useCatalog();
-  const industries = buildIndustryGroups(categories);
+  const { categories, industries: industryDefs } = useCatalog();
+  const industries = buildIndustryGroups(categories, industryDefs);
 
   useEffect(() => {
     if (!categoriesOpen) return undefined;
@@ -395,13 +395,13 @@ const FOOTER_INFO = [
 
 const FOOTER_PRODUCTS = [
   { label: 'Custom Boxes', href: '/custom-boxes' },
-  { label: 'Cosmetic Boxes', href: '/cosmetic-boxes' },
-  { label: 'Skincare Boxes', href: '/skincare-boxes' },
-  { label: 'Makeup Boxes', href: '/makeup-boxes' },
-  { label: 'Fragrance Boxes', href: '/fragrance-boxes' },
-  { label: 'Healthcare Boxes', href: '/healthcare-boxes' },
-  { label: 'Food Boxes', href: '/restaurant-food-boxes' },
-  { label: 'Christmas Boxes', href: '/christmas-boxes' },
+  { label: 'Cosmetics & Makeup', href: '/cosmetics-and-makeup-boxes' },
+  { label: 'Skincare', href: '/skincare-packaging-boxes' },
+  { label: 'Perfume & Fragrance', href: '/perfume-and-fragrance-boxes' },
+  { label: 'Healthcare', href: '/healthcare-and-pharmaceuticals-boxes' },
+  { label: 'Food & Bakery', href: '/food-and-bakery-boxes' },
+  { label: 'Jewelry', href: '/jewelry-and-accessories-boxes' },
+  { label: 'Box Styles', href: '/box-styles' },
 ];
 
 export function HcpHomeFooter() {

@@ -64,11 +64,9 @@
   --theme-megamenu-promo-cta-bg: #16302a;
   --theme-megamenu-promo-cta-text: #ffffff;
 
-  /* Home Hero */
-  --theme-hero-bg:
-    radial-gradient(ellipse 65% 70% at 88% 35%, rgba(110, 196, 184, 0.28), transparent 58%),
-    linear-gradient(135deg, #fbfcfb 0%, #eef6f3 46%, #e6f1ee 100%);
-  --theme-hero-frame-bg: #ffffff;
+  /* Home Hero — single field color across copy + visual */
+  --theme-hero-bg: #eef4f2;
+  --theme-hero-frame-bg: transparent;
   --theme-hero-text: #12241f;
   --theme-hero-btn-bg: var(--theme-accent);
   --theme-hero-btn-hover: var(--theme-accent-hover);

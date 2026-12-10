@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import HomeFaq from '../components/HomeFaq';
 import { useCatalog } from '../context/CatalogContext';
-import { buildIndustryGroups } from '../data/industries';
+import { buildIndustryGroups, INDUSTRY_PAGE_FAQS } from '../data/industries';
+import { DEFAULT_INDUSTRIES_PAGE } from '../data/catalogContent';
 import { absoluteUrl } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import CtaArrow from '../components/CtaArrow';
 import styles from './IndustriesPage.module.css';
 
 const closingImages = [
@@ -17,8 +20,7 @@ const closingImages = [
 function Arrow() {
   return (
     <svg viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M3 15 15 3M7 3h8v8" />
-    </svg>
+      <path d="M3 15 15 3M7 3h8v8" />    </svg>
   );
 }
 
@@ -60,33 +62,37 @@ function FadeImages({ images, alt }) {
 }
 
 export default function IndustriesPage() {
-  const { categories } = useCatalog();
-  const industries = buildIndustryGroups(categories);
+  const { categories, industries: industryDefs, home } = useCatalog();
+  const industries = buildIndustryGroups(categories, industryDefs);
+  const industriesPage = home?.industriesPage || {};
 
   usePageMeta({
     title: 'Shop By Industry | Custom Packaging | Box Studio',
     description:
-      'Shop custom packaging by industry for cosmetics, skincare, makeup, fragrance, healthcare and food. Choose a category and request a production quote.',
+      industriesPage.copy ||
+      'Shop custom packaging by industry for cosmetics, skincare, fragrance, food, healthcare, jewelry, apparel, and more. Choose a path and request a production quote.',
     path: '/industries',
-    image: absoluteUrl('/images/Premium products in six elegant arches.png'),
+    image: absoluteUrl(industriesPage.image || '/images/Premium products in six elegant arches.png'),
   });
 
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="industries-hero-heading">
         <div className={styles.heroCopy}>
-          <p>Box Studio</p>
-          <h1 id="industries-hero-heading">Shop By Industry</h1>
+          <p>{industriesPage.kicker || 'Box Studio'}</p>
+          <h1 id="industries-hero-heading">{industriesPage.heading || 'Shop By Industry'}</h1>
           <p>
-            Packaging shaped around the product it holds. Browse by industry, then open the formats
-            that fit your brand and production needs.
+            {industriesPage.copy ||
+              'Packaging shaped around the product it holds. Browse by industry, then open the formats that fit your brand and production needs.'}
           </p>
-          <TextLink href="/quote">Start a project</TextLink>
+          <TextLink href={industriesPage.ctaHref || '/quote'}>
+            {industriesPage.ctaLabel || 'Start a project'}
+          </TextLink>
         </div>
         <div className={styles.heroMedia}>
           <img
-            src="/images/Premium products in six elegant arches.png"
-            alt="Custom packaging across cosmetics, skincare, fragrance, healthcare and food."
+            src={industriesPage.image || '/images/Premium products in six elegant arches.png'}
+            alt={industriesPage.imageAlt || 'Custom packaging across cosmetics, skincare, fragrance, healthcare and food.'}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -99,7 +105,7 @@ export default function IndustriesPage() {
           <h2>Choose your industry</h2>
           <div>
             <p>
-            Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.
+            Find custom printed packaging for cosmetics and makeup, skincare, perfume, candles, bath and personal care, supplements, food and bakery, coffee and tea, jewelry, healthcare, apparel, electronics, pet products, toys, subscription brands, spirits, CBD, and cigars. Choose an industry path, then refine structure, finish, and quote details.
             </p>
           </div>
         </div>
@@ -107,9 +113,20 @@ export default function IndustriesPage() {
           <div className={styles.grid}>
             {industries.map((industry) => (
               <article key={industry.slug} className={styles.card}>
-                <Link href={industry.href}>
-                  <img src={industry.image} alt={industry.alt} loading="lazy" decoding="async" />
-                  <h3>{industry.title}</h3>
+                <Link href={industry.href} className={styles.cardLink}>
+                  <div
+                    className={styles.cardMedia}
+                    style={industry.heroBg ? { backgroundColor: industry.heroBg } : undefined}
+                  >
+                    <img src={industry.image} alt={industry.alt} loading="lazy" decoding="async" />
+                    <span className={styles.cardAction}>
+                      Explore
+                      <CtaArrow className={styles.cardActionArrow} />
+                    </span>
+                  </div>
+                  <div className={styles.cardBody}>
+                    <h3>{industry.title}</h3>
+                  </div>
                 </Link>
               </article>
             ))}
@@ -135,6 +152,7 @@ export default function IndustriesPage() {
           alt="Custom gift-set and folding carton packaging for beauty and skincare brands."
         />
       </div>
+      <HomeFaq faqs={(industriesPage.faqs?.length ? industriesPage.faqs : null) || INDUSTRY_PAGE_FAQS || DEFAULT_INDUSTRIES_PAGE.faqs} />
     </div>
   );
 }

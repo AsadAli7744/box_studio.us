@@ -16,7 +16,9 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  width: 100%;
+  max-width: none;
   min-height: clamp(520px, 68vh, 760px);
   background: var(--reference-beige);
 }
@@ -26,7 +28,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 1.25rem;
-  padding: clamp(3rem, 7vw, 6.5rem) clamp(1.5rem, 5vw, 5rem);
+  min-width: 0;
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(1.35rem, 3.2vw, 3.25rem);
 }
 
 .heroCopy p:first-of-type {
@@ -39,8 +42,8 @@
 
 .heroCopy h1 {
   margin: 0;
-  max-width: 10ch;
-  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  max-width: 9ch;
+  font-size: clamp(2.35rem, 4.6vw, 4.4rem);
   font-weight: 650;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -48,16 +51,17 @@
 
 .heroCopy p:last-of-type {
   margin: 0;
-  max-width: 32rem;
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  line-height: 1.78;
+  max-width: none;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.72;
 }
 
 .heroMedia {
   position: relative;
+  min-width: 0;
   min-height: 320px;
   overflow: hidden;
-  background: #e8e4df;
+  background: transparent;
 }
 
 .heroMedia img {
@@ -65,7 +69,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .textLink {
@@ -152,30 +157,105 @@
   gap: clamp(2.5rem, 4vw, 4.5rem) clamp(1.25rem, 2vw, 2rem);
 }
 
-.card a {
-  display: block;
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(5, 5, 5, 0.08);
+  border-radius: 16px;
+  background: #ffffff;
   color: inherit;
   text-decoration: none;
+  box-shadow: 0 8px 24px rgba(5, 5, 5, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.card img {
+.cardLink:hover {
+  transform: translateY(-3px);
+  border-color: rgba(142, 216, 207, 0.7);
+  box-shadow: 0 16px 34px rgba(5, 5, 5, 0.08);
+}
+
+.cardMedia {
+  position: relative;
+  overflow: hidden;
+  background: #f2efed;
+}
+
+.cardMedia img {
   width: 100%;
   aspect-ratio: 1 / 1.05;
-  object-fit: cover;
-  background: #fff;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
   transition: transform 0.5s ease;
 }
 
-.card a:hover img {
-  transform: scale(1.02);
+.cardLink:hover img {
+  transform: scale(1.03);
+}
+
+.cardAction {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.55rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: #16302a;
+  color: #ffffff;
+  font-family: var(--font-ui), Outfit, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  box-shadow: 0 12px 24px rgba(5, 5, 5, 0.22);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cardActionArrow {
+  flex: none;
+  width: 1.05rem;
+  height: 0.65rem;
+  transition: transform 0.22s ease;
+}
+
+.cardLink:hover .cardAction,
+.cardLink:focus-visible .cardAction {
+  background: #6ec4b8;
+  color: #12241f;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(84, 176, 163, 0.35);
+}
+
+.cardLink:hover .cardActionArrow,
+.cardLink:focus-visible .cardActionArrow {
+  transform: translateX(4px);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.9rem 1.05rem;
 }
 
 .card h3 {
-  margin: 1.1rem 0 0;
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  font-weight: 650;
+  margin: 0;
+  font-family: var(--font-ui), Outfit, sans-serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.28;
-  text-align: center;
+  text-align: left;
+  color: #12241f;
 }
 
 .closing {

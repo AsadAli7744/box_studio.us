@@ -3,7 +3,14 @@
 import { useState } from 'react';
 import { finishes, inserts, materials } from '../../data/catalog';
 import { getProduct } from '../../data/products';
-import { DEFAULT_HOME_PAGE, normalizeHomePage, slugify, structureChoices } from '../../data/catalogContent';
+import {
+  DEFAULT_HOME_PAGE,
+  DEFAULT_INDUSTRIES_PAGE,
+  normalizeHomePage,
+  slugify,
+  structureChoices,
+} from '../../data/catalogContent';
+import { industryPathSlug } from '../../data/industries';
 
 function Field({ label, hint, children, className = '' }) {
   return (
@@ -493,6 +500,14 @@ export function CategoryForm({ draft, onChange, upload, onShowProducts, products
           </Field>
           <UrlField slug={draft.slug} placeholder="cosmetic-boxes" onChange={(slug) => onChange({ ...draft, slug })} />
         </div>
+
+        <Field label="Page Heading (H1)" hint="Shown as the main heading on the category page">
+          <input
+            value={draft.heading || ''}
+            placeholder={draft.name || 'Category packaging heading'}
+            onChange={(event) => onChange({ ...draft, heading: event.target.value })}
+          />
+        </Field>
 
         <div className="admin-grid-2">
           <Field label="Page Eyebrow" hint="Label above page heading (default: Category)">
@@ -1200,6 +1215,231 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
   );
 }
 
+export function IndustryForm({ draft, categories, onChange, upload }) {
+  const [activeTab, setActiveTab] = useState('general');
+
+  function onNameChange(name) {
+    const prevAutoSlug = slugify(draft.name);
+    const prevAutoPath = slugify(draft.pathSlug || industryPathSlug(draft.name));
+    const shouldUpdateSlug = !draft.slug || draft.slug === prevAutoSlug;
+    const shouldUpdatePath = !draft.pathSlug || draft.pathSlug === prevAutoPath || draft.pathSlug === industryPathSlug(draft.name);
+    const nextTitle = !draft.title || draft.title === `${draft.name} Packaging`
+      ? (name ? `${name} Packaging` : '')
+      : draft.title;
+    onChange({
+      ...draft,
+      name,
+      slug: shouldUpdateSlug ? slugify(name) : draft.slug,
+      pathSlug: shouldUpdatePath ? industryPathSlug(name) : draft.pathSlug,
+      title: nextTitle,
+      alt: draft.alt || (nextTitle ? `${nextTitle} from Box Studio` : ''),
+      intro: draft.intro || (name
+        ? `Browse custom ${name.toLowerCase()} packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.`
+        : ''),
+    });
+  }
+
+  const TABS = [
+    { id: 'general', label: 'General & URL', icon: '🏭' },
+    { id: 'hero', label: 'Hero & Color', icon: '🎨' },
+    { id: 'summary', label: 'Summary Content', icon: '📝' },
+    { id: 'faqs', label: 'Industry FAQs', icon: '❓' },
+    { id: 'seo', label: 'SEO', icon: '✨' },
+  ];
+
+  const descriptionBody = Array.isArray(draft.descriptionParagraphs)
+    ? draft.descriptionParagraphs.join('\n\n')
+    : '';
+
+  return (
+    <div className="admin-form">
+      <nav className="admin-subnav" aria-label="Industry sections">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`admin-subnav-btn ${activeTab === tab.id ? 'is-active' : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            <span className="admin-subnav-icon" aria-hidden="true">{tab.icon}</span>
+            <span>{tab.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {activeTab === 'general' && (
+        <div className="admin-card">
+          <div className="admin-grid-2">
+            <Field label="Industry Name">
+              <input
+                value={draft.name || ''}
+                placeholder="e.g. Skincare"
+                onChange={(event) => onNameChange(event.target.value)}
+              />
+            </Field>
+            <Field label="Internal Key" hint="Stable CMS id (slug)">
+              <input
+                value={draft.slug || ''}
+                placeholder="skincare"
+                onChange={(event) => onChange({ ...draft, slug: slugify(event.target.value) })}
+              />
+            </Field>
+          </div>
+
+          <Field label="Page Heading (H1)" hint="Shown in the industry hero">
+            <input
+              value={draft.title || ''}
+              placeholder={draft.name ? `${draft.name} Packaging` : 'Industry packaging heading'}
+              onChange={(event) => onChange({ ...draft, title: event.target.value })}
+            />
+          </Field>
+
+          <UrlField
+            slug={draft.pathSlug || ''}
+            placeholder="custom-skincare-packaging-boxes"
+            onChange={(pathSlug) => onChange({ ...draft, pathSlug: slugify(pathSlug) })}
+          />
+
+          <Checks
+            legend="Linked Categories"
+            options={(categories || []).map((category) => ({
+              id: category.slug,
+              name: category.name,
+            }))}
+            selected={draft.categorySlugs || []}
+            onChange={(categorySlugs) => onChange({ ...draft, categorySlugs })}
+          />
+        </div>
+      )}
+
+      {activeTab === 'hero' && (
+        <>
+          <div className="admin-card">
+            <div className="admin-card-head">
+              <h3>Hero Background Color</h3>
+              <p className="admin-note">
+                Fills the full industry hero, including behind transparent PNG artwork.
+              </p>
+            </div>
+            <div className="admin-grid-2">
+              <Field label="Hero Background Color">
+                <input
+                  type="color"
+                  value={/^#([0-9a-fA-F]{6})$/.test(draft.heroBg || '') ? draft.heroBg : '#f2efed'}
+                  onChange={(event) => onChange({ ...draft, heroBg: event.target.value })}
+                />
+              </Field>
+              <Field label="Color Hex">
+                <input
+                  value={draft.heroBg || '#f2efed'}
+                  placeholder="#e7f3ef"
+                  onChange={(event) => onChange({ ...draft, heroBg: event.target.value })}
+                />
+              </Field>
+            </div>
+            <Field label="Hero Intro Copy" hint="Short supporting text under the H1">
+              <textarea
+                rows={4}
+                value={draft.intro || ''}
+                placeholder="Browse custom packaging for this industry..."
+                onChange={(event) => onChange({ ...draft, intro: event.target.value })}
+              />
+            </Field>
+          </div>
+          <ImageList
+            images={draft.image ? [{ src: draft.image, alt: draft.alt || '' }] : []}
+            multiple={false}
+            upload={upload}
+            onChange={(images) => onChange({
+              ...draft,
+              image: images[0]?.src || '',
+              alt: images[0]?.alt || '',
+            })}
+          />
+        </>
+      )}
+
+      {activeTab === 'summary' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Industry Description / Summary</h3>
+            <p className="admin-note">
+              Appears above FAQs on the industry page. Heading on top, paragraphs below (scrollable on the live page).
+            </p>
+          </div>
+          <Field label="Summary Heading">
+            <input
+              value={draft.descriptionHeading || ''}
+              placeholder="Custom skincare packaging boxes"
+              onChange={(event) => onChange({ ...draft, descriptionHeading: event.target.value })}
+            />
+          </Field>
+          <Field
+            label="Summary Paragraphs"
+            hint="Separate paragraphs with a blank line"
+          >
+            <textarea
+              rows={12}
+              value={descriptionBody}
+              placeholder={'Paragraph one...\n\nParagraph two...\n\nParagraph three...'}
+              onChange={(event) => onChange({
+                ...draft,
+                descriptionParagraphs: event.target.value
+                  .split(/\n{2,}/)
+                  .map((part) => part.trim())
+                  .filter(Boolean),
+              })}
+            />
+          </Field>
+        </div>
+      )}
+
+      {activeTab === 'faqs' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Industry Page FAQs</h3>
+            <p className="admin-note">Shown in the FAQ accordion on this industry landing page.</p>
+          </div>
+          <FaqList
+            items={draft.faqs || []}
+            onChange={(faqs) => onChange({ ...draft, faqs })}
+          />
+        </div>
+      )}
+
+      {activeTab === 'seo' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Google Search &amp; SEO</h3>
+          </div>
+          <div className="admin-grid-2">
+            <Field label="SEO Meta Title">
+              <input
+                value={draft.metaTitle || ''}
+                placeholder={draft.title ? `${draft.title} | Box Studio` : 'Industry | Box Studio'}
+                onChange={(event) => onChange({ ...draft, metaTitle: event.target.value })}
+              />
+            </Field>
+            <Field label="SEO Meta Description">
+              <textarea
+                rows={3}
+                value={draft.metaDescription || ''}
+                placeholder={draft.intro || 'Explore custom packaging for this industry...'}
+                onChange={(event) => onChange({ ...draft, metaDescription: event.target.value })}
+              />
+            </Field>
+          </div>
+          <GoogleSnippetPreview
+            title={draft.metaTitle || (draft.title ? `${draft.title} | Box Studio` : 'Industry | Box Studio')}
+            path={draft.pathSlug || 'custom-industry-packaging-boxes'}
+            description={draft.metaDescription || draft.intro || 'Custom packaging boxes for your industry.'}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function HomePageForm({ draft, onChange, upload }) {
   const [activeTab, setActiveTab] = useState('hero');
   const home = draft || DEFAULT_HOME_PAGE;
@@ -1216,6 +1456,7 @@ export function HomePageForm({ draft, onChange, upload }) {
 
   const TABS = [
     { id: 'hero', label: 'Hero Header', icon: '🚀' },
+    { id: 'industries-page', label: 'Industries Page', icon: '🏭' },
     { id: 'discover', label: 'Discover What We Do', icon: '🔍' },
     { id: 'editorial', label: 'Editorial Stories', icon: '📰' },
     { id: 'faqs', label: 'Homepage FAQs', icon: '❓' },
@@ -1223,6 +1464,7 @@ export function HomePageForm({ draft, onChange, upload }) {
   ];
 
   const hero = home.hero || DEFAULT_HOME_PAGE.hero;
+  const industriesPage = home.industriesPage || DEFAULT_INDUSTRIES_PAGE;
   const discover = home.discoverSection || DEFAULT_HOME_PAGE.discoverSection;
   const future = home.futureSection || DEFAULT_HOME_PAGE.futureSection;
   const trends = home.trendsSection || DEFAULT_HOME_PAGE.trendsSection;
@@ -1294,6 +1536,23 @@ export function HomePageForm({ draft, onChange, upload }) {
               </Field>
             </div>
 
+            <div className="admin-grid-2">
+              <Field label="Hero Background Color" hint="Fills the full homepage hero area">
+                <input
+                  type="color"
+                  value={/^#([0-9a-fA-F]{6})$/.test(hero.backgroundColor || '') ? hero.backgroundColor : '#eef4f2'}
+                  onChange={(e) => updateSection('hero', { backgroundColor: e.target.value })}
+                />
+              </Field>
+              <Field label="Hero Background Hex">
+                <input
+                  value={hero.backgroundColor || '#eef4f2'}
+                  placeholder="#eef4f2"
+                  onChange={(e) => updateSection('hero', { backgroundColor: e.target.value })}
+                />
+              </Field>
+            </div>
+
             <p className="admin-note" style={{ marginTop: '0.35rem' }}>
               Secondary CTA is fixed as <strong>Email us</strong> and always opens the site mailto address.
               Right-side phone / email / WhatsApp contact icons are also site chrome (not edited here).
@@ -1343,6 +1602,75 @@ export function HomePageForm({ draft, onChange, upload }) {
       )}
 
       {/* 2. Discover What We Do */}
+      {activeTab === 'industries-page' && (
+        <>
+          <div className="admin-card">
+            <div className="admin-card-head">
+              <h3>/industries Listing Page</h3>
+              <p className="admin-note">
+                Controls the hero and FAQs on the Shop By Industry index page. Individual industry cards are edited under Industries.
+              </p>
+            </div>
+            <Field label="Hero Kicker">
+              <input
+                value={industriesPage.kicker || ''}
+                placeholder="Box Studio"
+                onChange={(e) => updateSection('industriesPage', { kicker: e.target.value })}
+              />
+            </Field>
+            <Field label="Hero Heading (H1)">
+              <input
+                value={industriesPage.heading || ''}
+                placeholder="Shop By Industry"
+                onChange={(e) => updateSection('industriesPage', { heading: e.target.value })}
+              />
+            </Field>
+            <Field label="Hero Description">
+              <textarea
+                rows={4}
+                value={industriesPage.copy || ''}
+                placeholder="Packaging shaped around the product it holds..."
+                onChange={(e) => updateSection('industriesPage', { copy: e.target.value })}
+              />
+            </Field>
+            <div className="admin-grid-2">
+              <Field label="CTA Label">
+                <input
+                  value={industriesPage.ctaLabel || ''}
+                  placeholder="Start a project"
+                  onChange={(e) => updateSection('industriesPage', { ctaLabel: e.target.value })}
+                />
+              </Field>
+              <Field label="CTA Link">
+                <input
+                  value={industriesPage.ctaHref || ''}
+                  placeholder="/quote"
+                  onChange={(e) => updateSection('industriesPage', { ctaHref: e.target.value })}
+                />
+              </Field>
+            </div>
+          </div>
+          <ImageList
+            images={industriesPage.image ? [{ src: industriesPage.image, alt: industriesPage.imageAlt || '' }] : []}
+            multiple={false}
+            upload={upload}
+            onChange={(images) => updateSection('industriesPage', {
+              image: images[0]?.src || '',
+              imageAlt: images[0]?.alt || '',
+            })}
+          />
+          <div className="admin-card">
+            <div className="admin-card-head">
+              <h3>Industries Page FAQs</h3>
+            </div>
+            <FaqList
+              items={industriesPage.faqs || []}
+              onChange={(nextFaqs) => updateSection('industriesPage', { faqs: nextFaqs })}
+            />
+          </div>
+        </>
+      )}
+
       {activeTab === 'discover' && (
         <>
           <div className="admin-card">

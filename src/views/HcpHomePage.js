@@ -8,6 +8,7 @@ import HomeFaq from '../components/HomeFaq';
 import HomeFeatures from '../components/HomeFeatures';
 import HowItWorksAdvanced from '../components/HowItWorksAdvanced';
 import SlidingPackColumns from '../components/SlidingPackColumns';
+import CtaArrow from '../components/CtaArrow';
 // import TrustedByBar from '../components/TrustedByBar';
 import { useCatalog } from '../context/CatalogContext';
 import { buildIndustryGroups } from '../data/industries';
@@ -58,9 +59,14 @@ function Hero({ hero }) {
     'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.';
   const quoteHref = hero?.primaryHref || hero?.ctaHref || '/quote';
   const ctaText = hero?.primaryLabel || hero?.ctaText || 'Get a Quote';
+  const heroBackground = hero?.backgroundColor || '#eef4f2';
 
   return (
-    <section className={styles.heroSection} aria-labelledby="hcp-home-heading">
+    <section
+      className={styles.heroSection}
+      aria-labelledby="hcp-home-heading"
+      style={{ background: heroBackground }}
+    >
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <h1 id="hcp-home-heading">{headingText}</h1>
@@ -115,7 +121,7 @@ function Hero({ hero }) {
   );
 }
 
-function IndustryPairs({ industries }) {
+function IndustryPairs({ industries, section }) {
   return (
     <section
       className={styles.industryPairsSection}
@@ -124,9 +130,12 @@ function IndustryPairs({ industries }) {
       <div className={styles.industryPairsInner}>
         <header className={styles.industryPairsHeader}>
           <p className={styles.industryPairsEyebrow}>Shop by industry</p>
-          <h2 id="industry-pairs-heading">Browse packaging by industry</h2>
+          <h2 id="industry-pairs-heading">
+            {section?.heading || 'Browse packaging by industry'}
+          </h2>
           <p className={styles.industryPairsLead}>
-            Pick an industry to explore structures, finishes, and quote-ready options.
+            {section?.lead ||
+              'Pick an industry to explore structures, finishes, and quote-ready options.'}
           </p>
         </header>
 
@@ -134,15 +143,24 @@ function IndustryPairs({ industries }) {
           {industries.map((item) => (
             <li key={item.slug} className={styles.industryPairCard}>
               <Link href={item.href} className={styles.industryPairLink}>
-                <div className={styles.industryPairMedia}>
+                <div
+                  className={styles.industryPairMedia}
+                  style={item.heroBg ? { backgroundColor: item.heroBg } : undefined}
+                >
                   <img
                     src={item.image}
                     alt={item.alt}
                     loading="lazy"
                     decoding="async"
                   />
+                  <span className={styles.industryPairAction}>
+                    Explore
+                    <CtaArrow className={styles.industryPairActionArrow} />
+                  </span>
                 </div>
-                <h3>{item.name || item.title}</h3>
+                <div className={styles.industryPairBody}>
+                  <h3>{item.name || item.title}</h3>
+                </div>
               </Link>
             </li>
           ))}
@@ -153,8 +171,8 @@ function IndustryPairs({ industries }) {
 }
 
 export default function HcpHomePage() {
-  const { categories, home } = useCatalog();
-  const industries = buildIndustryGroups(categories);
+  const { categories, industries: industryDefs, home } = useCatalog();
+  const industries = buildIndustryGroups(categories, industryDefs);
   const homeData = home || {};
   const seo = homeData.seo || {};
   const hero = homeData.hero || {};
@@ -179,7 +197,7 @@ export default function HcpHomePage() {
     <div className={styles.home}>
       <Hero hero={hero} />
       {/* <TrustedByBar /> */}
-      <IndustryPairs industries={industries} />
+      <IndustryPairs industries={industries} section={homeData.industriesSection} />
       <HomeFeatures />
       {/* <BoxByStyle /> */}
       <HowItWorksAdvanced />

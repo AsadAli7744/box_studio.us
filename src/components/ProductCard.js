@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import CatalogImage from './CatalogImage';
+import CtaArrow from './CtaArrow';
 
 export default function ProductCard({ product, unoptimizedImage = false }) {
   const image = product?.images?.[0];
 
   return (
     <article className="product-card">
-      <Link href={`/${product.slug}`} className="product-card-link" title={`View ${product.name}`}>
+      <Link href={`/${product.slug}`} className="product-card-link" title={`Customize ${product.name}`}>
         <div className="product-card-image-wrap">
           {image ? (
             <CatalogImage
@@ -19,12 +20,14 @@ export default function ProductCard({ product, unoptimizedImage = false }) {
               unoptimized={unoptimizedImage}
             />
           ) : null}
-          <span className="product-card-hover-pill" aria-hidden="true">
-            Explore Box &rarr;
-          </span>
+          <span className="product-card-badge">In Stock</span>
         </div>
         <div className="product-card-info">
           <h3>{product.name}</h3>
+          <span className="product-card-action">
+            Customize now
+            <CtaArrow className="product-card-action-arrow" />
+          </span>
         </div>
       </Link>
     </article>

@@ -1,3 +1,4 @@
+import { Outfit } from 'next/font/google';
 import '../src/index.css';
 import Layout from '../src/components/Layout';
 import LoadingProviderGate from '../src/components/LoadingProviderGate';
@@ -11,6 +12,13 @@ import {
   organizationJsonLd,
   websiteJsonLd,
 } from '../src/lib/seo';
+
+const uiFont = Outfit({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  display: 'swap',
+  variable: '--font-ui',
+});
 
 export const metadata = {
   ...buildPageMetadata({
@@ -46,7 +54,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={uiFont.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://use.typekit.net" />
         <link rel="preconnect" href="https://p.typekit.net" />
@@ -58,7 +66,7 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
         />
       </head>
-      <body suppressHydrationWarning>
+      <body className={uiFont.className} suppressHydrationWarning>
         <noscript>Some interactive features on Box Studio need JavaScript.</noscript>
         <CatalogProvider initialCatalog={catalog}>
           <RequestProvider>

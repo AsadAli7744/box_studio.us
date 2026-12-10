@@ -3,9 +3,17 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CategoryForm, HeroForm, HomePageForm, ProductForm } from '../components/admin/Editors';
+import { CategoryForm, HeroForm, HomePageForm, IndustryForm, ProductForm } from '../components/admin/Editors';
 import AdminQuotes from '../components/admin/AdminQuotes';
-import { DEFAULT_HOME_PAGE, blankCategory, blankHeroSlide, blankProduct, slugify, structureChoices } from '../data/catalogContent';
+import {
+  DEFAULT_HOME_PAGE,
+  blankCategory,
+  blankHeroSlide,
+  blankIndustry,
+  blankProduct,
+  slugify,
+  structureChoices,
+} from '../data/catalogContent';
 
 function catalogFrom(data, fallback) {
   return {
@@ -13,6 +21,7 @@ function catalogFrom(data, fallback) {
     heroSlides: data.heroSlides || fallback?.heroSlides || [],
     categories: data.categories || [],
     products: data.products || [],
+    industries: data.industries || fallback?.industries || [],
   };
 }
 
@@ -32,6 +41,7 @@ function itemKey(kind, item) {
 function itemName(kind, item) {
   if (kind === 'hero') return item.title || 'Untitled slide';
   if (kind === 'home') return 'Home Page Content & Sections';
+  if (kind === 'industries') return item.name || item.title || 'Untitled industry';
   return item.name;
 }
 
@@ -163,6 +173,8 @@ export default function AdminPage() {
     if (!guard()) return;
     const record = kind === 'categories'
       ? blankCategory()
+      : kind === 'industries'
+        ? blankIndustry()
       : kind === 'hero'
         ? blankHeroSlide()
         : blankProduct(categoryFilter || doc.categories[0]?.slug, structureChoices()[0]?.slug);
@@ -273,10 +285,11 @@ export default function AdminPage() {
     let heroSlides = doc.heroSlides || [];
     let categories = doc.categories;
     let products = doc.products;
+    let industries = doc.industries || [];
     const home = doc.home || DEFAULT_HOME_PAGE;
 
     if (kind === 'home') {
-      await persist({ home: draft, heroSlides, categories, products }, 'home');
+      await persist({ home: draft, heroSlides, categories, products, industries }, 'home');
       return;
     }
 
@@ -292,9 +305,31 @@ export default function AdminPage() {
       heroSlides = previous
         ? heroSlides.map((item) => (item.id === previous ? record : item))
         : [...heroSlides, record];
-      await persist({ home, heroSlides, categories, products }, record.id);
+      await persist({ home, heroSlides, categories, products, industries }, record.id);
       return;
     }
+
+    if (kind === 'industries') {
+      const record = {
+        ...draft,
+        slug: slugify(draft.slug || draft.name),
+        pathSlug: slugify(draft.pathSlug || draft.slug || draft.name),
+      };
+      if (!record.slug) {
+        setError('Add a name before saving.');
+        return;
+      }
+      if (!record.pathSlug) {
+        setError('Add a public URL before saving.');
+        return;
+      }
+      industries = previous
+        ? industries.map((item) => (item.slug === previous ? record : item))
+        : [...industries, record];
+      await persist({ home, heroSlides, categories, products, industries }, record.slug);
+      return;
+    }
+
     const record = { ...draft, slug: slugify(draft.slug || draft.name) };
     if (!record.slug) {
       setError('Add a name before saving.');
@@ -303,6 +338,10 @@ export default function AdminPage() {
     if (kind === 'categories') {
       if (previous && previous !== record.slug) {
         products = products.map((item) => (item.category === previous ? { ...item, category: record.slug } : item));
+        industries = industries.map((item) => ({
+          ...item,
+          categorySlugs: (item.categorySlugs || []).map((slug) => (slug === previous ? record.slug : slug)),
+        }));
       }
       categories = previous
         ? categories.map((item) => (item.slug === previous ? record : item))
@@ -365,7 +404,7 @@ export default function AdminPage() {
         return item;
       });
     }
-    await persist({ home, heroSlides, categories, products }, record.slug);
+    await persist({ home, heroSlides, categories, products, industries }, record.slug);
   }
 
   async function remove() {
@@ -394,6 +433,10 @@ export default function AdminPage() {
     }
     const name = itemName(kind, draft);
     if (!window.confirm(`Delete ${name}?`)) return;
+    if (kind === 'industries' && (doc.industries || []).length <= 1) {
+      setError('Keep at least one industry in the catalog.');
+      return;
+    }
     const heroSlides = kind === 'hero'
       ? doc.heroSlides.filter((item) => item.id !== draft.id)
       : doc.heroSlides;
@@ -403,7 +446,10 @@ export default function AdminPage() {
         .filter((item) => item.slug !== draft.slug)
         .map((item) => ({ ...item, related: item.related.filter((link) => link.slug !== draft.slug) }))
       : doc.products;
-    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides, categories, products }, null);
+    const industries = kind === 'industries'
+      ? (doc.industries || []).filter((item) => item.slug !== draft.slug)
+      : (doc.industries || []);
+    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides, categories, products, industries }, null);
   }
 
   async function executeCategoryDeleteWithReassign() {
@@ -412,11 +458,15 @@ export default function AdminPage() {
     const delSlug = categoryToDelete.slug;
     const categories = doc.categories.filter((item) => item.slug !== delSlug);
     const products = doc.products.map((item) => (item.category === delSlug ? { ...item, category: targetSlug } : item));
+    const industries = (doc.industries || []).map((item) => ({
+      ...item,
+      categorySlugs: (item.categorySlugs || []).map((slug) => (slug === delSlug ? targetSlug : slug)),
+    }));
     setCategoryToDelete(null);
     setSelected(null);
     setDraft(null);
     setBaseline(null);
-    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides: doc.heroSlides, categories, products }, null);
+    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides: doc.heroSlides, categories, products, industries }, null);
   }
 
   async function executeCategoryDeleteWithCascade() {
@@ -430,11 +480,15 @@ export default function AdminPage() {
         ...item,
         related: item.related.filter((link) => !delProducts.has(link.slug)),
       }));
+    const industries = (doc.industries || []).map((item) => ({
+      ...item,
+      categorySlugs: (item.categorySlugs || []).filter((slug) => slug !== delSlug),
+    }));
     setCategoryToDelete(null);
     setSelected(null);
     setDraft(null);
     setBaseline(null);
-    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides: doc.heroSlides, categories, products }, null);
+    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides: doc.heroSlides, categories, products, industries }, null);
   }
 
   async function move(slug, direction) {
@@ -450,6 +504,7 @@ export default function AdminPage() {
       heroSlides: kind === 'hero' ? list : doc.heroSlides,
       categories: kind === 'categories' ? list : doc.categories,
       products: kind === 'products' ? list : doc.products,
+      industries: kind === 'industries' ? list : (doc.industries || []),
     };
     setSelected(null);
     setDraft(null);
@@ -571,6 +626,9 @@ export default function AdminPage() {
           <button type="button" aria-pressed={kind === 'home'} onClick={() => switchKind('home')}>
             Home Page
           </button>
+          <button type="button" aria-pressed={kind === 'industries'} onClick={() => switchKind('industries')}>
+            Industries {doc ? `(${(doc.industries || []).length})` : ''}
+          </button>
           <button type="button" aria-pressed={kind === 'categories'} onClick={() => switchKind('categories')}>
             Categories {doc ? `(${doc.categories.length})` : ''}
           </button>
@@ -585,7 +643,7 @@ export default function AdminPage() {
           <div className="admin-card" style={{ padding: '12px 14px', margin: '12px 0 16px' }}>
             <strong style={{ display: 'block', fontSize: '0.88rem', marginBottom: '4px' }}>Homepage Layout</strong>
             <p className="admin-note" style={{ margin: 0, fontSize: '0.8rem' }}>
-              Edit hero headings, CTAs, industry showcase, discover gallery, and Google SERP snippet.
+              Edit hero headings, CTAs, industries page content, discover gallery, and Google SERP snippet.
             </p>
           </div>
         ) : (
@@ -594,7 +652,15 @@ export default function AdminPage() {
               <span className="sr-only">Search {kind}</span>
               <input
                 value={query}
-                placeholder={kind === 'categories' ? 'Search categories' : kind === 'hero' ? 'Search slides' : 'Search products'}
+                placeholder={
+                  kind === 'categories'
+                    ? 'Search categories'
+                    : kind === 'industries'
+                      ? 'Search industries'
+                      : kind === 'hero'
+                        ? 'Search slides'
+                        : 'Search products'
+                }
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>
@@ -610,7 +676,13 @@ export default function AdminPage() {
               </label>
             ) : null}
             <button type="button" className="btn btn-dark" onClick={startNew} disabled={!doc || busy}>
-              {kind === 'categories' ? 'New category' : kind === 'hero' ? 'New slide' : 'New product'}
+              {kind === 'categories'
+                ? 'New category'
+                : kind === 'industries'
+                  ? 'New industry'
+                  : kind === 'hero'
+                    ? 'New slide'
+                    : 'New product'}
             </button>
           </>
         )}
@@ -706,7 +778,17 @@ export default function AdminPage() {
                       <span className="admin-clean-pill">✓ Saved</span>
                     )}
                   </div>
-                  <h2>{kind === 'home' ? 'Homepage Content & Sections' : (itemName(kind, draft) === 'Untitled slide' && !draft.title ? 'New slide' : itemName(kind, draft) || (kind === 'categories' ? 'New category' : 'New product'))}</h2>
+                  <h2>
+                    {kind === 'home'
+                      ? 'Homepage Content & Sections'
+                      : (itemName(kind, draft) === 'Untitled slide' && !draft.title
+                        ? 'New slide'
+                        : itemName(kind, draft) || (kind === 'categories'
+                          ? 'New category'
+                          : kind === 'industries'
+                            ? 'New industry'
+                            : 'New product'))}
+                  </h2>
                 </div>
               </div>
               <div className="admin-editor-actions">
@@ -724,6 +806,8 @@ export default function AdminPage() {
                 ) : null}
                 {kind === 'hero' && selected !== 'new' ? (
                   <Link href="/" target="_blank" className="btn btn-ghost">View</Link>
+                ) : kind === 'industries' && selected !== 'new' && (draft.pathSlug || draft.slug) ? (
+                  <Link href={`/${draft.pathSlug || draft.slug}`} target="_blank" className="btn btn-ghost">View</Link>
                 ) : kind !== 'home' && selected !== 'new' && draft.slug ? (
                   <Link href={`/${draft.slug}`} target="_blank" className="btn btn-ghost">View</Link>
                 ) : null}
@@ -740,6 +824,23 @@ export default function AdminPage() {
             {kind === 'home' ? (
               <HomePageForm
                 draft={draft}
+                onChange={(next) => {
+                  setDraft(next);
+                  setStatus('');
+                }}
+                upload={async (file) => {
+                  try {
+                    return await upload(file);
+                  } catch (uploadError) {
+                    setError(uploadError.message);
+                    throw uploadError;
+                  }
+                }}
+              />
+            ) : kind === 'industries' ? (
+              <IndustryForm
+                draft={draft}
+                categories={doc.categories}
                 onChange={(next) => {
                   setDraft(next);
                   setStatus('');
@@ -824,11 +925,21 @@ export default function AdminPage() {
                 <span>Show Sidebar</span>
               </button>
             ) : null}
-            <h2>{kind === 'categories' ? 'Categories' : kind === 'hero' ? 'Hero' : 'Products'}</h2>
+            <h2>
+              {kind === 'categories'
+                ? 'Categories'
+                : kind === 'industries'
+                  ? 'Industries'
+                  : kind === 'hero'
+                    ? 'Hero'
+                    : 'Products'}
+            </h2>
             <p>
               {kind === 'hero'
                 ? 'Edit the homepage hero slides: title, text, image, and buttons. Save & Publish stores the slides in the catalog, then refreshes the homepage.'
-                : `Edit the name, text, images, and questions for each ${kind === 'categories' ? 'category' : 'product'}. Save & Publish sends the content to the API, stores text in the catalog and images in file storage, then refreshes the affected cached pages. Other pages stay available.`}
+                : kind === 'industries'
+                  ? 'Edit industry URLs, hero colors, images, summary copy, and FAQs. Save & Publish writes them into the catalog and refreshes industry pages.'
+                  : `Edit the name, text, images, and questions for each ${kind === 'categories' ? 'category' : 'product'}. Save & Publish sends the content to the API, stores text in the catalog and images in file storage, then refreshes the affected cached pages. Other pages stay available.`}
             </p>
           </div>
         )}

@@ -1,4 +1,9 @@
 import { finishes, inserts, materials } from './catalog';
+import {
+  getDefaultIndustryRecords,
+  INDUSTRY_PAGE_FAQS,
+  industryPathSlug,
+} from './industries';
 import { getProduct, products as structureProducts } from './products';
 
 export const RESERVED_SLUGS = new Set([
@@ -84,6 +89,36 @@ export function blankCategory() {
   };
 }
 
+export function blankIndustry() {
+  return {
+    slug: '',
+    name: '',
+    title: '',
+    pathSlug: '',
+    metaTitle: '',
+    metaDescription: '',
+    heroBg: '#f2efed',
+    image: '/images/cat-all.jpg',
+    alt: '',
+    categorySlugs: [],
+    intro: '',
+    descriptionHeading: '',
+    descriptionParagraphs: [],
+    faqs: [],
+  };
+}
+
+export const DEFAULT_INDUSTRIES_PAGE = {
+  kicker: 'Box Studio',
+  heading: 'Shop By Industry',
+  copy: 'Packaging shaped around the product it holds. Browse by industry, then open the formats that fit your brand and production needs.',
+  ctaLabel: 'Start a project',
+  ctaHref: '/quote',
+  image: '/images/Premium products in six elegant arches.png',
+  imageAlt: 'Custom packaging across cosmetics, skincare, fragrance, healthcare and food.',
+  faqs: INDUSTRY_PAGE_FAQS,
+};
+
 export const DEFAULT_HOME_FAQS = [
   {
     q: '1. How do I request a custom box quote?',
@@ -123,6 +158,7 @@ export const DEFAULT_HOME_PAGE = {
     copy: 'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.',
     p1: 'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.',
     p2: 'From structure and artwork to print and finishing, Box Studio helps brands create packaging that fits the product and stands out on the shelf.',
+    backgroundColor: '#eef4f2',
     ctaText: 'Get a Quote',
     ctaHref: '/quote',
     primaryLabel: 'Get a Quote',
@@ -135,20 +171,21 @@ export const DEFAULT_HOME_PAGE = {
     mobileAlt: '',
     slides: [],
   },
+  industriesPage: DEFAULT_INDUSTRIES_PAGE,
   industriesSection: {
     heading: 'Custom Packaging Boxes by Industry',
     lead:
-      'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.',
+      'Find custom printed packaging for cosmetics and makeup, skincare, perfume, candles, bath care, supplements, food, coffee and tea, jewelry, healthcare, apparel, electronics, pet products, toys, subscription brands, spirits, CBD, and cigars.',
     intro:
-      'Find custom printed packaging boxes for cosmetics, skincare, hair care, fragrance, healthcare, and food products. Explore folding cartons for lipsticks, serum bottles, cream jars, perfumes, and more. Choose a box style, size, and finish that fits your product and showcases your brand on the shelf.',
+      'Find custom printed packaging for cosmetics and makeup, skincare, perfume, candles, bath care, supplements, food, coffee and tea, jewelry, healthcare, apparel, electronics, pet products, toys, subscription brands, spirits, CBD, and cigars.',
     linkText: 'Shop By Industry...',
     linkHref: '/industries',
-    bannerHeadline: 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.',
+    bannerHeadline: 'Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.',
     bannerLinkText: 'View all industries',
     bannerLinkHref: '/industries',
-    mobileHeadline: 'Cosmetics, Skincare, Make-up, Haircare, Fragrance, Pharma & Healthcare, and Food.',
+    mobileHeadline: 'Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.',
     mobileImage: '/images/Premium products in six elegant arches.png',
-    mobileImageAlt: 'Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches.',
+    mobileImageAlt: 'Custom packaging across beauty, food, healthcare, and retail industries.',
   },
   discoverSection: {
     heading: 'Discover what we do',
@@ -273,6 +310,7 @@ export function normalizeHomePage(input) {
     copy,
     p1: copy,
     p2: cleanText(rawHero.p2, 800) || d.hero.p2,
+    backgroundColor: cleanText(rawHero.backgroundColor, 32) || d.hero.backgroundColor || '#eef4f2',
     ctaText: cleanText(rawHero.primaryLabel || rawHero.ctaText, 60) || d.hero.ctaText,
     ctaHref: primaryHref,
     primaryLabel: cleanText(rawHero.primaryLabel || rawHero.ctaText, 60) || d.hero.primaryLabel,
@@ -356,7 +394,97 @@ export function normalizeHomePage(input) {
 
   const faqs = cleanFaqs(source.faqs?.length ? source.faqs : d.faqs);
 
-  return { seo, hero, industriesSection, discoverSection, futureSection, trendsSection, faqs };
+  const rawIndustriesPage = source.industriesPage || {};
+  const industriesPageDefaults = d.industriesPage || DEFAULT_INDUSTRIES_PAGE;
+  const industriesPage = {
+    kicker: cleanText(rawIndustriesPage.kicker, 80) || industriesPageDefaults.kicker,
+    heading: cleanText(rawIndustriesPage.heading, 160) || industriesPageDefaults.heading,
+    copy: cleanText(rawIndustriesPage.copy, 1200) || industriesPageDefaults.copy,
+    ctaLabel: cleanText(rawIndustriesPage.ctaLabel, 80) || industriesPageDefaults.ctaLabel,
+    ctaHref: pagePath(rawIndustriesPage.ctaHref, industriesPageDefaults.ctaHref),
+    image: imagePath(rawIndustriesPage.image) || cleanText(rawIndustriesPage.image, 300) || industriesPageDefaults.image,
+    imageAlt: cleanText(rawIndustriesPage.imageAlt, 300) || industriesPageDefaults.imageAlt,
+    faqs: cleanFaqs(rawIndustriesPage.faqs?.length ? rawIndustriesPage.faqs : industriesPageDefaults.faqs),
+  };
+
+  return { seo, hero, industriesSection, industriesPage, discoverSection, futureSection, trendsSection, faqs };
+}
+
+function normalizeIndustryColor(value, fallback = '#f2efed') {
+  const color = cleanText(value, 32);
+  if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color)) return color;
+  return fallback;
+}
+
+export function normalizeIndustries(input, categorySlugSet = null) {
+  const defaults = getDefaultIndustryRecords();
+  const rawList = Array.isArray(input) && input.length ? input : defaults;
+  if (rawList.length > 40) throw new Error('Use 40 industries or fewer.');
+
+  const industries = [];
+  const seenSlugs = new Set();
+  const seenPaths = new Set();
+
+  rawList.forEach((raw, index) => {
+    const fallback = defaults[index] || defaults[0] || blankIndustry();
+    const name = cleanText(raw?.name, 120) || fallback.name;
+    const slug = slugify(raw?.slug || name) || fallback.slug;
+    const label = name || `Industry ${index + 1}`;
+    if (!name) throw new Error('Every industry needs a name.');
+    if (!slug) throw new Error(`“${label}” needs a usable address key.`);
+    if (RESERVED_SLUGS.has(slug)) throw new Error(`“${slug}” is already used by another page.`);
+    if (seenSlugs.has(slug)) throw new Error(`Two industries use “${slug}”.`);
+
+    const title = cleanText(raw?.title, 160) || fallback.title || `${name} Packaging`;
+    const pathSlug = slugify(raw?.pathSlug || industryPathSlug(name) || fallback.pathSlug);
+    if (!pathSlug) throw new Error(`“${label}” needs a public URL slug.`);
+    if (RESERVED_SLUGS.has(pathSlug)) throw new Error(`“${pathSlug}” is already used by another page.`);
+    if (seenPaths.has(pathSlug) || seenSlugs.has(pathSlug)) {
+      throw new Error(`Two industries use the public URL “${pathSlug}”.`);
+    }
+
+    const categorySlugs = (Array.isArray(raw?.categorySlugs) ? raw.categorySlugs : fallback.categorySlugs || [])
+      .map((item) => slugify(item))
+      .filter(Boolean);
+    const uniqueCategories = [...new Set(categorySlugs)].filter(
+      (categorySlug) => !categorySlugSet || categorySlugSet.has(categorySlug),
+    );
+
+    const descriptionParagraphs = (
+      Array.isArray(raw?.descriptionParagraphs) && raw.descriptionParagraphs.length
+        ? raw.descriptionParagraphs
+        : String(raw?.descriptionBody || '')
+            .split(/\n{2,}/)
+            .map((part) => part.trim())
+            .filter(Boolean)
+    )
+      .map((item) => cleanText(item, 1200))
+      .filter(Boolean)
+      .slice(0, 12);
+
+    seenSlugs.add(slug);
+    seenPaths.add(pathSlug);
+    industries.push({
+      slug,
+      name,
+      title,
+      pathSlug,
+      metaTitle: cleanText(raw?.metaTitle, 160) || fallback.metaTitle || '',
+      metaDescription: cleanText(raw?.metaDescription, 360) || fallback.metaDescription || '',
+      heroBg: normalizeIndustryColor(raw?.heroBg, fallback.heroBg || '#f2efed'),
+      image: imagePath(raw?.image) || fallback.image || '/images/cat-all.jpg',
+      alt: cleanText(raw?.alt, 240) || fallback.alt || `${title} from Box Studio`,
+      categorySlugs: uniqueCategories,
+      intro: cleanText(raw?.intro, 1200) || fallback.intro || '',
+      descriptionHeading: cleanText(raw?.descriptionHeading, 200) || fallback.descriptionHeading || '',
+      descriptionParagraphs: descriptionParagraphs.length
+        ? descriptionParagraphs
+        : [...(fallback.descriptionParagraphs || [])],
+      faqs: cleanFaqs(raw?.faqs?.length ? raw.faqs : fallback.faqs || []),
+    });
+  });
+
+  return industries;
 }
 
 export const DEFAULT_HERO_SLIDES = [
@@ -626,8 +754,21 @@ export function normalizeCatalog(input) {
   });
 
   const home = normalizeHomePage(source.home);
+  const industries = normalizeIndustries(source.industries, categorySlugs);
 
-  return { home, heroSlides, categories, products };
+  const usedSlugs = new Set([
+    ...categories.map((item) => item.slug),
+    ...products.map((item) => item.slug),
+  ]);
+  industries.forEach((industry) => {
+    if (usedSlugs.has(industry.slug) || usedSlugs.has(industry.pathSlug)) {
+      throw new Error(`Industry “${industry.name}” URL conflicts with a category or product.`);
+    }
+    usedSlugs.add(industry.slug);
+    usedSlugs.add(industry.pathSlug);
+  });
+
+  return { home, heroSlides, categories, products, industries };
 }
 
 export function presentCatalog(doc) {
@@ -680,16 +821,32 @@ export function presentCatalog(doc) {
       };
     });
 
+  const industries = normalizeIndustries(doc.industries, new Set(categories.map((item) => item.slug))).map(
+    (industry) => ({
+      ...industry,
+      categorySlugs: [...industry.categorySlugs],
+      descriptionParagraphs: [...industry.descriptionParagraphs],
+      faqs: industry.faqs.map((item) => ({ ...item })),
+    }),
+  );
+
   return {
     home: doc.home ? normalizeHomePage(doc.home) : DEFAULT_HOME_PAGE,
     heroSlides: (doc.heroSlides || []).map((slide) => ({ ...slide })),
     categories,
     products,
+    industries,
     getCategory(slug) {
       return categories.find((item) => item.slug === slug);
     },
     getProduct(slug) {
       return products.find((item) => item.slug === slug);
+    },
+    getIndustry(slug) {
+      const needle = String(slug || '').trim().toLowerCase();
+      return industries.find(
+        (item) => item.slug === needle || item.pathSlug === needle,
+      );
     },
   };
 }
