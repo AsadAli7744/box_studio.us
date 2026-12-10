@@ -14,8 +14,9 @@
   --cta-mark: var(--theme-highlight);
   --danger: var(--theme-danger);
   --shadow: var(--theme-shadow-lg);
-  --font-display: futura-pt, var(--font-ui), Outfit, sans-serif;
-  --font-body: var(--font-ui), Outfit, futura-pt, sans-serif;
+  --font-ui: Outfit, futura-pt, sans-serif;
+  --font-display: futura-pt, var(--font-ui);
+  --font-body: var(--font-ui);
   --header: 92px;
   --email-bar: 0px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

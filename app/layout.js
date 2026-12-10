@@ -1,4 +1,3 @@
-import { Outfit } from 'next/font/google';
 import '../src/index.css';
 import Layout from '../src/components/Layout';
 import LoadingProviderGate from '../src/components/LoadingProviderGate';
@@ -12,13 +11,6 @@ import {
   organizationJsonLd,
   websiteJsonLd,
 } from '../src/lib/seo';
-
-const uiFont = Outfit({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  display: 'swap',
-  variable: '--font-ui',
-});
 
 export const metadata = {
   ...buildPageMetadata({
@@ -54,11 +46,17 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={uiFont.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://use.typekit.net" />
         <link rel="preconnect" href="https://p.typekit.net" />
         <link rel="stylesheet" href="https://use.typekit.net/vab1qfb.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap"
+        />
         <link rel="describedby" href="/llms.txt" />
         <script
           id="site-jsonld"
@@ -66,7 +64,7 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
         />
       </head>
-      <body className={uiFont.className} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <noscript>Some interactive features on Box Studio need JavaScript.</noscript>
         <CatalogProvider initialCatalog={catalog}>
           <RequestProvider>
