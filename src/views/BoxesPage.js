@@ -12,6 +12,20 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 const PRODUCT_BATCH_SIZE = 12;
 
+function TextTag({ tag = 'p', children, className, id, fontSize }) {
+  const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
+  const Tag = allowed ? tag : 'p';
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 const INDUSTRY_DESCRIPTION_DUMMY_PARAS = [
   'Dummy paragraph one. This is placeholder industry copy so we can check how the description block looks with longer content and a capped scroll area.',
   'Dummy paragraph two. Packaging notes, structure options, finish ideas, and production cues would normally sit here for this industry path.',
@@ -132,8 +146,23 @@ export default function BoxesPage({
         >
           <div className="catalog-industry-hero-copy">
             <p className="catalog-industry-hero-kicker">Industry</p>
-            <h1 id="industry-hero-heading">{title}</h1>
-            <p>{query ? `Boxes matching “${query}”.` : industryIntro}</p>
+            <TextTag
+              tag={industry?.titleTag || 'h1'}
+              id="industry-hero-heading"
+              fontSize={industry?.titleFontSize}
+            >
+              {title}
+            </TextTag>
+            {query ? (
+              <p>{`Boxes matching “${query}”.`}</p>
+            ) : (
+              <TextTag
+                tag={industry?.introTag || 'p'}
+                fontSize={industry?.introFontSize}
+              >
+                {industryIntro}
+              </TextTag>
+            )}
             <Link href="/quote" className="catalog-industry-hero-link">
               Start a project
               <CtaArrow />
@@ -196,15 +225,28 @@ export default function BoxesPage({
           aria-labelledby="industry-description-heading"
         >
           <div className="catalog-industry-description-inner">
-            <h2 id="industry-description-heading">{industryDescription.heading}</h2>
+            <TextTag
+              tag={industryDescription.headingTag || industry?.descriptionHeadingTag || 'h2'}
+              id="industry-description-heading"
+              fontSize={industryDescription.headingFontSize || industry?.descriptionHeadingFontSize}
+            >
+              {industryDescription.heading}
+            </TextTag>
             <div className="catalog-industry-description-scroll">
               <div className="catalog-industry-description-copy">
                 {(industryDescription.paragraphs?.length
                   ? industryDescription.paragraphs
-                  : INDUSTRY_DESCRIPTION_DUMMY_PARAS
-                ).map((paragraph, index) => (
-                  <p key={`industry-desc-${index}`}>{paragraph}</p>
-                ))}
+                  : INDUSTRY_DESCRIPTION_DUMMY_PARAS.map((text) => ({ text, tag: 'p', fontSize: '' }))
+                ).map((paragraph, index) => {
+                  const text = typeof paragraph === 'string' ? paragraph : paragraph?.text;
+                  const tag = typeof paragraph === 'string' ? 'p' : (paragraph?.tag || 'p');
+                  const fontSize = typeof paragraph === 'string' ? '' : paragraph?.fontSize;
+                  return (
+                    <TextTag key={`industry-desc-${index}`} tag={tag} fontSize={fontSize}>
+                      {text}
+                    </TextTag>
+                  );
+                })}
               </div>
             </div>
             <Link href="/quote" className="catalog-industry-description-link">

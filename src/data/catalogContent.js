@@ -154,7 +154,35 @@ export function normalizeIndustriesPage(input = {}) {
     image: imagePath(raw.image) || cleanText(raw.image, 300) || defaults.image,
     imageAlt: cleanText(raw.imageAlt, 300) || defaults.imageAlt,
     faqs: cleanFaqs(raw.faqs?.length ? raw.faqs : defaults.faqs),
+    kickerTag: normalizeTextTag(raw.kickerTag, 'p'),
+    headingTag: normalizeTextTag(raw.headingTag, 'h1'),
+    copyTag: normalizeTextTag(raw.copyTag, 'p'),
+    ctaLabelTag: normalizeTextTag(raw.ctaLabelTag, 'p'),
+    kickerFontSize: normalizeFontSizePx(raw.kickerFontSize),
+    headingFontSize: normalizeFontSizePx(raw.headingFontSize),
+    copyFontSize: normalizeFontSizePx(raw.copyFontSize),
+    ctaLabelFontSize: normalizeFontSizePx(raw.ctaLabelFontSize),
   };
+}
+
+function normalizeDescriptionParagraphs(list, fallback = []) {
+  const source = Array.isArray(list) && list.length ? list : fallback;
+  return source
+    .map((item) => {
+      if (typeof item === 'string') {
+        const text = cleanText(item, 1200);
+        return text ? { text, tag: 'p', fontSize: '' } : null;
+      }
+      const text = cleanText(item?.text ?? item?.body ?? '', 1200);
+      if (!text) return null;
+      return {
+        text,
+        tag: normalizeTextTag(item?.tag, 'p'),
+        fontSize: normalizeFontSizePx(item?.fontSize),
+      };
+    })
+    .filter(Boolean)
+    .slice(0, 12);
 }
 
 export function normalizeIndustriesCms(input = {}) {
@@ -683,17 +711,16 @@ export function normalizeIndustries(input) {
       throw new Error(`Two industries use the public URL “${pathSlug}”.`);
     }
 
-    const descriptionParagraphs = (
+    const fallbackParagraphs = normalizeDescriptionParagraphs(fallback.descriptionParagraphs || []);
+    const descriptionParagraphs = normalizeDescriptionParagraphs(
       Array.isArray(raw?.descriptionParagraphs) && raw.descriptionParagraphs.length
         ? raw.descriptionParagraphs
         : String(raw?.descriptionBody || '')
             .split(/\n{2,}/)
             .map((part) => part.trim())
-            .filter(Boolean)
-    )
-      .map((item) => cleanText(item, 1200))
-      .filter(Boolean)
-      .slice(0, 12);
+            .filter(Boolean),
+      fallbackParagraphs,
+    );
 
     seenSlugs.add(slug);
     seenPaths.add(pathSlug);
@@ -709,9 +736,13 @@ export function normalizeIndustries(input) {
       alt: cleanText(raw?.alt, 240) || fallback.alt || `${title} from Box Studio`,
       intro: cleanText(raw?.intro, 1200) || fallback.intro || '',
       descriptionHeading: cleanText(raw?.descriptionHeading, 200) || fallback.descriptionHeading || '',
-      descriptionParagraphs: descriptionParagraphs.length
-        ? descriptionParagraphs
-        : [...(fallback.descriptionParagraphs || [])],
+      descriptionParagraphs: descriptionParagraphs.length ? descriptionParagraphs : fallbackParagraphs,
+      titleTag: normalizeTextTag(raw?.titleTag, 'h1'),
+      introTag: normalizeTextTag(raw?.introTag, 'p'),
+      descriptionHeadingTag: normalizeTextTag(raw?.descriptionHeadingTag, 'h2'),
+      titleFontSize: normalizeFontSizePx(raw?.titleFontSize),
+      introFontSize: normalizeFontSizePx(raw?.introFontSize),
+      descriptionHeadingFontSize: normalizeFontSizePx(raw?.descriptionHeadingFontSize),
       faqs: cleanFaqs(raw?.faqs?.length ? raw.faqs : fallback.faqs || []),
       listed: raw?.listed === false || fallback.listed === false ? false : true,
     });
@@ -825,21 +856,22 @@ function normalizeHeroSlides(list) {
 
 export function blankProduct(industry, structureSlug) {
   const structure = getProduct(structureSlug) || structureProducts[0];
+  const name = '';
   return {
     slug: '',
-    name: '',
+    name,
     industry: industry || '',
     structure: structure?.slug || '',
     short: '',
     meta: '',
     metaTitle: '',
     moq: '',
-    description: '',
-    images: [],
+    description: 'Custom packaging for this product. Share size, board, finish, and quantity on your quote.',
+    images: [{ src: '/images/cat-all.jpg', alt: 'Custom packaging product from Box Studio' }],
     sections: [
-      { heading: 'When this box fits', body: '' },
-      { heading: 'How this differs', body: '' },
-      { heading: 'What to send with the quote', body: '' },
+      { heading: 'When this box fits', body: 'Use this format when the product footprint and shelf presentation match this structure.' },
+      { heading: 'How this differs', body: 'Compare board, opening style, and finishing options against nearby formats in this industry.' },
+      { heading: 'What to send with the quote', body: 'Include dimensions, quantity, artwork status, and any foil, embossing, or window needs.' },
     ],
     uses: [],
     related: [],
@@ -853,17 +885,21 @@ export function blankProduct(industry, structureSlug) {
     materialIds: [...(structure?.materialIds || [])],
     finishIds: [...(structure?.finishIds || [])],
     insertIds: [...(structure?.insertIds || [])],
+    nameTag: 'h1',
+    shortTag: 'p',
+    descriptionTag: 'p',
+    nameFontSize: '',
+    shortFontSize: '',
+    descriptionFontSize: '',
   };
 }
 
-export function normalizeCatalog(input) {
-  const source = input && typeof input === 'object' ? input : {};
-  const rawProducts = Array.isArray(source.products) ? source.products : [];
-  if (rawProducts.length > 500) throw new Error('Use 500 products or fewer.');
-
-  const industries = normalizeIndustries(source.industries);
+export function normalizeProducts(input, industriesInput) {
+  const industries = normalizeIndustries(industriesInput);
   const industrySlugs = new Set(industries.map((item) => item.slug));
   const industryPathSlugs = new Set(industries.map((item) => item.pathSlug));
+  const rawProducts = Array.isArray(input) ? input : [];
+  if (rawProducts.length > 500) throw new Error('Use 500 products or fewer.');
 
   const products = [];
   const seenProducts = new Set();
@@ -888,7 +924,10 @@ export function normalizeCatalog(input) {
     const structure = getProduct(structureSlug);
     if (!structure) throw new Error(`“${label}” needs a structure.`);
     const images = (Array.isArray(raw?.images) ? raw.images : [])
-      .map((image) => ({ src: imagePath(image?.src), alt: cleanText(image?.alt, 240) }))
+      .map((image) => ({
+        src: imagePath(image?.src) || cleanText(image?.src, 300),
+        alt: cleanText(image?.alt, 240),
+      }))
       .filter((image) => image.src);
     if (!images.length) throw new Error(`“${label}” needs at least one image.`);
     if (images.some((image) => !image.alt)) throw new Error(`“${label}” needs a description for each image.`);
@@ -899,6 +938,10 @@ export function normalizeCatalog(input) {
       .map((section) => ({
         heading: cleanText(section?.heading, 160),
         body: cleanText(section?.body, 1800),
+        headingTag: normalizeTextTag(section?.headingTag, 'h3'),
+        bodyTag: normalizeTextTag(section?.bodyTag, 'p'),
+        headingFontSize: normalizeFontSizePx(section?.headingFontSize),
+        bodyFontSize: normalizeFontSizePx(section?.bodyFontSize),
       }))
       .filter((section) => section.heading || section.body);
     if (sections.some((section) => !section.heading || !section.body)) {
@@ -939,11 +982,16 @@ export function normalizeCatalog(input) {
       materialIds: Array.isArray(raw?.materialIds) ? pickIds(raw.materialIds, materialIds) : [...structure.materialIds],
       finishIds: Array.isArray(raw?.finishIds) ? pickIds(raw.finishIds, finishIds) : [...structure.finishIds],
       insertIds: Array.isArray(raw?.insertIds) ? pickIds(raw.insertIds, insertIds) : [...structure.insertIds],
+      nameTag: normalizeTextTag(raw?.nameTag, 'h1'),
+      shortTag: normalizeTextTag(raw?.shortTag, 'p'),
+      descriptionTag: normalizeTextTag(raw?.descriptionTag, 'p'),
+      nameFontSize: normalizeFontSizePx(raw?.nameFontSize),
+      shortFontSize: normalizeFontSizePx(raw?.shortFontSize),
+      descriptionFontSize: normalizeFontSizePx(raw?.descriptionFontSize),
     });
   });
+
   if (!products.length) throw new Error('Add at least one product.');
-  if (!industries.length) throw new Error('Add at least one industry.');
-  const heroSlides = normalizeHeroSlides(source.heroSlides);
 
   const productSlugs = new Set(products.map((item) => item.slug));
   products.forEach((product) => {
@@ -954,15 +1002,32 @@ export function normalizeCatalog(input) {
     });
   });
 
-  const home = normalizeHomePage(source.home);
+  return products;
+}
 
+export function normalizeProductsCms(input = {}, industriesInput) {
+  const raw = input && typeof input === 'object' ? input : {};
+  return {
+    items: normalizeProducts(raw.items || raw.products || [], industriesInput),
+  };
+}
+
+export function normalizeCatalog(input) {
+  const source = input && typeof input === 'object' ? input : {};
+  const industries = normalizeIndustries(source.industries);
+  if (!industries.length) throw new Error('Add at least one industry.');
+  const products = normalizeProducts(source.products, industries);
+  const heroSlides = normalizeHeroSlides(source.heroSlides);
+  const home = normalizeHomePage(source.home);
   return { home, heroSlides, products, industries };
 }
 
 export function presentCatalog(doc) {
   const industries = normalizeIndustries(doc.industries).map((industry) => ({
     ...industry,
-    descriptionParagraphs: [...industry.descriptionParagraphs],
+    descriptionParagraphs: industry.descriptionParagraphs.map((item) => (
+      typeof item === 'string' ? item : { ...item }
+    )),
     faqs: industry.faqs.map((item) => ({ ...item })),
   }));
   const byIndustry = new Map(industries.map((industry) => [industry.slug, industry]));
@@ -1006,6 +1071,12 @@ export function presentCatalog(doc) {
         materialIds: Array.isArray(record.materialIds) ? [...record.materialIds] : [...(structure?.materialIds || [])],
         finishIds: Array.isArray(record.finishIds) ? [...record.finishIds] : [...(structure?.finishIds || [])],
         insertIds: Array.isArray(record.insertIds) ? [...record.insertIds] : [...(structure?.insertIds || [])],
+        nameTag: record.nameTag || 'h1',
+        shortTag: record.shortTag || 'p',
+        descriptionTag: record.descriptionTag || 'p',
+        nameFontSize: record.nameFontSize || '',
+        shortFontSize: record.shortFontSize || '',
+        descriptionFontSize: record.descriptionFontSize || '',
       };
     });
 

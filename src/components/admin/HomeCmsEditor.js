@@ -523,6 +523,9 @@ export default function HomeCmsEditor() {
           <Link href="/admin/industries" className="btn btn-ghost btn-sm">
             Industries CMS
           </Link>
+          <Link href="/admin/products" className="btn btn-ghost btn-sm">
+            Products CMS
+          </Link>
           <Link href="/admin" className="btn btn-ghost btn-sm">
             Catalog admin
           </Link>

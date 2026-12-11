@@ -215,37 +215,70 @@ const INDUSTRY_DESCRIPTIONS = {
 };
 
 /** Editorial description block for an industry landing page. */
+function asDescriptionParagraph(item) {
+  if (typeof item === 'string') {
+    const text = String(item || '').trim();
+    return text ? { text, tag: 'p', fontSize: '' } : null;
+  }
+  const text = String(item?.text ?? item?.body ?? '').trim();
+  if (!text) return null;
+  const tag = ['h1', 'h2', 'h3', 'h4', 'p'].includes(item?.tag) ? item.tag : 'p';
+  const size = Number(item?.fontSize);
+  return {
+    text,
+    tag,
+    fontSize: Number.isFinite(size) && size >= 8 && size <= 200 ? Math.round(size) : '',
+  };
+}
+
 export function getIndustryDescription(industry) {
   const slug = industry?.slug || '';
   const name = industry?.name || 'this industry';
   const lower = String(name).toLowerCase();
   const cmsHeading = String(industry?.descriptionHeading || '').trim();
   const cmsParagraphs = Array.isArray(industry?.descriptionParagraphs)
-    ? industry.descriptionParagraphs.map((item) => String(item || '').trim()).filter(Boolean)
+    ? industry.descriptionParagraphs.map(asDescriptionParagraph).filter(Boolean)
     : [];
   if (cmsHeading || cmsParagraphs.length) {
+    const paragraphs = cmsParagraphs.length
+      ? cmsParagraphs
+      : [
+          {
+            text: `Box Studio produces custom printed packaging for ${lower}. Browse formats on this page to match your product footprint, then refine board, print, and finishing details on your quote.`,
+            tag: 'p',
+            fontSize: '',
+          },
+        ];
     return {
       heading: cmsHeading || `Custom ${lower} packaging`,
-      paragraphs: cmsParagraphs.length
-        ? cmsParagraphs
-        : [
-            `Box Studio produces custom printed packaging for ${lower}. Browse formats on this page to match your product footprint, then refine board, print, and finishing details on your quote.`,
-          ],
+      headingTag: industry?.descriptionHeadingTag || 'h2',
+      headingFontSize: industry?.descriptionHeadingFontSize || '',
+      paragraphs,
+      // Legacy string list for older callers.
+      paragraphTexts: paragraphs.map((item) => item.text),
     };
   }
   const custom = INDUSTRY_DESCRIPTIONS[slug];
   if (custom) {
+    const paragraphs = custom.paragraphs.map((text) => ({ text, tag: 'p', fontSize: '' }));
     return {
       heading: custom.heading,
-      paragraphs: [...custom.paragraphs],
+      headingTag: 'h2',
+      headingFontSize: '',
+      paragraphs,
+      paragraphTexts: [...custom.paragraphs],
     };
   }
+  const fallbackParagraphs = [
+    `Box Studio produces custom printed packaging for ${lower}. Browse formats on this page to match your product footprint, then refine board, print, and finishing details on your quote.`,
+    'After specs are confirmed, we prepare a digital proof. Production starts only after you approve structure and artwork.',
+  ].map((text) => ({ text, tag: 'p', fontSize: '' }));
   return {
     heading: `Custom ${lower} packaging`,
-    paragraphs: [
-      `Box Studio produces custom printed packaging for ${lower}. Browse formats on this page to match your product footprint, then refine board, print, and finishing details on your quote.`,
-      'After specs are confirmed, we prepare a digital proof. Production starts only after you approve structure and artwork.',
-    ],
+    headingTag: 'h2',
+    headingFontSize: '',
+    paragraphs: fallbackParagraphs,
+    paragraphTexts: fallbackParagraphs.map((item) => item.text),
   };
 }
 

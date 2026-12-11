@@ -641,6 +641,7 @@ export default function IndustriesCmsEditor() {
           {status && !dirty ? <span className={styles.status}>{status}</span> : null}
           <Link href="/industries" className="btn btn-ghost btn-sm" target="_blank">View live</Link>
           <Link href="/admin/home" className="btn btn-ghost btn-sm">Home CMS</Link>
+          <Link href="/admin/products" className="btn btn-ghost btn-sm">Products CMS</Link>
           <Link href="/admin" className="btn btn-ghost btn-sm">Catalog admin</Link>
         </div>
       </header>
@@ -699,11 +700,47 @@ export default function IndustriesCmsEditor() {
               <div className={industriesPageStyles.page}>
                 <section className={industriesPageStyles.hero} aria-label="Industries landing hero preview">
                   <div className={industriesPageStyles.heroCopy}>
-                    <InlineText value={page.kicker || ''} placeholder="Kicker" onChange={(kicker) => patchPage({ kicker })} />
-                    <InlineText tag="h1" value={page.heading || ''} placeholder="Page heading" onChange={(heading) => patchPage({ heading })} />
-                    <InlineText value={page.copy || ''} placeholder="Hero copy" multiline onChange={(copy) => patchPage({ copy })} />
+                    <InlineText
+                      tag={page.kickerTag || 'p'}
+                      onTagChange={(kickerTag) => patchPage({ kickerTag })}
+                      fontSize={page.kickerFontSize}
+                      onFontSizeChange={(kickerFontSize) => patchPage({ kickerFontSize })}
+                      className={industriesPageStyles.heroKicker}
+                      value={page.kicker || ''}
+                      placeholder="Kicker"
+                      onChange={(kicker) => patchPage({ kicker })}
+                    />
+                    <InlineText
+                      tag={page.headingTag || 'h1'}
+                      onTagChange={(headingTag) => patchPage({ headingTag })}
+                      fontSize={page.headingFontSize}
+                      onFontSizeChange={(headingFontSize) => patchPage({ headingFontSize })}
+                      className={industriesPageStyles.heroHeading}
+                      value={page.heading || ''}
+                      placeholder="Page heading"
+                      onChange={(heading) => patchPage({ heading })}
+                    />
+                    <InlineText
+                      tag={page.copyTag || 'p'}
+                      onTagChange={(copyTag) => patchPage({ copyTag })}
+                      fontSize={page.copyFontSize}
+                      onFontSizeChange={(copyFontSize) => patchPage({ copyFontSize })}
+                      className={industriesPageStyles.heroLead}
+                      value={page.copy || ''}
+                      placeholder="Hero copy"
+                      multiline
+                      onChange={(copy) => patchPage({ copy })}
+                    />
                     <div className={industriesPageStyles.textLink}>
-                      <InlineText value={page.ctaLabel || ''} placeholder="CTA label" onChange={(ctaLabel) => patchPage({ ctaLabel })} />
+                      <InlineText
+                        tag={page.ctaLabelTag || 'p'}
+                        onTagChange={(ctaLabelTag) => patchPage({ ctaLabelTag })}
+                        fontSize={page.ctaLabelFontSize}
+                        onFontSizeChange={(ctaLabelFontSize) => patchPage({ ctaLabelFontSize })}
+                        value={page.ctaLabel || ''}
+                        placeholder="CTA label"
+                        onChange={(ctaLabel) => patchPage({ ctaLabel })}
+                      />
                       <Arrow />
                     </div>
                   </div>
@@ -742,7 +779,7 @@ export default function IndustriesCmsEditor() {
                               : event.target?.parentElement;
                             if (
                               target?.closest?.(
-                                'button, input, textarea, [contenteditable="true"], [data-cms-image-edit="true"]',
+                                'button, input, textarea, [contenteditable="true"], [data-cms-image-edit="true"], [class*="editable"], [class*="tools"], [class*="tagMenu"], [class*="sizeMenu"]',
                               )
                             ) {
                               return;
@@ -773,7 +810,11 @@ export default function IndustriesCmsEditor() {
                             />
                             <div className={industriesPageStyles.cardBody}>
                               <InlineText
-                                tag="h3"
+                                tag={item.titleTag || 'h3'}
+                                onTagChange={(titleTag) => patchIndustry(index, { titleTag })}
+                                fontSize={item.titleFontSize}
+                                onFontSizeChange={(titleFontSize) => patchIndustry(index, { titleFontSize })}
+                                className={industriesPageStyles.cardTitle}
                                 value={item.title || ''}
                                 placeholder="Industry title"
                                 onChange={(title) => patchIndustry(index, { title })}
@@ -807,12 +848,19 @@ export default function IndustriesCmsEditor() {
                   <div className="catalog-industry-hero-copy">
                     <p className="catalog-industry-hero-kicker">Industry</p>
                     <InlineText
-                      tag="h1"
+                      tag={industry.titleTag || 'h1'}
+                      onTagChange={(titleTag) => patchIndustry(selectedIndex, { titleTag })}
+                      fontSize={industry.titleFontSize}
+                      onFontSizeChange={(titleFontSize) => patchIndustry(selectedIndex, { titleFontSize })}
                       value={industry.title || ''}
                       placeholder="Industry title"
                       onChange={(title) => patchIndustry(selectedIndex, { title })}
                     />
                     <InlineText
+                      tag={industry.introTag || 'p'}
+                      onTagChange={(introTag) => patchIndustry(selectedIndex, { introTag })}
+                      fontSize={industry.introFontSize}
+                      onFontSizeChange={(introFontSize) => patchIndustry(selectedIndex, { introFontSize })}
                       value={industry.intro || ''}
                       placeholder="Industry intro"
                       multiline
@@ -864,41 +912,64 @@ export default function IndustriesCmsEditor() {
                 <section className="catalog-industry-description">
                   <div className="catalog-industry-description-inner">
                     <InlineText
-                      tag="h2"
+                      tag={industry.descriptionHeadingTag || 'h2'}
+                      onTagChange={(descriptionHeadingTag) => patchIndustry(selectedIndex, { descriptionHeadingTag })}
+                      fontSize={industry.descriptionHeadingFontSize}
+                      onFontSizeChange={(descriptionHeadingFontSize) => patchIndustry(selectedIndex, { descriptionHeadingFontSize })}
                       value={industry.descriptionHeading || ''}
                       placeholder="Description heading"
                       onChange={(descriptionHeading) => patchIndustry(selectedIndex, { descriptionHeading })}
                     />
                     <div className="catalog-industry-description-copy">
-                      {(industry.descriptionParagraphs || []).map((paragraph, index) => (
-                        <div key={`paragraph-${index}`} className={styles.paragraphItem}>
-                          <InlineText
-                            value={paragraph}
-                            placeholder="Description paragraph"
-                            multiline
-                            onChange={(value) => {
-                              const descriptionParagraphs = [...(industry.descriptionParagraphs || [])];
-                              descriptionParagraphs[index] = value;
-                              patchIndustry(selectedIndex, { descriptionParagraphs });
-                            }}
-                          />
-                          <button
-                            type="button"
-                            className={styles.removeBtn}
-                            onClick={() => patchIndustry(selectedIndex, {
-                              descriptionParagraphs: industry.descriptionParagraphs.filter((_, i) => i !== index),
-                            })}
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      ))}
+                      {(industry.descriptionParagraphs || []).map((paragraph, index) => {
+                        const text = typeof paragraph === 'string' ? paragraph : (paragraph?.text || '');
+                        const tag = typeof paragraph === 'string' ? 'p' : (paragraph?.tag || 'p');
+                        const fontSize = typeof paragraph === 'string' ? '' : (paragraph?.fontSize || '');
+                        return (
+                          <div key={`paragraph-${index}`} className={styles.paragraphItem}>
+                            <InlineText
+                              tag={tag}
+                              onTagChange={(nextTag) => {
+                                const descriptionParagraphs = [...(industry.descriptionParagraphs || [])];
+                                descriptionParagraphs[index] = { text, tag: nextTag, fontSize };
+                                patchIndustry(selectedIndex, { descriptionParagraphs });
+                              }}
+                              fontSize={fontSize}
+                              onFontSizeChange={(nextSize) => {
+                                const descriptionParagraphs = [...(industry.descriptionParagraphs || [])];
+                                descriptionParagraphs[index] = { text, tag, fontSize: nextSize };
+                                patchIndustry(selectedIndex, { descriptionParagraphs });
+                              }}
+                              value={text}
+                              placeholder="Description paragraph"
+                              multiline
+                              onChange={(value) => {
+                                const descriptionParagraphs = [...(industry.descriptionParagraphs || [])];
+                                descriptionParagraphs[index] = { text: value, tag, fontSize };
+                                patchIndustry(selectedIndex, { descriptionParagraphs });
+                              }}
+                            />
+                            <button
+                              type="button"
+                              className={styles.removeBtn}
+                              onClick={() => patchIndustry(selectedIndex, {
+                                descriptionParagraphs: industry.descriptionParagraphs.filter((_, i) => i !== index),
+                              })}
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        );
+                      })}
                     </div>
                     <button
                       type="button"
                       className={styles.addBtn}
                       onClick={() => patchIndustry(selectedIndex, {
-                        descriptionParagraphs: [...(industry.descriptionParagraphs || []), ''],
+                        descriptionParagraphs: [
+                          ...(industry.descriptionParagraphs || []),
+                          { text: '', tag: 'p', fontSize: '' },
+                        ],
                       })}
                     >
                       + Add paragraph

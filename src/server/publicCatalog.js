@@ -4,6 +4,7 @@ import { catalogFilePath, readCatalog } from './catalogFile';
 import { dbConfigured } from './db';
 import { getHomeContent } from './homeCms';
 import { getIndustriesContent } from './industriesCms';
+import { getProductsContent } from './productsCms';
 
 export const PUBLIC_CATALOG_TAG = 'public-catalog';
 
@@ -63,6 +64,18 @@ export async function getPublicCatalog() {
     }
   } catch {
     // Fall back to catalog.json industries if DB is unreachable.
+  }
+
+  try {
+    const products = await getProductsContent();
+    if (products?.content?.items) {
+      next = {
+        ...next,
+        products: products.content.items,
+      };
+    }
+  } catch {
+    // Fall back to catalog.json products if DB is unreachable.
   }
 
   return next;

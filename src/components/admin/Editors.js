@@ -1107,7 +1107,10 @@ export function IndustryForm({ draft, onChange, upload }) {
   ];
 
   const descriptionBody = Array.isArray(draft.descriptionParagraphs)
-    ? draft.descriptionParagraphs.join('\n\n')
+    ? draft.descriptionParagraphs
+        .map((item) => (typeof item === 'string' ? item : item?.text || ''))
+        .filter(Boolean)
+        .join('\n\n')
     : '';
 
   return (
@@ -1236,7 +1239,8 @@ export function IndustryForm({ draft, onChange, upload }) {
                 descriptionParagraphs: event.target.value
                   .split(/\n{2,}/)
                   .map((part) => part.trim())
-                  .filter(Boolean),
+                  .filter(Boolean)
+                  .map((text) => ({ text, tag: 'p', fontSize: '' })),
               })}
             />
           </Field>

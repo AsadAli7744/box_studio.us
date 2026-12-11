@@ -565,6 +565,9 @@ export default function AdminPage() {
           <a href="/admin/industries" className="admin-tab-link" style={{ display: 'inline-flex', alignItems: 'center', padding: '0.45rem 0.75rem', textDecoration: 'none', fontWeight: 600 }}>
             Industries CMS
           </a>
+          <a href="/admin/products" className="admin-tab-link" style={{ display: 'inline-flex', alignItems: 'center', padding: '0.45rem 0.75rem', textDecoration: 'none', fontWeight: 600 }}>
+            Products CMS
+          </a>
           <button type="button" aria-pressed={kind === 'home'} onClick={() => switchKind('home')}>
             Home (legacy form)
           </button>
@@ -595,6 +598,15 @@ export default function AdminPage() {
                   Edit the industries landing page and each industry in a live visual preview.
                 </p>
                 <a href="/admin/industries" className="btn btn-dark btn-sm">Open Industries CMS</a>
+              </div>
+            ) : null}
+            {kind === 'products' ? (
+              <div className="admin-card" style={{ padding: '12px 14px', margin: '12px 0 16px' }}>
+                <strong style={{ display: 'block', fontSize: '0.88rem', marginBottom: '4px' }}>Visual Products CMS</strong>
+                <p className="admin-note" style={{ margin: '0 0 0.65rem', fontSize: '0.8rem' }}>
+                  Edit product galleries, content, relationships, FAQs, and specifications in a visual preview.
+                </p>
+                <a href="/admin/products" className="btn btn-dark btn-sm">Open Products CMS</a>
               </div>
             ) : null}
             <label className="admin-field">

@@ -25,6 +25,20 @@ const INFO_TABS = [
   { id: 'faqs', label: "FAQ's" },
 ];
 
+function TextTag({ tag = 'p', children, className, id, fontSize }) {
+  const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
+  const Tag = allowed ? tag : 'p';
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 function CheckIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -506,8 +520,20 @@ export default function ProductPage() {
           </div>
 
           <div className="product-hero-panel">
-            <h1 id="product-hero-heading">{product.name}</h1>
-            <p className="product-hero-lead">{product.short || product.description}</p>
+            <TextTag
+              tag={product.nameTag || 'h1'}
+              id="product-hero-heading"
+              fontSize={product.nameFontSize}
+            >
+              {product.name}
+            </TextTag>
+            <TextTag
+              tag={product.shortTag || 'p'}
+              className="product-hero-lead"
+              fontSize={product.shortFontSize}
+            >
+              {product.short || product.description}
+            </TextTag>
 
             {tags.length ? (
               <ul className="product-hero-tags">

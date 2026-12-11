@@ -33,6 +33,20 @@ function TextLink({ href, children }) {
   );
 }
 
+function TextTag({ tag = 'p', children, className, id, fontSize }) {
+  const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
+  const Tag = allowed ? tag : 'p';
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 function FadeImages({ images, alt }) {
   const [active, setActive] = useState(0);
 
@@ -79,14 +93,33 @@ export default function IndustriesPage() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="industries-hero-heading">
         <div className={styles.heroCopy}>
-          <p>{industriesPage.kicker || 'Box Studio'}</p>
-          <h1 id="industries-hero-heading">{industriesPage.heading || 'Shop By Industry'}</h1>
-          <p>
+          <TextTag
+            tag={industriesPage.kickerTag || 'p'}
+            className={styles.heroKicker}
+            fontSize={industriesPage.kickerFontSize}
+          >
+            {industriesPage.kicker || 'Box Studio'}
+          </TextTag>
+          <TextTag
+            tag={industriesPage.headingTag || 'h1'}
+            id="industries-hero-heading"
+            className={styles.heroHeading}
+            fontSize={industriesPage.headingFontSize}
+          >
+            {industriesPage.heading || 'Shop By Industry'}
+          </TextTag>
+          <TextTag
+            tag={industriesPage.copyTag || 'p'}
+            className={styles.heroLead}
+            fontSize={industriesPage.copyFontSize}
+          >
             {industriesPage.copy ||
               'Packaging shaped around the product it holds. Browse by industry, then open the formats that fit your brand and production needs.'}
-          </p>
+          </TextTag>
           <TextLink href={industriesPage.ctaHref || '/quote'}>
-            {industriesPage.ctaLabel || 'Start a project'}
+            <span style={industriesPage.ctaLabelFontSize ? { fontSize: `${industriesPage.ctaLabelFontSize}px` } : undefined}>
+              {industriesPage.ctaLabel || 'Start a project'}
+            </span>
           </TextLink>
         </div>
         <div className={styles.heroMedia}>
@@ -125,7 +158,13 @@ export default function IndustriesPage() {
                     </span>
                   </div>
                   <div className={styles.cardBody}>
-                    <h3>{industry.title}</h3>
+                    <TextTag
+                      tag={industry.titleTag || 'h3'}
+                      className={styles.cardTitle}
+                      fontSize={industry.titleFontSize}
+                    >
+                      {industry.title}
+                    </TextTag>
                   </div>
                 </Link>
               </article>
