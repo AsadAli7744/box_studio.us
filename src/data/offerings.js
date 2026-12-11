@@ -1270,13 +1270,13 @@ const legacyUses = {
 };
 
 export function legacyCategoryPath(slug) {
-  return legacyCategories[slug] || '/custom-boxes';
+  return legacyCategories[slug] || '/industries';
 }
 
 export function legacyProductPath(slug) {
-  return legacyProducts[slug] || '/custom-boxes';
+  return legacyProducts[slug] || '/industries';
 }
 
 export function legacyUsePath(slug) {
-  return legacyUses[slug] || '/custom-boxes';
+  return legacyUses[slug] || '/industries';
 }

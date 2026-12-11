@@ -5,8 +5,6 @@ import { finishes, inserts, materials } from '../../data/catalog';
 import { getProduct } from '../../data/products';
 import {
   DEFAULT_HOME_PAGE,
-  DEFAULT_INDUSTRIES_PAGE,
-  normalizeHomePage,
   slugify,
   structureChoices,
 } from '../../data/catalogContent';
@@ -651,7 +649,7 @@ export function HeroForm({ draft, onChange, upload }) {
             <input value={draft.secondaryLabel} placeholder="Explore boxes" onChange={(event) => onChange({ ...draft, secondaryLabel: event.target.value })} />
           </Field>
           <Field label="Secondary Button Link">
-            <input value={draft.secondaryHref} placeholder="/custom-boxes" onChange={(event) => onChange({ ...draft, secondaryHref: event.target.value })} />
+            <input value={draft.secondaryHref} placeholder="/industries" onChange={(event) => onChange({ ...draft, secondaryHref: event.target.value })} />
           </Field>
         </div>
         <p className="admin-note">Leave buttons blank to hide them. Links start with /, such as /quote.</p>
@@ -1456,18 +1454,19 @@ export function HomePageForm({ draft, onChange, upload }) {
 
   const TABS = [
     { id: 'hero', label: 'Hero Header', icon: '🚀' },
-    { id: 'industries-page', label: 'Industries Page', icon: '🏭' },
-    { id: 'discover', label: 'Discover What We Do', icon: '🔍' },
-    { id: 'editorial', label: 'Editorial Stories', icon: '📰' },
+    { id: 'shop-industry', label: 'Shop by Industry', icon: '🏭' },
+    { id: 'features', label: 'Why Box Studio', icon: '✨' },
+    { id: 'how-it-works', label: 'How it works', icon: '🛠️' },
+    { id: 'testimonials', label: 'Customer Stories', icon: '💬' },
     { id: 'faqs', label: 'Homepage FAQs', icon: '❓' },
-    { id: 'seo', label: 'Google Search & SEO', icon: '✨' },
+    { id: 'seo', label: 'Google Search & SEO', icon: '🔎' },
   ];
 
   const hero = home.hero || DEFAULT_HOME_PAGE.hero;
-  const industriesPage = home.industriesPage || DEFAULT_INDUSTRIES_PAGE;
-  const discover = home.discoverSection || DEFAULT_HOME_PAGE.discoverSection;
-  const future = home.futureSection || DEFAULT_HOME_PAGE.futureSection;
-  const trends = home.trendsSection || DEFAULT_HOME_PAGE.trendsSection;
+  const industriesSection = home.industriesSection || DEFAULT_HOME_PAGE.industriesSection;
+  const featuresSection = home.featuresSection || DEFAULT_HOME_PAGE.featuresSection;
+  const howItWorksSection = home.howItWorksSection || DEFAULT_HOME_PAGE.howItWorksSection;
+  const testimonialsSection = home.testimonialsSection || DEFAULT_HOME_PAGE.testimonialsSection;
   const seo = home.seo || DEFAULT_HOME_PAGE.seo;
   const faqs = Array.isArray(home.faqs) ? home.faqs : DEFAULT_HOME_PAGE.faqs;
 
@@ -1601,219 +1600,284 @@ export function HomePageForm({ draft, onChange, upload }) {
         </>
       )}
 
-      {/* 2. Discover What We Do */}
-      {activeTab === 'industries-page' && (
-        <>
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>/industries Listing Page</h3>
-              <p className="admin-note">
-                Controls the hero and FAQs on the Shop By Industry index page. Individual industry cards are edited under Industries.
-              </p>
-            </div>
-            <Field label="Hero Kicker">
-              <input
-                value={industriesPage.kicker || ''}
-                placeholder="Box Studio"
-                onChange={(e) => updateSection('industriesPage', { kicker: e.target.value })}
-              />
-            </Field>
-            <Field label="Hero Heading (H1)">
-              <input
-                value={industriesPage.heading || ''}
-                placeholder="Shop By Industry"
-                onChange={(e) => updateSection('industriesPage', { heading: e.target.value })}
-              />
-            </Field>
-            <Field label="Hero Description">
-              <textarea
-                rows={4}
-                value={industriesPage.copy || ''}
-                placeholder="Packaging shaped around the product it holds..."
-                onChange={(e) => updateSection('industriesPage', { copy: e.target.value })}
-              />
-            </Field>
-            <div className="admin-grid-2">
-              <Field label="CTA Label">
-                <input
-                  value={industriesPage.ctaLabel || ''}
-                  placeholder="Start a project"
-                  onChange={(e) => updateSection('industriesPage', { ctaLabel: e.target.value })}
-                />
-              </Field>
-              <Field label="CTA Link">
-                <input
-                  value={industriesPage.ctaHref || ''}
-                  placeholder="/quote"
-                  onChange={(e) => updateSection('industriesPage', { ctaHref: e.target.value })}
-                />
-              </Field>
-            </div>
+      {activeTab === 'shop-industry' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Homepage — Shop by Industry</h3>
+            <p className="admin-note">
+              Controls the homepage industry grid heading. Industry cards themselves are edited under the Industries tab.
+            </p>
           </div>
-          <ImageList
-            images={industriesPage.image ? [{ src: industriesPage.image, alt: industriesPage.imageAlt || '' }] : []}
-            multiple={false}
-            upload={upload}
-            onChange={(images) => updateSection('industriesPage', {
-              image: images[0]?.src || '',
-              imageAlt: images[0]?.alt || '',
-            })}
-          />
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>Industries Page FAQs</h3>
-            </div>
-            <FaqList
-              items={industriesPage.faqs || []}
-              onChange={(nextFaqs) => updateSection('industriesPage', { faqs: nextFaqs })}
+          <Field label="Eyebrow">
+            <input
+              value={industriesSection.eyebrow || ''}
+              placeholder="Shop by industry"
+              onChange={(e) => updateSection('industriesSection', { eyebrow: e.target.value })}
             />
-          </div>
-        </>
+          </Field>
+          <Field label="Section Heading">
+            <input
+              value={industriesSection.heading || ''}
+              placeholder="Browse packaging by industry"
+              onChange={(e) => updateSection('industriesSection', { heading: e.target.value })}
+            />
+          </Field>
+          <Field label="Supporting Copy">
+            <textarea
+              rows={3}
+              value={industriesSection.lead || ''}
+              placeholder="Pick an industry to explore structures, finishes, and quote-ready options."
+              onChange={(e) => updateSection('industriesSection', { lead: e.target.value, intro: e.target.value })}
+            />
+          </Field>
+        </div>
       )}
 
-      {activeTab === 'discover' && (
-        <>
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>Discover What We Do Section</h3>
-              <p className="admin-note">
-                Introduce Box Studio's capabilities, box structures, and finishes.
-              </p>
-            </div>
-
-            <Field label="Section Heading">
-              <input
-                value={discover.heading}
-                placeholder="Discover what we do"
-                onChange={(e) => updateSection('discoverSection', { heading: e.target.value })}
-              />
-            </Field>
-
-            <Field label="Lead Paragraph">
-              <textarea
-                rows={3}
-                value={discover.lead}
-                placeholder="Box Studio creates custom printed boxes for cosmetics, skincare..."
-                onChange={(e) => updateSection('discoverSection', { lead: e.target.value })}
-              />
-            </Field>
-
-            <Field label="Secondary Story Paragraph">
-              <textarea
-                rows={3}
-                value={discover.cardTitle}
-                placeholder="Explore folding cartons, window boxes, kraft boxes, packaging sleeves..."
-                onChange={(e) => updateSection('discoverSection', { cardTitle: e.target.value })}
-              />
-            </Field>
-
-            <div className="admin-grid-2">
-              <Field label="Button / Link Label">
-                <input
-                  value={discover.cardLinkText}
-                  placeholder="Learn About Box Studio"
-                  onChange={(e) => updateSection('discoverSection', { cardLinkText: e.target.value })}
-                />
-              </Field>
-              <Field label="Button / Link Target">
-                <input
-                  value={discover.cardLinkHref}
-                  placeholder="/about"
-                  onChange={(e) => updateSection('discoverSection', { cardLinkHref: e.target.value })}
-                />
-              </Field>
-            </div>
+      {activeTab === 'features' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Homepage — Why Box Studio</h3>
+            <p className="admin-note">Section eyebrow, heading, lead, and feature cards.</p>
           </div>
-
-          <ImageList
-            images={discover.gallery || []}
-            multiple={true}
-            upload={upload}
-            onChange={(gallery) => updateSection('discoverSection', { gallery })}
-          />
-        </>
+          <Field label="Eyebrow">
+            <input
+              value={featuresSection.eyebrow || ''}
+              placeholder="Why Box Studio"
+              onChange={(e) => updateSection('featuresSection', { eyebrow: e.target.value })}
+            />
+          </Field>
+          <Field label="Section Heading">
+            <input
+              value={featuresSection.heading || ''}
+              placeholder="Custom packaging that supports the sale"
+              onChange={(e) => updateSection('featuresSection', { heading: e.target.value })}
+            />
+          </Field>
+          <Field label="Lead Copy">
+            <textarea
+              rows={3}
+              value={featuresSection.lead || ''}
+              placeholder="From folding cartons to rigid formats..."
+              onChange={(e) => updateSection('featuresSection', { lead: e.target.value })}
+            />
+          </Field>
+          <div className="admin-card-head" style={{ marginTop: '1rem' }}>
+            <h3>Feature Cards</h3>
+          </div>
+          {(featuresSection.items || []).map((item, index) => (
+            <div key={`feature-${index}`} className="admin-inline-group" style={{ marginBottom: '0.85rem' }}>
+              <Field label={`Card ${index + 1} Title`}>
+                <input
+                  value={item.title || ''}
+                  onChange={(e) => {
+                    const items = [...(featuresSection.items || [])];
+                    items[index] = { ...items[index], title: e.target.value };
+                    updateSection('featuresSection', { items });
+                  }}
+                />
+              </Field>
+              <Field label="Card Text">
+                <textarea
+                  rows={2}
+                  value={item.text || ''}
+                  onChange={(e) => {
+                    const items = [...(featuresSection.items || [])];
+                    items[index] = { ...items[index], text: e.target.value };
+                    updateSection('featuresSection', { items });
+                  }}
+                />
+              </Field>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  const items = (featuresSection.items || []).filter((_, i) => i !== index);
+                  updateSection('featuresSection', { items });
+                }}
+              >
+                Remove card
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="btn btn-dark btn-sm"
+            onClick={() => updateSection('featuresSection', {
+              items: [...(featuresSection.items || []), { title: '', text: '' }],
+            })}
+          >
+            Add feature card
+          </button>
+        </div>
       )}
 
-      {/* 4. Editorial Stories */}
-      {activeTab === 'editorial' && (
-        <>
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>Editorial: A Beautiful Future</h3>
-              <p className="admin-note">
-                Sustainability, recyclability, and thoughtful packaging engineering section.
-              </p>
-            </div>
-
-            <Field label="Story Heading">
-              <input
-                value={future.heading}
-                placeholder="A beautiful future"
-                onChange={(e) => updateSection('futureSection', { heading: e.target.value })}
-              />
-            </Field>
-
-            <Field label="Story Body (Paragraphs separated by blank lines)">
-              <textarea
-                rows={5}
-                value={future.body}
-                placeholder="Better packaging begins with considered choices...&#10;&#10;We help brands compare paperboard, kraft and recyclable options..."
-                onChange={(e) => updateSection('futureSection', { body: e.target.value })}
-              />
-            </Field>
-
-            <div className="admin-grid-2">
-              <Field label="Link Label">
-                <input
-                  value={future.ctaLabel}
-                  placeholder="Find out more"
-                  onChange={(e) => updateSection('futureSection', { ctaLabel: e.target.value })}
-                />
-              </Field>
-              <Field label="Link Target">
-                <input
-                  value={future.ctaHref}
-                  placeholder="/beautiful-future"
-                  onChange={(e) => updateSection('futureSection', { ctaHref: e.target.value })}
-                />
-              </Field>
-            </div>
+      {activeTab === 'how-it-works' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Homepage — How it works</h3>
+            <p className="admin-note">Process section copy and steps shown on the homepage.</p>
           </div>
-
-          <div className="admin-card">
-            <div className="admin-card-head">
-              <h3>Editorial: Packaging Trends</h3>
-              <p className="admin-note">
-                Showcase design inspirations, contemporary colors, and tactile finishes.
-              </p>
-            </div>
-
-            <Field label="Trends Heading">
+          <Field label="Eyebrow">
+            <input
+              value={howItWorksSection.eyebrow || ''}
+              placeholder="How it works"
+              onChange={(e) => updateSection('howItWorksSection', { eyebrow: e.target.value })}
+            />
+          </Field>
+          <Field label="Section Heading">
+            <input
+              value={howItWorksSection.heading || ''}
+              placeholder="From quote request to delivery"
+              onChange={(e) => updateSection('howItWorksSection', { heading: e.target.value })}
+            />
+          </Field>
+          <Field label="Lead Copy">
+            <textarea
+              rows={3}
+              value={howItWorksSection.lead || ''}
+              placeholder="Watch each stage light up..."
+              onChange={(e) => updateSection('howItWorksSection', { lead: e.target.value })}
+            />
+          </Field>
+          <div className="admin-grid-2">
+            <Field label="CTA Label">
               <input
-                value={trends.heading}
-                placeholder="Be inspired by packaging trends"
-                onChange={(e) => updateSection('trendsSection', { heading: e.target.value })}
+                value={howItWorksSection.ctaLabel || ''}
+                placeholder="Start with a quote"
+                onChange={(e) => updateSection('howItWorksSection', { ctaLabel: e.target.value })}
               />
             </Field>
-
-            <Field label="Trends Lead Paragraphs (separated by blank lines)">
-              <textarea
-                rows={5}
-                value={trends.lead}
-                placeholder="A distinctive finish, proportion or opening detail can turn a familiar packaging box into something memorable.&#10;&#10;Use current colour, material and decoration ideas as a starting point..."
-                onChange={(e) => updateSection('trendsSection', { lead: e.target.value })}
-              />
-            </Field>
-
-            <Field label="Link Label">
+            <Field label="CTA Link">
               <input
-                value={trends.highlightTitle}
-                placeholder="Explore Packaging Design Trends"
-                onChange={(e) => updateSection('trendsSection', { highlightTitle: e.target.value })}
+                value={howItWorksSection.ctaHref || ''}
+                placeholder="/quote"
+                onChange={(e) => updateSection('howItWorksSection', { ctaHref: e.target.value })}
               />
             </Field>
           </div>
-        </>
+          <div className="admin-card-head" style={{ marginTop: '1rem' }}>
+            <h3>Steps</h3>
+          </div>
+          {(howItWorksSection.steps || []).map((item, index) => (
+            <div key={`step-${index}`} className="admin-inline-group" style={{ marginBottom: '0.85rem' }}>
+              <Field label={`Step ${index + 1} Title`}>
+                <input
+                  value={item.title || ''}
+                  onChange={(e) => {
+                    const steps = [...(howItWorksSection.steps || [])];
+                    steps[index] = { ...steps[index], title: e.target.value };
+                    updateSection('howItWorksSection', { steps });
+                  }}
+                />
+              </Field>
+              <Field label="Step Text">
+                <textarea
+                  rows={2}
+                  value={item.text || ''}
+                  onChange={(e) => {
+                    const steps = [...(howItWorksSection.steps || [])];
+                    steps[index] = { ...steps[index], text: e.target.value };
+                    updateSection('howItWorksSection', { steps });
+                  }}
+                />
+              </Field>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  const steps = (howItWorksSection.steps || []).filter((_, i) => i !== index);
+                  updateSection('howItWorksSection', { steps });
+                }}
+              >
+                Remove step
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="btn btn-dark btn-sm"
+            onClick={() => updateSection('howItWorksSection', {
+              steps: [...(howItWorksSection.steps || []), { title: '', text: '' }],
+            })}
+          >
+            Add step
+          </button>
+        </div>
+      )}
+
+      {activeTab === 'testimonials' && (
+        <div className="admin-card">
+          <div className="admin-card-head">
+            <h3>Homepage — What our customers say</h3>
+            <p className="admin-note">Edit the section heading and customer quotes shown in the carousel.</p>
+          </div>
+          <Field label="Section Heading">
+            <input
+              value={testimonialsSection.heading || ''}
+              placeholder="What our customers say"
+              onChange={(e) => updateSection('testimonialsSection', { heading: e.target.value })}
+            />
+          </Field>
+          {(testimonialsSection.items || []).map((item, index) => (
+            <div key={item.id || `testimonial-${index}`} className="admin-inline-group" style={{ marginBottom: '0.85rem' }}>
+              <div className="admin-grid-2">
+                <Field label="Customer Name">
+                  <input
+                    value={item.name || ''}
+                    onChange={(e) => {
+                      const items = [...(testimonialsSection.items || [])];
+                      items[index] = { ...items[index], name: e.target.value };
+                      updateSection('testimonialsSection', { items });
+                    }}
+                  />
+                </Field>
+                <Field label="Company">
+                  <input
+                    value={item.company || ''}
+                    onChange={(e) => {
+                      const items = [...(testimonialsSection.items || [])];
+                      items[index] = { ...items[index], company: e.target.value };
+                      updateSection('testimonialsSection', { items });
+                    }}
+                  />
+                </Field>
+              </div>
+              <Field label="Quote">
+                <textarea
+                  rows={3}
+                  value={item.quote || ''}
+                  onChange={(e) => {
+                    const items = [...(testimonialsSection.items || [])];
+                    items[index] = { ...items[index], quote: e.target.value };
+                    updateSection('testimonialsSection', { items });
+                  }}
+                />
+              </Field>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  const items = (testimonialsSection.items || []).filter((_, i) => i !== index);
+                  updateSection('testimonialsSection', { items });
+                }}
+              >
+                Remove testimonial
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="btn btn-dark btn-sm"
+            onClick={() => updateSection('testimonialsSection', {
+              items: [
+                ...(testimonialsSection.items || []),
+                { id: `testimonial-${Date.now()}`, name: '', company: '', quote: '', avatar: '' },
+              ],
+            })}
+          >
+            Add testimonial
+          </button>
+        </div>
       )}
 
       {activeTab === 'faqs' && (

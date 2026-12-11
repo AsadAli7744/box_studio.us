@@ -137,7 +137,7 @@ export function websiteJsonLd() {
     },
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${absoluteSeoUrl('/custom-boxes')}?q={search_term_string}`,
+      target: `${absoluteSeoUrl('/industries')}?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };

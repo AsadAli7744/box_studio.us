@@ -11,7 +11,7 @@ import styles from './HcpHomeChrome.module.css';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Custom Boxes', href: '/custom-boxes' },
+  { label: 'Shop By Industry', href: '/industries' },
   { label: 'Christmas', href: '/christmas-boxes' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/updates' },
@@ -101,7 +101,6 @@ export function HcpHomeHeader() {
           </div>
           <div className={styles.topbarActions}>
             <Link href="/quote" className={styles.topBtn}>Get a Quote</Link>
-            <Link href="/custom-boxes" className={styles.topBtn}>Custom Boxes</Link>
           </div>
         </div>
       </div>
@@ -113,7 +112,7 @@ export function HcpHomeHeader() {
             <Logo />
           </Link>
 
-          <form className={styles.searchForm} action="/custom-boxes">
+          <form className={styles.searchForm} action="/industries">
             <label className="sr-only" htmlFor="home-header-search">Search boxes</label>
             <input id="home-header-search" name="q" type="search" placeholder="Search custom packaging boxes..." />
             <button type="submit" aria-label="Search boxes">
@@ -256,7 +255,7 @@ export function HcpHomeHeader() {
         </div>
       </div>
 
-      <form className={styles.mobileBarSearch} action="/custom-boxes">
+      <form className={styles.mobileBarSearch} action="/industries">
         <label className="sr-only" htmlFor="mobile-bar-search">Search boxes</label>
         <input
           id="mobile-bar-search"
@@ -275,7 +274,7 @@ export function HcpHomeHeader() {
         className={open ? `${styles.mobileMenu} ${styles.isOpen}` : styles.mobileMenu}
         aria-label="Mobile navigation"
       >
-        <form className={styles.mobileDrawerSearch} action="/custom-boxes" onSubmit={() => setOpen(false)}>
+        <form className={styles.mobileDrawerSearch} action="/industries" onSubmit={() => setOpen(false)}>
           <label className="sr-only" htmlFor="mobile-header-search">Search boxes</label>
           <input id="mobile-header-search" name="q" type="search" placeholder="Search boxes..." />
           <button type="submit" aria-label="Submit search">
@@ -304,7 +303,7 @@ export function HcpHomeHeader() {
             }
             aria-hidden={!mobileCategoriesOpen}
           >
-            <Link href="/custom-boxes" onClick={() => setOpen(false)}>All Custom Boxes</Link>
+            <Link href="/industries" onClick={() => setOpen(false)}>All Industries</Link>
             {industries.map((industry) => (
               <Link
                 key={industry.slug}
@@ -394,7 +393,7 @@ const FOOTER_INFO = [
 ];
 
 const FOOTER_PRODUCTS = [
-  { label: 'Custom Boxes', href: '/custom-boxes' },
+  { label: 'Shop By Industry', href: '/industries' },
   { label: 'Cosmetics & Makeup', href: '/cosmetics-and-makeup-boxes' },
   { label: 'Skincare', href: '/skincare-packaging-boxes' },
   { label: 'Perfume & Fragrance', href: '/perfume-and-fragrance-boxes' },

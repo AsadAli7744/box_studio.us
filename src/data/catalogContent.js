@@ -173,12 +173,11 @@ export const DEFAULT_HOME_PAGE = {
   },
   industriesPage: DEFAULT_INDUSTRIES_PAGE,
   industriesSection: {
-    heading: 'Custom Packaging Boxes by Industry',
-    lead:
-      'Find custom printed packaging for cosmetics and makeup, skincare, perfume, candles, bath care, supplements, food, coffee and tea, jewelry, healthcare, apparel, electronics, pet products, toys, subscription brands, spirits, CBD, and cigars.',
-    intro:
-      'Find custom printed packaging for cosmetics and makeup, skincare, perfume, candles, bath care, supplements, food, coffee and tea, jewelry, healthcare, apparel, electronics, pet products, toys, subscription brands, spirits, CBD, and cigars.',
-    linkText: 'Shop By Industry...',
+    eyebrow: 'Shop by industry',
+    heading: 'Browse packaging by industry',
+    lead: 'Pick an industry to explore structures, finishes, and quote-ready options.',
+    intro: 'Pick an industry to explore structures, finishes, and quote-ready options.',
+    linkText: 'Shop By Industry',
     linkHref: '/industries',
     bannerHeadline: 'Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.',
     bannerLinkText: 'View all industries',
@@ -186,6 +185,91 @@ export const DEFAULT_HOME_PAGE = {
     mobileHeadline: 'Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.',
     mobileImage: '/images/Premium products in six elegant arches.png',
     mobileImageAlt: 'Custom packaging across beauty, food, healthcare, and retail industries.',
+  },
+  featuresSection: {
+    eyebrow: 'Why Box Studio',
+    heading: 'Custom packaging that supports the sale',
+    lead:
+      'From folding cartons to rigid formats, Box Studio helps brands choose a structure, refine print and finishing, and move into production with a clear proof step.',
+    items: [
+      {
+        title: 'Packaging specialists on call',
+        text: 'Talk through structure, board, and finish choices with a packaging specialist before you lock artwork or quantity.',
+      },
+      {
+        title: 'Quotes that match the job',
+        text: 'Share dimensions and volume to get a production quote sized to your run — no cookie-cutter pricing grids.',
+      },
+      {
+        title: 'One path from design to ship',
+        text: 'Carton structure, print, finishing, proof approval, and delivery coordination stay in one workflow with Box Studio.',
+      },
+      {
+        title: 'Proof before production',
+        text: 'Review a digital proof, confirm details, then we start manufacturing — so quality checks happen before the press runs.',
+      },
+    ],
+  },
+  howItWorksSection: {
+    eyebrow: 'How it works',
+    heading: 'From quote request to delivery',
+    lead:
+      'Watch each stage light up — from quote to proof to delivery — so the process stays clear before production starts.',
+    ctaLabel: 'Start with a quote',
+    ctaHref: '/quote',
+    steps: [
+      {
+        title: 'Submit quote request',
+        text: 'Share your requirements, box style, dimensions, and quantity.',
+      },
+      {
+        title: 'We reach out & finalize pricing',
+        text: 'Our team connects with you, understands your needs, and finalizes the best pricing.',
+      },
+      {
+        title: 'Box mockup is prepared',
+        text: 'We create a digital or physical mockup for your approval.',
+      },
+      {
+        title: 'Order preparation',
+        text: 'Once approved, we begin production with premium materials and precision.',
+      },
+      {
+        title: 'Quality check',
+        text: 'Every box goes through a strict quality check to ensure it meets our high standards.',
+      },
+      {
+        title: 'Delivered to client',
+        text: 'Your custom packaging is safely packed and delivered on time, every time.',
+      },
+    ],
+  },
+  testimonialsSection: {
+    heading: 'What our customers say',
+    items: [
+      {
+        id: 'solomun',
+        name: 'Solomun',
+        company: 'Kapgel Kebap',
+        quote: 'Pro brute virtute volumus eu, ad option copiosae voluptatibus sit.',
+        avatar: '',
+      },
+      {
+        id: 'anissa',
+        name: 'Anissa Mat',
+        company: 'Hood Snacks',
+        quote:
+          'Fugit placerat tacimates sit eu, esse ubique doming sea ne, omnis noster per ad. Stet tantas indoctum vim cu.',
+        avatar: '',
+      },
+      {
+        id: 'albert',
+        name: 'Albert Hoffman',
+        company: 'Mamba Burger',
+        quote: 'Unum comprehensam eum id. Nominati adversarium dissentiunt id vix. Cum eu vitae maiorum.',
+        avatar: '',
+      },
+    ],
   },
   discoverSection: {
     heading: 'Discover what we do',
@@ -328,6 +412,7 @@ export function normalizeHomePage(input) {
   const rawInd = source.industriesSection || {};
   const lead = cleanText(rawInd.lead || rawInd.intro, 1200) || d.industriesSection.lead;
   const industriesSection = {
+    eyebrow: cleanText(rawInd.eyebrow, 80) || d.industriesSection.eyebrow || 'Shop by industry',
     heading: cleanText(rawInd.heading, 160) || d.industriesSection.heading,
     lead,
     intro: lead,
@@ -339,6 +424,69 @@ export function normalizeHomePage(input) {
     mobileHeadline: cleanText(rawInd.mobileHeadline || rawInd.bannerHeadline, 200) || d.industriesSection.mobileHeadline,
     mobileImage: imagePath(rawInd.mobileImage) || cleanText(rawInd.mobileImage, 300) || d.industriesSection.mobileImage,
     mobileImageAlt: cleanText(rawInd.mobileImageAlt, 300) || d.industriesSection.mobileImageAlt,
+  };
+
+  const rawFeatures = source.featuresSection || {};
+  const featureDefaults = d.featuresSection || {};
+  const featureItems = (
+    Array.isArray(rawFeatures.items) && rawFeatures.items.length
+      ? rawFeatures.items
+      : featureDefaults.items || []
+  )
+    .map((item) => ({
+      title: cleanText(item?.title, 120),
+      text: cleanText(item?.text, 400),
+    }))
+    .filter((item) => item.title || item.text)
+    .slice(0, 8);
+  const featuresSection = {
+    eyebrow: cleanText(rawFeatures.eyebrow, 80) || featureDefaults.eyebrow || 'Why Box Studio',
+    heading: cleanText(rawFeatures.heading, 160) || featureDefaults.heading || '',
+    lead: cleanText(rawFeatures.lead, 1200) || featureDefaults.lead || '',
+    items: featureItems.length ? featureItems : [...(featureDefaults.items || [])],
+  };
+
+  const rawHow = source.howItWorksSection || {};
+  const howDefaults = d.howItWorksSection || {};
+  const howSteps = (
+    Array.isArray(rawHow.steps) && rawHow.steps.length
+      ? rawHow.steps
+      : howDefaults.steps || []
+  )
+    .map((item) => ({
+      title: cleanText(item?.title, 120),
+      text: cleanText(item?.text, 400),
+    }))
+    .filter((item) => item.title || item.text)
+    .slice(0, 8);
+  const howItWorksSection = {
+    eyebrow: cleanText(rawHow.eyebrow, 80) || howDefaults.eyebrow || 'How it works',
+    heading: cleanText(rawHow.heading, 160) || howDefaults.heading || '',
+    lead: cleanText(rawHow.lead, 1200) || howDefaults.lead || '',
+    ctaLabel: cleanText(rawHow.ctaLabel, 80) || howDefaults.ctaLabel || 'Start with a quote',
+    ctaHref: pagePath(rawHow.ctaHref, howDefaults.ctaHref || '/quote'),
+    steps: howSteps.length ? howSteps : [...(howDefaults.steps || [])],
+  };
+
+  const rawTestimonials = source.testimonialsSection || {};
+  const testimonialDefaults = d.testimonialsSection || {};
+  const testimonialItems = (
+    Array.isArray(rawTestimonials.items) && rawTestimonials.items.length
+      ? rawTestimonials.items
+      : testimonialDefaults.items || []
+  )
+    .map((item, index) => ({
+      id: slugify(item?.id || item?.name || `testimonial-${index + 1}`) || `testimonial-${index + 1}`,
+      name: cleanText(item?.name, 80),
+      company: cleanText(item?.company, 120),
+      quote: cleanText(item?.quote, 600),
+      avatar: imagePath(item?.avatar) || cleanText(item?.avatar, 400) || '',
+    }))
+    .filter((item) => item.name || item.quote)
+    .slice(0, 12);
+  const testimonialsSection = {
+    heading: cleanText(rawTestimonials.heading, 160) || testimonialDefaults.heading || 'What our customers say',
+    items: testimonialItems.length ? testimonialItems : [...(testimonialDefaults.items || [])],
   };
 
   const rawDisc = source.discoverSection || {};
@@ -407,7 +555,19 @@ export function normalizeHomePage(input) {
     faqs: cleanFaqs(rawIndustriesPage.faqs?.length ? rawIndustriesPage.faqs : industriesPageDefaults.faqs),
   };
 
-  return { seo, hero, industriesSection, industriesPage, discoverSection, futureSection, trendsSection, faqs };
+  return {
+    seo,
+    hero,
+    industriesSection,
+    industriesPage,
+    featuresSection,
+    howItWorksSection,
+    testimonialsSection,
+    discoverSection,
+    futureSection,
+    trendsSection,
+    faqs,
+  };
 }
 
 function normalizeIndustryColor(value, fallback = '#f2efed') {
@@ -498,7 +658,7 @@ export const DEFAULT_HERO_SLIDES = [
     primaryLabel: 'Get a Quote',
     primaryHref: '/quote',
     secondaryLabel: 'Explore boxes',
-    secondaryHref: '/custom-boxes',
+    secondaryHref: '/industries',
   },
   {
     id: 'folding-cartons',
@@ -510,7 +670,7 @@ export const DEFAULT_HERO_SLIDES = [
     primaryLabel: 'Get a Quote',
     primaryHref: '/quote',
     secondaryLabel: 'Explore boxes',
-    secondaryHref: '/custom-boxes',
+    secondaryHref: '/industries',
   },
 ];
 
@@ -525,7 +685,7 @@ export function blankHeroSlide() {
     primaryLabel: 'Get a Quote',
     primaryHref: '/quote',
     secondaryLabel: 'Explore boxes',
-    secondaryHref: '/custom-boxes',
+    secondaryHref: '/industries',
   };
 }
 
@@ -583,7 +743,7 @@ function normalizeHeroSlides(list) {
       primaryLabel,
       primaryHref: primaryLabel ? pagePath(raw?.primaryHref, '/quote') : '',
       secondaryLabel,
-      secondaryHref: secondaryLabel ? pagePath(raw?.secondaryHref, '/custom-boxes') : '',
+      secondaryHref: secondaryLabel ? pagePath(raw?.secondaryHref, '/industries') : '',
     };
   });
   if (!slides.length) throw new Error('Add at least one hero slide.');

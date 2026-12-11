@@ -314,7 +314,7 @@ export default function TrendsPage() {
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>
-          <TextLink href="/custom-boxes">View all boxes</TextLink>
+          <TextLink href="/industries">Browse by industry</TextLink>
         </div>
       </section>
     </div>

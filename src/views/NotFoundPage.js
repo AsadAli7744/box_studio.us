@@ -19,7 +19,7 @@ export default function NotFoundPage() {
       <h1>This page is not available</h1>
       <p>The address may be out of date. The boxes and the quote request are still here.</p>
       <div className="hero-actions">
-        <Link href="/custom-boxes" className="btn btn-dark">
+        <Link href="/industries" className="btn btn-dark">
           Browse boxes
         </Link>
         <Link href="/" className="btn btn-ghost">

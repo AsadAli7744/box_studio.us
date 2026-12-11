@@ -6,7 +6,14 @@ import {
 } from 'react-icons/pi';
 import styles from './HomeFeatures.module.css';
 
-const FEATURES = [
+const FEATURE_ICONS = [
+  PiHeadsetDuotone,
+  PiCoinsDuotone,
+  PiMapPinAreaDuotone,
+  PiShieldCheckDuotone,
+];
+
+const DEFAULT_FEATURES = [
   {
     icon: PiHeadsetDuotone,
     title: 'Packaging specialists on call',
@@ -29,24 +36,35 @@ const FEATURES = [
   },
 ];
 
-export default function HomeFeatures() {
+export default function HomeFeatures({ config } = {}) {
+  const eyebrow = config?.eyebrow || 'Why Box Studio';
+  const heading = config?.heading || 'Custom packaging that supports the sale';
+  const lead =
+    config?.lead ||
+    'From folding cartons to rigid formats, Box Studio helps brands choose a structure, refine print and finishing, and move into production with a clear proof step.';
+  const features =
+    Array.isArray(config?.items) && config.items.length
+      ? config.items.map((item, index) => ({
+          icon: FEATURE_ICONS[index % FEATURE_ICONS.length],
+          title: item.title,
+          text: item.text,
+        }))
+      : DEFAULT_FEATURES;
+
   return (
     <section className={styles.section} aria-labelledby="home-features-heading">
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.inner}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Why Box Studio</p>
-          <h2 id="home-features-heading">Custom packaging that supports the sale</h2>
-          <p className={styles.lead}>
-            From folding cartons to rigid formats, Box Studio helps brands choose a structure, refine
-            print and finishing, and move into production with a clear proof step.
-          </p>
+          <p className={styles.eyebrow}>{eyebrow}</p>
+          <h2 id="home-features-heading">{heading}</h2>
+          <p className={styles.lead}>{lead}</p>
         </header>
 
         <ul className={styles.grid}>
-          {FEATURES.map(({ icon: Icon, title, text }, index) => (
+          {features.map(({ icon: Icon, title, text }, index) => (
             <li
-              key={title}
+              key={`${title}-${index}`}
               className={styles.item}
               style={{ '--feature-index': index }}
             >

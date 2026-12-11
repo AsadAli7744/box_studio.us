@@ -57,12 +57,12 @@ export default function BoxesPage({
     ? `/${category.slug}`
     : industry
       ? `/${industry.pathSlug || industry.slug}`
-      : '/custom-boxes';
+      : '/industries';
   const title = category
     ? (category.heading || category.name)
     : industry
       ? (industry.title || `${industry.name} Packaging`)
-      : 'Custom Boxes';
+      : 'Shop By Industry';
   const progressivelyLoad = !categorySlug;
   const visibleResults = progressivelyLoad ? results.slice(0, visibleCount) : results;
   const hasMore = progressivelyLoad && visibleCount < results.length;
@@ -210,7 +210,7 @@ export default function BoxesPage({
             <div className="empty-state">
               <h2>No boxes match</h2>
               <p>Try the product name, or open all custom boxes.</p>
-              <Link href="/custom-boxes" className="btn btn-dark">Show all boxes</Link>
+              <Link href="/industries" className="btn btn-dark">Browse industries</Link>
             </div>
           )}
         </div>

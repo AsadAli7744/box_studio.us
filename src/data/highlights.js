@@ -108,7 +108,7 @@ export const highlightArticles = [
         title: 'Right-sized structure',
         lead: 'Fit comes before finish.',
         body: 'A packaging box only protects well when it matches the fill. Correct dimensions and closure style reduce panel warp, corner crush and unnecessary movement inside the box during warehouse and retail handling.',
-        linkHref: '/custom-boxes',
+        linkHref: '/industries',
         linkLabel: 'Explore packaging box formats',
       },
       {
@@ -297,7 +297,7 @@ function buildStubArticle(card) {
         title: 'Start with the product fill',
         lead: 'Fit comes before artwork.',
         body: 'Measure the closed product, then choose a packaging box footprint that protects corners and keeps brand hierarchy readable after handling.',
-        linkHref: '/custom-boxes',
+        linkHref: '/industries',
         linkLabel: 'Browse packaging box formats',
       },
       {

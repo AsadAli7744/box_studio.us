@@ -83,7 +83,7 @@ export function pathsToRefresh(changes) {
   for (const slug of changes.categories || []) paths.add(`/${slug}`);
   if (changes.listingChanged) {
     paths.add('/');
-    paths.add('/custom-boxes');
+    paths.add('/industries');
   }
   if (changes.homeChanged) paths.add('/');
   return [...paths];
@@ -91,11 +91,11 @@ export function pathsToRefresh(changes) {
 
 export function refreshMessage(paths) {
   if (!paths.length) return 'Already published. No cached pages needed a refresh.';
-  const productPages = paths.filter((path) => path !== '/' && path !== '/custom-boxes').length;
-  if (paths.includes('/') && !paths.includes('/custom-boxes') && productPages === 0) {
+  const productPages = paths.filter((path) => path !== '/' && path !== '/industries').length;
+  if (paths.includes('/') && !paths.includes('/industries') && productPages === 0) {
     return 'Published. The homepage was refreshed. Other cached pages stay available.';
   }
-  if (paths.includes('/') || paths.includes('/custom-boxes')) {
+  if (paths.includes('/') || paths.includes('/industries')) {
     return 'Published. The changed pages and their listings were refreshed. Other cached pages stay available.';
   }
   if (productPages === 1) return 'Published. This page was refreshed. Other cached pages stay available.';

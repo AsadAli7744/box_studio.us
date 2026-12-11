@@ -334,7 +334,7 @@ export default function ProductPage() {
   const crumbs = product
     ? [
         { label: 'Home', to: '/' },
-        { label: 'Custom Boxes', to: '/custom-boxes' },
+        { label: 'Shop By Industry', to: '/industries' },
         { label: product.categoryLabel, to: `/${product.category}` },
         { label: product.name },
       ]
@@ -353,7 +353,7 @@ export default function ProductPage() {
   usePageMeta({
     title: product ? (product.metaTitle || `${product.name} | Custom Packaging | Box Studio`) : 'Box not found | Box Studio',
     description: product ? product.meta || product.short : 'This box is not available.',
-    path: product ? `/${product.slug}` : '/custom-boxes',
+    path: product ? `/${product.slug}` : '/industries',
     image: product ? absoluteUrl(product.images[0].src) : undefined,
     jsonLd: product
       ? {

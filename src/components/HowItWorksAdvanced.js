@@ -45,10 +45,25 @@ const STEPS = [
   },
 ];
 
-export default function HowItWorksAdvanced() {
+export default function HowItWorksAdvanced({ config } = {}) {
   const sectionRef = useRef(null);
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
+  const eyebrow = config?.eyebrow || 'How it works';
+  const heading = config?.heading || 'From quote request to delivery';
+  const lead =
+    config?.lead ||
+    'Watch each stage light up — from quote to proof to delivery — so the process stays clear before production starts.';
+  const ctaLabel = config?.ctaLabel || 'Start with a quote';
+  const ctaHref = config?.ctaHref || '/quote';
+  const steps =
+    Array.isArray(config?.steps) && config.steps.length
+      ? config.steps.map((item, index) => ({
+          icon: STEPS[index % STEPS.length].icon,
+          title: item.title,
+          text: item.text,
+        }))
+      : STEPS;
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -68,10 +83,12 @@ export default function HowItWorksAdvanced() {
   useEffect(() => {
     if (!visible) return undefined;
     const id = window.setInterval(() => {
-      setActive((current) => (current + 1) % STEPS.length);
+      setActive((current) => (current + 1) % steps.length);
     }, 2600);
     return () => window.clearInterval(id);
-  }, [visible]);
+  }, [visible, steps.length]);
+
+  if (!steps.length) return null;
 
   return (
     <section
@@ -85,24 +102,21 @@ export default function HowItWorksAdvanced() {
 
       <div className={styles.inner}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>How it works</p>
-          <h2 id="how-it-works-advanced-heading">From quote request to delivery</h2>
-          <p className={styles.lead}>
-            Watch each stage light up — from quote to proof to delivery — so the process stays clear
-            before production starts.
-          </p>
+          <p className={styles.eyebrow}>{eyebrow}</p>
+          <h2 id="how-it-works-advanced-heading">{heading}</h2>
+          <p className={styles.lead}>{lead}</p>
         </header>
 
         <div className={styles.stage}>
           <div className={styles.progressTrack} aria-hidden="true">
             <div
               className={styles.progressFill}
-              style={{ '--progress': `${(active / (STEPS.length - 1)) * 100}%` }}
+              style={{ '--progress': `${(active / Math.max(steps.length - 1, 1)) * 100}%` }}
             />
           </div>
 
           <ol className={styles.steps}>
-            {STEPS.map(({ icon: Icon, title, text }, index) => {
+            {steps.map(({ icon: Icon, title, text }, index) => {
               const isActive = index === active;
               const isDone = index < active;
               return (
@@ -145,10 +159,10 @@ export default function HowItWorksAdvanced() {
 
         <div className={styles.panel} aria-live="polite">
           <span className={styles.panelLabel}>Now</span>
-          <strong>{STEPS[active].title}</strong>
-          <p>{STEPS[active].text}</p>
-          <Link href="/quote" className={styles.cta}>
-            Start with a quote
+          <strong>{steps[active]?.title}</strong>
+          <p>{steps[active]?.text}</p>
+          <Link href={ctaHref} className={styles.cta}>
+            {ctaLabel}
           </Link>
         </div>
       </div>

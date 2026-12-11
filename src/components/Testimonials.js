@@ -10,14 +10,14 @@ const examples = [
     name: 'Solomun',
     company: 'Kapgel Kebap',
     quote: 'Pro brute virtute volumus eu, ad option copiosae voluptatibus sit.',
-    avatar: 'data:image/webp;base64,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',
+    avatar: 'data:image/webp;base64,UklGRuIFAABXRUJQVlA4INYFAADQGwCdASpKAEoAPkUci0OioaEY+b9EKAREsYBiSdTjidZfDXys+8ZZhw32BfXexDs52sv8nv6g1+USrUmf/+Pzc/WP/i9wn9Yv+f/X+0t+w/sifq6tMgt6VM0/fTBZvgRjIcGHSW0nHaf5Nk7Ae5QtUAP7kBnIe/XX+ty128WjZKtSMvSjcUSDq+k4/gSz+VzbGrYNGRZ/yWgyFX4FXLnADe50Ayf8fOagAVyATuq2hDcGdOa5aZBhsk+IcERKhFpMULwedZg8sCZfxrFzeA8xM09UGkc4Yxspd9uyKq0I2oN/+gmUXnwA/v/b4sABIwSVZLdCTjyfP0AqGu1yWaCJR4G5ZLFhW7Qz++xsOUGily+WIkJ3WTZCmsAC43K6TbLfvfUEvpsP+h1/YT3NWIR6/kMJ7v4iTfkORbmYq7eSKsrhs3sL5KVGIx7bJki5I7JKOawzoO8QlTW4Z9tSTMd8u5UQ5vW310unKVkn/KvRDantbEXoKIXAyBAamPy3DyLbWjnYEoHK4BbKEVA2u7IkjCZCG81LD9oBSdPy+diYxjRoXoFCcnM1OKiWQ0V//qktF/NqPhUP+T0J41YRf40Q2aktyBftQ5i/+30K6eJh8CxDdStg7pCHzVQ7gDWInwSj8vvLjuoa/kgueOxHdi1WaoDRhaAABoDo8/zAkaXo7WTICm5syN/fUCnlhFj80TVjbEocD9CBSVBW52Rw1iZF/T9TSlkeCtwXu7FBzMrAFKr9qWxRJYgaFnSRHb3wgoeyLOyycOZo865dJ3nnnoTvz4qGNmbl/mYlgQri4LcV9xheYQfNOSB2GRVZv71iIIxqqULtXJRhGaJn7vakiN8l5SFxgaRBQfcBwOVVhb/txfnJ9wkvmVbuYSDEfzCnW7jW2uS57ZaG84BAn6S/R5cU/xRFAmyLScICOfSWvtrbGMUmW4XH03V8vd5AIr+3oIRHo78tyFhNRbPf7IUelNcsQKSuLNdVxVXdTRpv5dqsXoKfUw7DCHktxPRxPtlusq+GuvA7t0mvOEvSbZcvBur+ktGA+1ajvKc6gclfPc0wb1Nx7gSd9wNE01zVlDN46q3Dv3boLPz4BTGd35vlbJu9MVbAWoA9P10+mkwjmYVb7AEQfuET11gwf3vywuli+Pmb0FK6beOuoV8ttQZj9RKZZ7tkLukYwwGbrlh1cSwZjJ0L1vLxhA0AG7rR6r4ZXtoxJtP1rnkHLeMr9ojTsK6xHRYbRS5bN4gt4iSJgk6t/EJmNfW2cfr84vXZdsPPFCBiYd9mYlP0O/5fNWRK+l2jQPb0Ruh96aPsAftQUSoZmEL0KsuW9g2EKTdOy7Bh5Tae3wrl7xPSjEsvFngIBmG8ZVv4AoqKYqSX84gBliMew7M9/XLPXjvo61o9aP5s/43B00RyKULs1OEsz2HzUkHau96en+lKp7gKXWT/uDSbBHoLCgoCvytl7aVLDEYoOHmm5ZiuKIpIaYIWraR0q636tkevWTON4an+0q3AD/kyf+Tiimi/5v2RfcCUysOtiCvGSoCFmPkadWXcePwod2apblC0pp5DW2MkbDNIaz/feqIZMVa8SI9Tks61Vt0ubcz53XT+uRKtVneoiZAalKmg2kxK0KPMLc90/7KfknrPSwvnj8lkShecmnRCuls/J/R6flPiYkndZ9WQrVhVj+C9a1O6zbEaWdFtGDgns8gUaAxIu5sMWeJ1BuFM8v5TcwgJmZB9k3daeSA2kECp6Dm5bEVVJ7yKBL2ZMMHWcfUTaTyXocjOlxjYT7YOdUjtkLKx5gCssl/oo+GJieUCx4FTQlP98izX7RAwS103EZcu4+YFFM83z6lNp4kxh0BZTK4f7M/cZaCWvcaNxnqAA1/31CLnNVaRd/f7SFYWPFlFOrPeIK/22nJHfa2JPPCbkuFKMC5dgMwTsvBz2nvrFlT6rkGIy0L0mxOcQWRQDBaWa5T4mxjs/5AXqX3jezScD/HwAZEAAAA=',
   },
   {
     id: 'anissa',
     name: 'Anissa Mat',
     company: 'Hood Snacks',
     quote: 'Fugit placerat tacimates sit eu, esse ubique doming sea ne, omnis noster per ad. Stet tantas indoctum vim cu.',
-    avatar: 'data:image/webp;base64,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',
+    avatar: 'data:image/webp;base64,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',
   },
   {
     id: 'albert',
@@ -34,21 +34,26 @@ export default function Testimonials({
 } = {}) {
   const headingId = useId();
   const [position, setPosition] = useState(0);
+  const resolvedItems = (items?.length ? items : examples).map((item, index) => ({
+    ...item,
+    id: item.id || `testimonial-${index + 1}`,
+    avatar: item.avatar || examples[index % examples.length]?.avatar || '',
+  }));
 
-  if (items.length === 0) return null;
+  if (resolvedItems.length === 0) return null;
 
-  const active = (position + Math.min(1, items.length - 1)) % items.length;
-  const atOffset = (offset) => items[(active + offset + items.length) % items.length];
-  const visible = items.length === 1
-    ? [{ item: items[0], placement: styles.center }]
+  const active = (position + Math.min(1, resolvedItems.length - 1)) % resolvedItems.length;
+  const atOffset = (offset) => resolvedItems[(active + offset + resolvedItems.length) % resolvedItems.length];
+  const visible = resolvedItems.length === 1
+    ? [{ item: resolvedItems[0], placement: styles.center }]
     : [
         { item: atOffset(-1), placement: styles.left },
         { item: atOffset(0), placement: styles.center },
-        ...(items.length > 2 ? [{ item: atOffset(1), placement: styles.right }] : []),
+        ...(resolvedItems.length > 2 ? [{ item: atOffset(1), placement: styles.right }] : []),
       ];
 
   const go = (dir) => {
-    setPosition((current) => (current + dir + items.length) % items.length);
+    setPosition((current) => (current + dir + resolvedItems.length) % resolvedItems.length);
   };
 
   return (
@@ -69,20 +74,20 @@ export default function Testimonials({
           </article>
         ))}
       </div>
-      {items.length > 1 && (
+      {resolvedItems.length > 1 && (
         <div className={styles.nav} role="group" aria-label="Choose a testimonial">
           <button type="button" className={styles.arrow} aria-label="Previous testimonial" onClick={() => go(-1)}>
             <HiChevronLeft />
           </button>
           <div className={styles.dots}>
-            {items.map((_, index) => {
-              const item = items[(index + 1) % items.length];
+            {resolvedItems.map((_, index) => {
+              const item = resolvedItems[(index + 1) % resolvedItems.length];
               return (
                 <button
                   key={item.id}
                   type="button"
                   aria-label={`Show testimonial by ${item.name}`}
-                  aria-pressed={index === position % items.length}
+                  aria-pressed={index === position % resolvedItems.length}
                   onClick={() => setPosition(index)}
                 />
               );

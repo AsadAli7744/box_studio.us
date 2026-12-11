@@ -24,9 +24,8 @@ export default async function robots() {
     };
   }
 
-  // Prefer clean category landings (/cosmetic-boxes) over catalog filter URLs.
-  // Keep /custom-boxes itself crawlable; block query-string industry/search filters.
-  const disallow = ['/admin', '/api/', '/custom-boxes?*'];
+  // Prefer clean industry and category landings over admin/API routes.
+  const disallow = ['/admin', '/api/'];
 
   return {
     rules: [

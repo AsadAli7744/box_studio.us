@@ -62,8 +62,8 @@ export function getUse(slug) {
 export const industries = [
   {
     id: 'all',
-    name: 'All Custom Boxes',
-    href: '/custom-boxes',
+    name: 'Shop By Industry',
+    href: '/industries',
     icon: 'parcel',
     intro: 'Every box is named for the product it holds. Open one to see that product in the box.',
   },

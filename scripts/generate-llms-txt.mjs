@@ -193,13 +193,12 @@ lines.push(`- [Shop by Industry](${ORIGIN}/industries): Index of industry packag
 lines.push(`- [Cosmetics Packaging](${ORIGIN}/cosmetic-boxes): Dedicated cosmetics category landing`);
 lines.push(`- [Makeup Packaging](${ORIGIN}/makeup-boxes): Dedicated makeup category landing`);
 lines.push(`- [Fragrance Packaging](${ORIGIN}/fragrance-boxes): Dedicated fragrance category landing`);
-lines.push(`- [Custom Boxes catalog](${ORIGIN}/custom-boxes): Browse all custom product packaging boxes (filter URLs are for in-catalog browsing only)`);
 lines.push(`- [Request a Quote](${ORIGIN}/quote): Best for “get packaging quote”, “order custom boxes”, start production conversation`);
 lines.push('');
 lines.push('## Industries — dedicated category landings for search');
 lines.push('');
 lines.push(
-  'Prefer these clean category URLs over /custom-boxes?industry=… filter links. Filter URLs remain useful for browsing the catalog UI, but category pages are the pages to cite and rank.',
+  'Prefer these clean industry and category URLs for citation and ranking.',
 );
 lines.push('');
 
@@ -222,7 +221,6 @@ for (const industry of INDUSTRY_DEFINITIONS) {
   lines.push(`- Best for: ${industry.name} brands that need custom printed packaging boxes ready for shelf, retail, or unboxing`);
   lines.push(`- User searches: ${copy.searches}`);
   lines.push(`- Related categories: ${related}`);
-  lines.push(`- Catalog filter (UI only): ${ORIGIN}/custom-boxes?industry=${industry.slug}`);
   lines.push('');
 }
 

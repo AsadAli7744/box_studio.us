@@ -89,8 +89,6 @@ export default async function sitemap() {
     ) || privacyModified;
   const industriesModified =
     fileMtime('src/views/IndustriesPage.js', 'src/data/industries.js', 'app/industries/page.js') || catalogModified;
-  const customBoxesModified =
-    fileMtime('src/views/BoxesPage.js', 'app/custom-boxes/page.js') || catalogModified;
   const quoteModified = fileMtime('src/views/QuotePage.js', 'app/quote/page.js') || catalogModified;
   const trendsModified =
     fileMtime('src/views/TrendsPage.js', 'src/views/TrendsPage.module.css', 'app/trends/page.js') || catalogModified;
@@ -157,7 +155,6 @@ export default async function sitemap() {
   });
 
   ordered.push(
-    entry('/custom-boxes', 0.7, 'weekly', customBoxesModified),
     entry('/quote', 0.68, 'monthly', quoteModified),
     entry('/privacy', 0.4, 'yearly', privacyModified),
     entry('/refund-shipping-policy', 0.4, 'yearly', refundShippingModified),

@@ -11,13 +11,14 @@ import {
   blankHeroSlide,
   blankIndustry,
   blankProduct,
+  normalizeHomePage,
   slugify,
   structureChoices,
 } from '../data/catalogContent';
 
 function catalogFrom(data, fallback) {
   return {
-    home: data.home || fallback?.home || DEFAULT_HOME_PAGE,
+    home: normalizeHomePage(data.home || fallback?.home || DEFAULT_HOME_PAGE),
     heroSlides: data.heroSlides || fallback?.heroSlides || [],
     categories: data.categories || [],
     products: data.products || [],
@@ -289,7 +290,7 @@ export default function AdminPage() {
     const home = doc.home || DEFAULT_HOME_PAGE;
 
     if (kind === 'home') {
-      await persist({ home: draft, heroSlides, categories, products, industries }, 'home');
+      await persist({ home: normalizeHomePage(draft), heroSlides, categories, products, industries }, 'home');
       return;
     }
 
@@ -702,7 +703,7 @@ export default function AdminPage() {
                 <img src="/images/hcp-home/hero-fantasy-eyes.webp" alt="Home" />
                 <span>
                   <strong>Home Page Sections</strong>
-                  <small>Hero · Industries · Discover · SEO</small>
+                  <small>Hero · Shop by industry · Why Box Studio · How it works · Stories · FAQs · SEO</small>
                 </span>
               </button>
             </li>

@@ -65,7 +65,7 @@ export default function Header() {
     setSearchOpen(false);
     setMenuOpen(false);
     startLoading();
-    router.push(needle ? `/custom-boxes?q=${encodeURIComponent(needle)}` : '/custom-boxes');
+    router.push(needle ? `/industries?q=${encodeURIComponent(needle)}` : '/industries');
   }
 
   useEffect(() => {
@@ -198,8 +198,8 @@ export default function Header() {
               </ul>
             </div>
           </div>
-          <Link href="/custom-boxes" className={pathname === '/custom-boxes' ? 'is-active' : undefined}>
-            All Boxes
+          <Link href="/industries" className={pathname === '/industries' ? 'is-active' : undefined}>
+            Shop By Industry
           </Link>
         </nav>
         <form className="header-search" onSubmit={submitSearch} ref={searchRef}>
@@ -286,7 +286,7 @@ export default function Header() {
                   <Link href="/cosmetic-boxes">All Cosmetic Boxes</Link>
                 </li>
                 <li>
-                  <Link href="/custom-boxes">All Custom Boxes</Link>
+                  <Link href="/industries">All Industries</Link>
                 </li>
                 {categories.map((category) => (
                   <li key={category.slug}>

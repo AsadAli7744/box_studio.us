@@ -129,7 +129,9 @@ function IndustryPairs({ industries, section }) {
     >
       <div className={styles.industryPairsInner}>
         <header className={styles.industryPairsHeader}>
-          <p className={styles.industryPairsEyebrow}>Shop by industry</p>
+          <p className={styles.industryPairsEyebrow}>
+            {section?.eyebrow || 'Shop by industry'}
+          </p>
           <h2 id="industry-pairs-heading">
             {section?.heading || 'Browse packaging by industry'}
           </h2>
@@ -198,10 +200,17 @@ export default function HcpHomePage() {
       <Hero hero={hero} />
       {/* <TrustedByBar /> */}
       <IndustryPairs industries={industries} section={homeData.industriesSection} />
-      <HomeFeatures />
+      <HomeFeatures config={homeData.featuresSection} />
       {/* <BoxByStyle /> */}
-      <HowItWorksAdvanced />
-      <Testimonials />
+      <HowItWorksAdvanced config={homeData.howItWorksSection} />
+      <Testimonials
+        heading={homeData.testimonialsSection?.heading || 'What our customers say'}
+        items={
+          Array.isArray(homeData.testimonialsSection?.items) && homeData.testimonialsSection.items.length
+            ? homeData.testimonialsSection.items
+            : undefined
+        }
+      />
       <HomeBlogs />
       <HomeFaq faqs={homeData.faqs} />
     </div>

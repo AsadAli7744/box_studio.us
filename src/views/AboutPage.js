@@ -204,7 +204,7 @@ export default function AboutPage() {
               Brands choose a structure, confirm dimensions and materials, then
               request a quote for production. Minimum order quantity is 1,000 pcs.
             </p>
-            <TextLink href="/custom-boxes">Browse custom boxes</TextLink>
+            <TextLink href="/industries">Browse by industry</TextLink>
           </div>
           <div className={styles.featureMedia}>
             <img

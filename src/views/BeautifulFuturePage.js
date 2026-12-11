@@ -119,7 +119,7 @@ export default function BeautifulFuturePage() {
               then confirms materials and finishing that hold up through warehouse movement and shelf
               rotation.
             </p>
-            <TextLink href="/custom-boxes">Browse packaging boxes</TextLink>
+            <TextLink href="/industries">Browse by industry</TextLink>
           </div>
           <div className={styles.featureMedia}>
             <img
