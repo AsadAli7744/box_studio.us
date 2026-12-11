@@ -36,6 +36,10 @@ function Field({ label, children }) {
   );
 }
 
+function stopCardNav(event) {
+  event.stopPropagation();
+}
+
 function EditableImage({
   src,
   alt = '',
@@ -49,14 +53,23 @@ function EditableImage({
   const hasImage = Boolean(src);
 
   return (
-    <div className={`${styles.imageEdit} ${!hasImage ? styles.imageEditEmpty : ''} ${className}`.trim()}>
+    <div
+      className={`${styles.imageEdit} ${!hasImage ? styles.imageEditEmpty : ''} ${className}`.trim()}
+      data-cms-image-edit="true"
+      onClick={stopCardNav}
+      onMouseDown={stopCardNav}
+      onPointerDown={stopCardNav}
+    >
       {hasImage ? <img src={src} alt={alt} /> : <span className={styles.imageEditPlaceholder}>{emptyLabel}</span>}
       <div className={styles.imageEditActions}>
         <button
           type="button"
           className={styles.imageEditBtn}
           disabled={busy}
-          onClick={() => inputRef.current?.click()}
+          onClick={(event) => {
+            stopCardNav(event);
+            inputRef.current?.click();
+          }}
         >
           {busy ? 'Uploading…' : hasImage ? 'Change' : 'Upload'}
         </button>
@@ -65,7 +78,10 @@ function EditableImage({
             type="button"
             className={`${styles.imageEditBtn} ${styles.imageEditDanger}`}
             disabled={busy}
-            onClick={onRemove}
+            onClick={(event) => {
+              stopCardNav(event);
+              onRemove();
+            }}
           >
             Remove
           </button>
@@ -76,6 +92,7 @@ function EditableImage({
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif"
         hidden
+        onClick={stopCardNav}
         onChange={async (event) => {
           const file = event.target.files?.[0];
           event.target.value = '';
@@ -720,11 +737,24 @@ export default function IndustriesCmsEditor() {
                           role="button"
                           tabIndex={0}
                           onClick={(event) => {
-                            if (event.target.closest('button, [contenteditable="true"]')) return;
+                            const target = event.target instanceof Element
+                              ? event.target
+                              : event.target?.parentElement;
+                            if (
+                              target?.closest?.(
+                                'button, input, textarea, [contenteditable="true"], [data-cms-image-edit="true"]',
+                              )
+                            ) {
+                              return;
+                            }
                             setSelected(index);
                           }}
                           onKeyDown={(event) => {
-                            if (event.key === 'Enter') setSelected(index);
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              if (event.target !== event.currentTarget) return;
+                              event.preventDefault();
+                              setSelected(index);
+                            }
                           }}
                         >
                           <div className={industriesPageStyles.cardLink}>
@@ -748,7 +778,14 @@ export default function IndustriesCmsEditor() {
                                 placeholder="Industry title"
                                 onChange={(title) => patchIndustry(index, { title })}
                               />
-                              <button type="button" className={styles.editDetailBtn} onClick={() => setSelected(index)}>
+                              <button
+                                type="button"
+                                className={styles.editDetailBtn}
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  setSelected(index);
+                                }}
+                              >
                                 Edit details →
                               </button>
                             </div>
