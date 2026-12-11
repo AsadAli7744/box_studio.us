@@ -1,6 +1,9 @@
 import fs from 'fs';
 import { unstable_cache } from 'next/cache';
 import { catalogFilePath, readCatalog } from './catalogFile';
+import { dbConfigured } from './db';
+import { getHomeContent } from './homeCms';
+import { getIndustriesContent } from './industriesCms';
 
 export const PUBLIC_CATALOG_TAG = 'public-catalog';
 
@@ -22,7 +25,45 @@ const readCachedCatalog = unstable_cache(
   { tags: [PUBLIC_CATALOG_TAG] },
 );
 
-export async function getPublicCatalog() {
+async function readBaseCatalog() {
   if (process.env.NODE_ENV === 'development') return readCatalog();
   return readCachedCatalog(catalogRevision());
+}
+
+/** Public catalog with CMS overlays from Postgres when configured. */
+export async function getPublicCatalog() {
+  const catalog = await readBaseCatalog();
+  if (!dbConfigured()) return catalog;
+
+  let next = catalog;
+
+  try {
+    const home = await getHomeContent();
+    if (home?.content) {
+      next = {
+        ...next,
+        home: home.content,
+      };
+    }
+  } catch {
+    // Fall back to catalog.json home if DB is unreachable.
+  }
+
+  try {
+    const industries = await getIndustriesContent();
+    if (industries?.content) {
+      next = {
+        ...next,
+        industries: industries.content.items || next.industries,
+        home: {
+          ...next.home,
+          industriesPage: industries.content.page || next.home?.industriesPage,
+        },
+      };
+    }
+  } catch {
+    // Fall back to catalog.json industries if DB is unreachable.
+  }
+
+  return next;
 }

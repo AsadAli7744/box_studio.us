@@ -45,6 +45,14 @@ const STEPS = [
   },
 ];
 
+function pickTag(value, fallback) {
+  return ['h1', 'h2', 'h3', 'h4', 'p'].includes(value) ? value : fallback;
+}
+
+function fontSizeStyle(size) {
+  return { fontSize: size ? `${size}px` : undefined };
+}
+
 export default function HowItWorksAdvanced({ config } = {}) {
   const sectionRef = useRef(null);
   const [active, setActive] = useState(0);
@@ -56,12 +64,19 @@ export default function HowItWorksAdvanced({ config } = {}) {
     'Watch each stage light up — from quote to proof to delivery — so the process stays clear before production starts.';
   const ctaLabel = config?.ctaLabel || 'Start with a quote';
   const ctaHref = config?.ctaHref || '/quote';
+  const EyebrowTag = pickTag(config?.eyebrowTag, 'p');
+  const HeadingTag = pickTag(config?.headingTag, 'h2');
+  const LeadTag = pickTag(config?.leadTag, 'p');
   const steps =
     Array.isArray(config?.steps) && config.steps.length
       ? config.steps.map((item, index) => ({
           icon: STEPS[index % STEPS.length].icon,
           title: item.title,
           text: item.text,
+          titleTag: pickTag(item.titleTag, 'h3'),
+          textTag: pickTag(item.textTag, 'p'),
+          titleFontSize: item.titleFontSize,
+          textFontSize: item.textFontSize,
         }))
       : STEPS;
 
@@ -102,9 +117,15 @@ export default function HowItWorksAdvanced({ config } = {}) {
 
       <div className={styles.inner}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>{eyebrow}</p>
-          <h2 id="how-it-works-advanced-heading">{heading}</h2>
-          <p className={styles.lead}>{lead}</p>
+          <EyebrowTag className={styles.eyebrow} style={fontSizeStyle(config?.eyebrowFontSize)}>
+            {eyebrow}
+          </EyebrowTag>
+          <HeadingTag id="how-it-works-advanced-heading" style={fontSizeStyle(config?.headingFontSize)}>
+            {heading}
+          </HeadingTag>
+          <LeadTag className={styles.lead} style={fontSizeStyle(config?.leadFontSize)}>
+            {lead}
+          </LeadTag>
         </header>
 
         <div className={styles.stage}>
@@ -116,9 +137,11 @@ export default function HowItWorksAdvanced({ config } = {}) {
           </div>
 
           <ol className={styles.steps}>
-            {steps.map(({ icon: Icon, title, text }, index) => {
+            {steps.map(({ icon: Icon, title, text, titleTag, textTag, titleFontSize, textFontSize }, index) => {
               const isActive = index === active;
               const isDone = index < active;
+              const StepTitle = titleTag || 'h3';
+              const StepText = textTag || 'p';
               return (
                 <li
                   key={title}
@@ -148,8 +171,8 @@ export default function HowItWorksAdvanced({ config } = {}) {
                   </button>
 
                   <div className={styles.copy}>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
+                    <StepTitle style={fontSizeStyle(titleFontSize)}>{title}</StepTitle>
+                    <StepText style={fontSizeStyle(textFontSize)}>{text}</StepText>
                   </div>
                 </li>
               );
@@ -162,7 +185,7 @@ export default function HowItWorksAdvanced({ config } = {}) {
           <strong>{steps[active]?.title}</strong>
           <p>{steps[active]?.text}</p>
           <Link href={ctaHref} className={styles.cta}>
-            {ctaLabel}
+            <span style={fontSizeStyle(config?.ctaLabelFontSize)}>{ctaLabel}</span>
           </Link>
         </div>
       </div>

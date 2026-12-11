@@ -25,7 +25,7 @@ export function buildQuoteSummary(draft, product) {
     'This summary was prepared on your device. It has not been submitted.',
     '',
     line('Box', draft.customDesign ? 'Own box design' : chosen?.name || '—'),
-    line('Category', draft.customDesign ? 'Custom structure' : chosen?.categoryLabel || '—'),
+    line('Industry', draft.customDesign ? 'Custom structure' : chosen?.industryLabel || '—'),
     line('Dimensions', dimensions),
     line('Quantity', quantity),
     line('Material', material?.name || '—'),

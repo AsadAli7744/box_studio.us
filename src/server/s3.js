@@ -102,3 +102,37 @@ export async function signedS3Url(key, expiresIn = 60 * 15) {
     { expiresIn },
   );
 }
+
+export function s3CmsPrefix() {
+  const prefix = String(process.env.AWS_S3_CMS_PREFIX || 'cms').replace(/^\/+|\/+$/g, '');
+  return prefix || 'cms';
+}
+
+/** Public base URL for objects (CloudFront or public S3 website/base). */
+export function s3PublicBaseUrl() {
+  const configured = String(process.env.AWS_S3_PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+  if (configured) return configured;
+  const bucket = s3Bucket();
+  const region = process.env.AWS_REGION || 'us-east-1';
+  if (!bucket) return '';
+  return `https://${bucket}.s3.${region}.amazonaws.com`;
+}
+
+export function s3PublicObjectUrl(key) {
+  const base = s3PublicBaseUrl();
+  const cleanKey = String(key || '').replace(/^\/+/, '');
+  if (!base || !cleanKey) return '';
+  return `${base}/${cleanKey}`;
+}
+
+export async function putCmsImage({ body, contentType, extension }) {
+  const stamp = Date.now().toString(36);
+  const rand = Math.random().toString(36).slice(2, 8);
+  const key = `${s3CmsPrefix()}/home/${stamp}-${rand}.${extension}`;
+  await putS3Object({ key, body, contentType });
+  const src = s3PublicObjectUrl(key);
+  if (!src) {
+    throw new Error('Set AWS_S3_PUBLIC_BASE_URL (or bucket + region) so CMS images have a public URL.');
+  }
+  return { key, src };
+}

@@ -2,6 +2,8 @@ import HomePage from '../src/views/HomePage';
 import { getPublicCatalog } from '../src/server/publicCatalog';
 import { absoluteSeoUrl, buildPageMetadata } from '../src/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
   const catalog = await getPublicCatalog();
   const seo = catalog?.home?.seo || {};

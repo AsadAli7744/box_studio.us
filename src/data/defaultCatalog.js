@@ -1,28 +1,19 @@
 import { DEFAULT_HERO_SLIDES, DEFAULT_HOME_PAGE } from './catalogContent';
-import { offerings, shopCategories } from './offerings';
-import { industries } from './uses';
+import { getDefaultIndustryRecords, industrySlugFromCategory } from './industries';
+import { offerings } from './offerings';
 
 export function buildDefaultCatalog() {
+  const industries = getDefaultIndustryRecords();
+  const fallbackIndustry = industries[0]?.slug || '';
+
   return {
     home: { ...DEFAULT_HOME_PAGE },
     heroSlides: DEFAULT_HERO_SLIDES.map((slide) => ({ ...slide })),
-    categories: shopCategories.map((category) => {
-      const industry = industries.find((item) => item.id === category.slug);
-      return {
-        slug: category.slug,
-        name: category.name,
-        image: category.image,
-        alt: category.alt,
-        short: category.short,
-        intro: category.intro,
-        line: industry?.line || category.short,
-        faqs: [],
-      };
-    }),
+    industries,
     products: offerings.map((product) => ({
       slug: product.slug,
       name: product.name,
-      category: product.category,
+      industry: industrySlugFromCategory(product.industry || product.category) || fallbackIndustry,
       structure: product.structureSlug,
       short: product.short,
       meta: product.meta || '',

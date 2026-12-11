@@ -3,11 +3,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CategoryForm, HeroForm, HomePageForm, IndustryForm, ProductForm } from '../components/admin/Editors';
+import { HeroForm, HomePageForm, IndustryForm, ProductForm } from '../components/admin/Editors';
 import AdminQuotes from '../components/admin/AdminQuotes';
 import {
   DEFAULT_HOME_PAGE,
-  blankCategory,
   blankHeroSlide,
   blankIndustry,
   blankProduct,
@@ -20,7 +19,6 @@ function catalogFrom(data, fallback) {
   return {
     home: normalizeHomePage(data.home || fallback?.home || DEFAULT_HOME_PAGE),
     heroSlides: data.heroSlides || fallback?.heroSlides || [],
-    categories: data.categories || [],
     products: data.products || [],
     industries: data.industries || fallback?.industries || [],
   };
@@ -54,19 +52,17 @@ export default function AdminPage() {
   const router = useRouter();
   const [doc, setDoc] = useState(null);
   const [section, setSection] = useState('catalog');
-  const [kind, setKind] = useState('categories');
+  const [kind, setKind] = useState('industries');
   const [selected, setSelected] = useState(null);
   const [draft, setDraft] = useState(null);
   const [baseline, setBaseline] = useState(null);
   const [query, setQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('');
+  const [industryFilter, setIndustryFilter] = useState('');
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [locked, setLocked] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [categoryToDelete, setCategoryToDelete] = useState(null);
-  const [reassignCategorySlug, setReassignCategorySlug] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [usernameDraft, setUsernameDraft] = useState('');
@@ -172,13 +168,11 @@ export default function AdminPage() {
 
   function startNew() {
     if (!guard()) return;
-    const record = kind === 'categories'
-      ? blankCategory()
-      : kind === 'industries'
-        ? blankIndustry()
+    const record = kind === 'industries'
+      ? blankIndustry()
       : kind === 'hero'
         ? blankHeroSlide()
-        : blankProduct(categoryFilter || doc.categories[0]?.slug, structureChoices()[0]?.slug);
+        : blankProduct(industryFilter || doc.industries[0]?.slug, structureChoices()[0]?.slug);
     setSelected('new');
     setDraft(record);
     setBaseline(record);
@@ -205,11 +199,11 @@ export default function AdminPage() {
     setError('');
   }
 
-  function viewCategoryProducts(categorySlug) {
+  function viewIndustryProducts(industrySlug) {
     if (!guard()) return;
-    const catProducts = doc?.products?.filter((p) => p.category === categorySlug) || [];
+    const catProducts = doc?.products?.filter((p) => p.industry === industrySlug) || [];
     setKind('products');
-    setCategoryFilter(categorySlug);
+    setIndustryFilter(industrySlug);
     setSidebarCollapsed(false);
     setQuery('');
     setStatus('');
@@ -284,13 +278,12 @@ export default function AdminPage() {
     if (!draft) return;
     const previous = selected === 'new' ? null : selected;
     let heroSlides = doc.heroSlides || [];
-    let categories = doc.categories;
     let products = doc.products;
     let industries = doc.industries || [];
     const home = doc.home || DEFAULT_HOME_PAGE;
 
     if (kind === 'home') {
-      await persist({ home: normalizeHomePage(draft), heroSlides, categories, products, industries }, 'home');
+      await persist({ home: normalizeHomePage(draft), heroSlides, products, industries }, 'home');
       return;
     }
 
@@ -306,7 +299,7 @@ export default function AdminPage() {
       heroSlides = previous
         ? heroSlides.map((item) => (item.id === previous ? record : item))
         : [...heroSlides, record];
-      await persist({ home, heroSlides, categories, products, industries }, record.id);
+      await persist({ home, heroSlides, products, industries }, record.id);
       return;
     }
 
@@ -324,10 +317,13 @@ export default function AdminPage() {
         setError('Add a public URL before saving.');
         return;
       }
+      if (previous && previous !== record.slug) {
+        products = products.map((item) => (item.industry === previous ? { ...item, industry: record.slug } : item));
+      }
       industries = previous
         ? industries.map((item) => (item.slug === previous ? record : item))
         : [...industries, record];
-      await persist({ home, heroSlides, categories, products, industries }, record.slug);
+      await persist({ home, heroSlides, products, industries }, record.slug);
       return;
     }
 
@@ -336,18 +332,7 @@ export default function AdminPage() {
       setError('Add a name before saving.');
       return;
     }
-    if (kind === 'categories') {
-      if (previous && previous !== record.slug) {
-        products = products.map((item) => (item.category === previous ? { ...item, category: record.slug } : item));
-        industries = industries.map((item) => ({
-          ...item,
-          categorySlugs: (item.categorySlugs || []).map((slug) => (slug === previous ? record.slug : slug)),
-        }));
-      }
-      categories = previous
-        ? categories.map((item) => (item.slug === previous ? record : item))
-        : [...categories, record];
-    } else {
+    {
       let record = { ...draft, slug: slugify(draft.slug || draft.name) };
       if (!record.slug) {
         setError('Add a name before saving.');
@@ -405,7 +390,7 @@ export default function AdminPage() {
         return item;
       });
     }
-    await persist({ home, heroSlides, categories, products, industries }, record.slug);
+    await persist({ home, heroSlides, products, industries }, record.slug);
   }
 
   async function remove() {
@@ -414,19 +399,6 @@ export default function AdminPage() {
       setDraft(null);
       setBaseline(null);
       return;
-    }
-    if (kind === 'categories') {
-      if (doc.categories.length <= 1) {
-        setError('Keep at least one category in the catalog.');
-        return;
-      }
-      const categoryProducts = doc.products.filter((item) => item.category === draft.slug);
-      if (categoryProducts.length > 0) {
-        const otherCategories = doc.categories.filter((c) => c.slug !== draft.slug);
-        setReassignCategorySlug(otherCategories[0]?.slug || '');
-        setCategoryToDelete(draft);
-        return;
-      }
     }
     if (kind === 'hero' && (doc.heroSlides || []).length <= 1) {
       setError('Keep at least one hero slide.');
@@ -438,10 +410,13 @@ export default function AdminPage() {
       setError('Keep at least one industry in the catalog.');
       return;
     }
+    if (kind === 'industries' && doc.products.some((item) => item.industry === draft.slug)) {
+      setError('Move or delete this industry’s products before deleting it.');
+      return;
+    }
     const heroSlides = kind === 'hero'
       ? doc.heroSlides.filter((item) => item.id !== draft.id)
       : doc.heroSlides;
-    const categories = kind === 'categories' ? doc.categories.filter((item) => item.slug !== draft.slug) : doc.categories;
     const products = kind === 'products'
       ? doc.products
         .filter((item) => item.slug !== draft.slug)
@@ -450,46 +425,7 @@ export default function AdminPage() {
     const industries = kind === 'industries'
       ? (doc.industries || []).filter((item) => item.slug !== draft.slug)
       : (doc.industries || []);
-    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides, categories, products, industries }, null);
-  }
-
-  async function executeCategoryDeleteWithReassign() {
-    if (!categoryToDelete || !reassignCategorySlug) return;
-    const targetSlug = reassignCategorySlug;
-    const delSlug = categoryToDelete.slug;
-    const categories = doc.categories.filter((item) => item.slug !== delSlug);
-    const products = doc.products.map((item) => (item.category === delSlug ? { ...item, category: targetSlug } : item));
-    const industries = (doc.industries || []).map((item) => ({
-      ...item,
-      categorySlugs: (item.categorySlugs || []).map((slug) => (slug === delSlug ? targetSlug : slug)),
-    }));
-    setCategoryToDelete(null);
-    setSelected(null);
-    setDraft(null);
-    setBaseline(null);
-    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides: doc.heroSlides, categories, products, industries }, null);
-  }
-
-  async function executeCategoryDeleteWithCascade() {
-    if (!categoryToDelete) return;
-    const delSlug = categoryToDelete.slug;
-    const delProducts = new Set(doc.products.filter((item) => item.category === delSlug).map((p) => p.slug));
-    const categories = doc.categories.filter((item) => item.slug !== delSlug);
-    const products = doc.products
-      .filter((item) => !delProducts.has(item.slug))
-      .map((item) => ({
-        ...item,
-        related: item.related.filter((link) => !delProducts.has(link.slug)),
-      }));
-    const industries = (doc.industries || []).map((item) => ({
-      ...item,
-      categorySlugs: (item.categorySlugs || []).filter((slug) => slug !== delSlug),
-    }));
-    setCategoryToDelete(null);
-    setSelected(null);
-    setDraft(null);
-    setBaseline(null);
-    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides: doc.heroSlides, categories, products, industries }, null);
+    await persist({ home: doc.home || DEFAULT_HOME_PAGE, heroSlides, products, industries }, null);
   }
 
   async function move(slug, direction) {
@@ -503,7 +439,6 @@ export default function AdminPage() {
     const next = {
       home: doc.home || DEFAULT_HOME_PAGE,
       heroSlides: kind === 'hero' ? list : doc.heroSlides,
-      categories: kind === 'categories' ? list : doc.categories,
       products: kind === 'products' ? list : doc.products,
       industries: kind === 'industries' ? list : (doc.industries || []),
     };
@@ -516,11 +451,11 @@ export default function AdminPage() {
   const needle = query.trim().toLowerCase();
   const collection = listFor(doc, kind);
   const items = collection.filter((item) => {
-    if (kind === 'products' && categoryFilter && item.category !== categoryFilter) return false;
+    if (kind === 'products' && industryFilter && item.industry !== industryFilter) return false;
     if (!needle) return true;
     return itemName(kind, item).toLowerCase().includes(needle);
   });
-  const filtering = Boolean(needle || (kind === 'products' && categoryFilter));
+  const filtering = Boolean(needle || (kind === 'products' && industryFilter));
 
   if (locked) {
     return (
@@ -624,14 +559,17 @@ export default function AdminPage() {
           </button>
         </div>
         <div className="admin-tabs" role="tablist" aria-label="Catalog">
+          <a href="/admin/home" className="admin-tab-link" style={{ display: 'inline-flex', alignItems: 'center', padding: '0.45rem 0.75rem', textDecoration: 'none', fontWeight: 600 }}>
+            Home CMS
+          </a>
+          <a href="/admin/industries" className="admin-tab-link" style={{ display: 'inline-flex', alignItems: 'center', padding: '0.45rem 0.75rem', textDecoration: 'none', fontWeight: 600 }}>
+            Industries CMS
+          </a>
           <button type="button" aria-pressed={kind === 'home'} onClick={() => switchKind('home')}>
-            Home Page
+            Home (legacy form)
           </button>
           <button type="button" aria-pressed={kind === 'industries'} onClick={() => switchKind('industries')}>
             Industries {doc ? `(${(doc.industries || []).length})` : ''}
-          </button>
-          <button type="button" aria-pressed={kind === 'categories'} onClick={() => switchKind('categories')}>
-            Categories {doc ? `(${doc.categories.length})` : ''}
           </button>
           <button type="button" aria-pressed={kind === 'products'} onClick={() => switchKind('products')}>
             Products {doc ? `(${doc.products.length})` : ''}
@@ -642,48 +580,54 @@ export default function AdminPage() {
         </div>
         {kind === 'home' ? (
           <div className="admin-card" style={{ padding: '12px 14px', margin: '12px 0 16px' }}>
-            <strong style={{ display: 'block', fontSize: '0.88rem', marginBottom: '4px' }}>Homepage Layout</strong>
-            <p className="admin-note" style={{ margin: 0, fontSize: '0.8rem' }}>
-              Edit hero headings, CTAs, industries page content, discover gallery, and Google SERP snippet.
+            <strong style={{ display: 'block', fontSize: '0.88rem', marginBottom: '4px' }}>Visual Home CMS</strong>
+            <p className="admin-note" style={{ margin: '0 0 0.65rem', fontSize: '0.8rem' }}>
+              Prefer the visual editor: open the live homepage layout, click a section pencil, and Save writes to Postgres instantly.
             </p>
+            <a href="/admin/home" className="btn btn-dark btn-sm">Open Home CMS</a>
           </div>
         ) : (
           <>
+            {kind === 'industries' ? (
+              <div className="admin-card" style={{ padding: '12px 14px', margin: '12px 0 16px' }}>
+                <strong style={{ display: 'block', fontSize: '0.88rem', marginBottom: '4px' }}>Visual Industries CMS</strong>
+                <p className="admin-note" style={{ margin: '0 0 0.65rem', fontSize: '0.8rem' }}>
+                  Edit the industries landing page and each industry in a live visual preview.
+                </p>
+                <a href="/admin/industries" className="btn btn-dark btn-sm">Open Industries CMS</a>
+              </div>
+            ) : null}
             <label className="admin-field">
               <span className="sr-only">Search {kind}</span>
               <input
                 value={query}
                 placeholder={
-                  kind === 'categories'
-                    ? 'Search categories'
-                    : kind === 'industries'
-                      ? 'Search industries'
-                      : kind === 'hero'
-                        ? 'Search slides'
-                        : 'Search products'
+                  kind === 'industries'
+                    ? 'Search industries'
+                    : kind === 'hero'
+                      ? 'Search slides'
+                      : 'Search products'
                 }
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>
             {kind === 'products' && doc ? (
               <label className="admin-field">
-                <span className="sr-only">Filter by category</span>
-                <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
-                  <option value="">All categories</option>
-                  {doc.categories.map((category) => (
-                    <option key={category.slug} value={category.slug}>{category.name}</option>
+                <span className="sr-only">Filter by industry</span>
+                <select value={industryFilter} onChange={(event) => setIndustryFilter(event.target.value)}>
+                  <option value="">All industries</option>
+                  {(doc.industries || []).map((industry) => (
+                    <option key={industry.slug} value={industry.slug}>{industry.name || industry.title}</option>
                   ))}
                 </select>
               </label>
             ) : null}
             <button type="button" className="btn btn-dark" onClick={startNew} disabled={!doc || busy}>
-              {kind === 'categories'
-                ? 'New category'
-                : kind === 'industries'
-                  ? 'New industry'
-                  : kind === 'hero'
-                    ? 'New slide'
-                    : 'New product'}
+              {kind === 'industries'
+                ? 'New industry'
+                : kind === 'hero'
+                  ? 'New slide'
+                  : 'New product'}
             </button>
           </>
         )}
@@ -720,9 +664,9 @@ export default function AdminPage() {
                       <small>
                         {kind === 'hero'
                           ? `Slide ${fullIndex + 1}`
-                          : kind === 'categories'
-                            ? `${doc?.products?.filter((p) => p.category === item.slug).length || 0} products · ${item.faqs.length} ${item.faqs.length === 1 ? 'question' : 'questions'}`
-                            : `${item.faqs.length} ${item.faqs.length === 1 ? 'question' : 'questions'}${kind === 'products' ? ` · ${doc.categories.find((category) => category.slug === item.category)?.name || item.category}` : ''}`}
+                          : kind === 'industries'
+                            ? `${doc?.products?.filter((p) => p.industry === item.slug).length || 0} products · ${(item.faqs || []).length} ${(item.faqs || []).length === 1 ? 'question' : 'questions'}`
+                            : `${(item.faqs || []).length} ${(item.faqs || []).length === 1 ? 'question' : 'questions'} · ${(doc.industries || []).find((industry) => industry.slug === item.industry)?.name || item.industry || 'No industry'}`}
                       </small>
                       {kind === 'products' && item.showOnHome ? (
                         <span className="admin-badge admin-badge-home">On Home</span>
@@ -767,10 +711,10 @@ export default function AdminPage() {
                 ) : null}
                 <div>
                   <div className="admin-editor-eyebrow-line">
-                    <p className="eyebrow">{kind === 'home' ? 'Home Page' : kind === 'categories' ? 'Category' : kind === 'hero' ? 'Hero slide' : 'Product'}</p>
-                    {kind === 'products' && draft.category && (
+                    <p className="eyebrow">{kind === 'home' ? 'Home Page' : kind === 'industries' ? 'Industry' : kind === 'hero' ? 'Hero slide' : 'Product'}</p>
+                    {kind === 'products' && draft.industry && (
                       <span className="admin-cat-pill">
-                        {doc.categories.find((c) => c.slug === draft.category)?.name || draft.category}
+                        {(doc.industries || []).find((c) => c.slug === draft.industry)?.name || draft.industry}
                       </span>
                     )}
                     {dirty ? (
@@ -784,25 +728,23 @@ export default function AdminPage() {
                       ? 'Homepage Content & Sections'
                       : (itemName(kind, draft) === 'Untitled slide' && !draft.title
                         ? 'New slide'
-                        : itemName(kind, draft) || (kind === 'categories'
-                          ? 'New category'
-                          : kind === 'industries'
-                            ? 'New industry'
-                            : 'New product'))}
+                        : itemName(kind, draft) || (kind === 'industries'
+                          ? 'New industry'
+                          : 'New product'))}
                   </h2>
                 </div>
               </div>
               <div className="admin-editor-actions">
                 {kind === 'home' ? (
                   <Link href="/" target="_blank" className="btn btn-ghost">View Live Home</Link>
-                ) : kind === 'categories' && selected !== 'new' && draft.slug ? (
+                ) : kind === 'industries' && selected !== 'new' && draft.slug ? (
                   <button
                     type="button"
                     className="btn btn-dark"
-                    onClick={() => viewCategoryProducts(draft.slug)}
+                    onClick={() => viewIndustryProducts(draft.slug)}
                     title={`View products in ${draft.name}`}
                   >
-                    Current Category’s Products ({doc?.products?.filter((p) => p.category === draft.slug).length || 0}) →
+                    Current Industry’s Products ({doc?.products?.filter((p) => p.industry === draft.slug).length || 0}) →
                   </button>
                 ) : null}
                 {kind === 'hero' && selected !== 'new' ? (
@@ -841,25 +783,6 @@ export default function AdminPage() {
             ) : kind === 'industries' ? (
               <IndustryForm
                 draft={draft}
-                categories={doc.categories}
-                onChange={(next) => {
-                  setDraft(next);
-                  setStatus('');
-                }}
-                upload={async (file) => {
-                  try {
-                    return await upload(file);
-                  } catch (uploadError) {
-                    setError(uploadError.message);
-                    throw uploadError;
-                  }
-                }}
-              />
-            ) : kind === 'categories' ? (
-              <CategoryForm
-                draft={draft}
-                productsCount={doc?.products?.filter((p) => p.category === draft.slug).length || 0}
-                onShowProducts={(slug) => viewCategoryProducts(slug)}
                 onChange={(next) => {
                   setDraft(next);
                   setStatus('');
@@ -892,7 +815,7 @@ export default function AdminPage() {
             ) : (
               <ProductForm
                 draft={draft}
-                categories={doc.categories}
+                industries={doc.industries || []}
                 products={doc.products}
                 onChange={(next) => {
                   setDraft(next);
@@ -927,79 +850,22 @@ export default function AdminPage() {
               </button>
             ) : null}
             <h2>
-              {kind === 'categories'
-                ? 'Categories'
-                : kind === 'industries'
-                  ? 'Industries'
-                  : kind === 'hero'
-                    ? 'Hero'
-                    : 'Products'}
+              {kind === 'industries'
+                ? 'Industries'
+                : kind === 'hero'
+                  ? 'Hero'
+                  : 'Products'}
             </h2>
             <p>
               {kind === 'hero'
                 ? 'Edit the homepage hero slides: title, text, image, and buttons. Save & Publish stores the slides in the catalog, then refreshes the homepage.'
                 : kind === 'industries'
                   ? 'Edit industry URLs, hero colors, images, summary copy, and FAQs. Save & Publish writes them into the catalog and refreshes industry pages.'
-                  : `Edit the name, text, images, and questions for each ${kind === 'categories' ? 'category' : 'product'}. Save & Publish sends the content to the API, stores text in the catalog and images in file storage, then refreshes the affected cached pages. Other pages stay available.`}
+                  : `Edit the name, text, images, and questions for each product. Save & Publish sends the content to the API, stores text in the catalog and images in file storage, then refreshes the affected cached pages. Other pages stay available.`}
             </p>
           </div>
         )}
       </section>
-      {categoryToDelete ? (
-        <div className="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-cat-title">
-          <div className="admin-modal">
-            <h3 id="delete-cat-title">Delete Category “{categoryToDelete.name}”</h3>
-            <p>
-              This category contains{' '}
-              <strong>
-                {doc.products.filter((p) => p.category === categoryToDelete.slug).length} product(s)
-              </strong>
-              . Choose how to handle them:
-            </p>
-            <div className="admin-modal-actions">
-              <label className="admin-field">
-                <span>Move products to another category:</span>
-                <select
-                  value={reassignCategorySlug}
-                  onChange={(event) => setReassignCategorySlug(event.target.value)}
-                >
-                  {doc.categories
-                    .filter((c) => c.slug !== categoryToDelete.slug)
-                    .map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <button
-                type="button"
-                className="btn btn-gold"
-                disabled={busy || !reassignCategorySlug}
-                onClick={executeCategoryDeleteWithReassign}
-              >
-                Move Products & Delete Category
-              </button>
-              <button
-                type="button"
-                className="btn btn-danger"
-                disabled={busy}
-                onClick={executeCategoryDeleteWithCascade}
-              >
-                Delete Category & All Its Products
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost"
-                disabled={busy}
-                onClick={() => setCategoryToDelete(null)}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

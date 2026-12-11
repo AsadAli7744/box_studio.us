@@ -1,13 +1,12 @@
 import { notFound } from 'next/navigation';
 import { getIndustryGroup, getIndustryPathSlugs } from '../../src/data/industries';
 import { getPublicCatalog } from '../../src/server/publicCatalog';
-import { absoluteSeoUrl, buildPageMetadata } from '../../src/lib/seo';
+import { buildPageMetadata } from '../../src/lib/seo';
 import EntryPage from './entry';
 
 export async function generateStaticParams() {
   const catalog = await getPublicCatalog();
   return [
-    ...catalog.categories.map((item) => ({ slug: item.slug })),
     ...catalog.products.map((item) => ({ slug: item.slug })),
     ...getIndustryPathSlugs(catalog.industries).map((slug) => ({ slug })),
   ];
@@ -26,17 +25,7 @@ export async function generateMetadata({ params }) {
     });
   }
 
-  const category = catalog.categories.find((item) => item.slug === slug);
-  if (category) {
-    return buildPageMetadata({
-      title: category.metaTitle || `${category.name} | Custom Packaging | Box Studio`,
-      description: category.metaDescription || category.intro || category.short || category.name,
-      path: `/${category.slug}`,
-      image: category.image,
-    });
-  }
-
-  const industry = getIndustryGroup(slug, catalog.categories, catalog.industries);
+  const industry = getIndustryGroup(slug, catalog.industries);
   if (industry) {
     return buildPageMetadata({
       title: industry.metaTitle || `${industry.title} | Box Studio`,
@@ -62,8 +51,7 @@ export default async function Page({ params }) {
   const catalog = await getPublicCatalog();
   const known =
     catalog.products.some((item) => item.slug === slug) ||
-    catalog.categories.some((item) => item.slug === slug) ||
-    Boolean(getIndustryGroup(slug, catalog.categories, catalog.industries));
+    Boolean(getIndustryGroup(slug, catalog.industries));
   if (!known) notFound();
   return <EntryPage />;
 }

@@ -15,7 +15,7 @@ import { selectionFromProduct, withPreservedContact } from '../utils/quoteDraft'
 
 export default function QuotePage({ initialProductSlug = '' }) {
   const { quote, updateQuote, addFiles, removeFile } = useRequest();
-  const { categories, getProduct } = useCatalog();
+  const { industries, getProduct } = useCatalog();
   const { withLoading } = useLoading();
   const [errors, setErrors] = useState({});
   const [fileErrors, setFileErrors] = useState([]);
@@ -50,7 +50,7 @@ export default function QuotePage({ initialProductSlug = '' }) {
       if (current.productSlug === productSlug) return current;
       return withPreservedContact(current, selectionFromProduct(next));
     });
-    setProductType(next.category || next.categoryLabel || '');
+    setProductType(next.industry || next.industryLabel || '');
   }, [productSlug, updateQuote, getProduct]);
 
   function setField(key, value) {
@@ -83,15 +83,15 @@ export default function QuotePage({ initialProductSlug = '' }) {
     else if (!Number.isInteger(quantityNumber) || quantityNumber < 1000) {
       next.quantity = 'Minimum order quantity is 1,000 pcs.';
     }
-    const typeValue = productType || product?.category || '';
+    const typeValue = productType || product?.industry || '';
     if (!typeValue && !product?.name) next.productType = 'Select a product type.';
     setErrors(next);
     setSubmitError('');
     if (Object.keys(next).length || fileErrors.length) return;
 
     const typeLabel =
-      categories.find((item) => item.slug === typeValue)?.name ||
-      product?.categoryLabel ||
+      industries.find((item) => item.slug === typeValue)?.name ||
+      product?.industryLabel ||
       product?.name ||
       typeValue;
     const notesWithBrief = [
@@ -236,7 +236,7 @@ export default function QuotePage({ initialProductSlug = '' }) {
               Product type *
               <select
                 name="productType"
-                value={productType || product?.category || ''}
+                value={productType || product?.industry || ''}
                 onChange={(event) => {
                   setProductType(event.target.value);
                   setSummary('');
@@ -244,7 +244,7 @@ export default function QuotePage({ initialProductSlug = '' }) {
                 }}
               >
                 <option value="">Select product type</option>
-                {categories.map((item) => (
+                {industries.map((item) => (
                   <option key={item.slug} value={item.slug}>
                     {item.name}
                   </option>

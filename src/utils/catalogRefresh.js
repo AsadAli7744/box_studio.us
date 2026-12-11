@@ -3,18 +3,19 @@ function listingProduct(item) {
   return JSON.stringify({
     slug: item.slug,
     name: item.name,
-    category: item.category,
+    industry: item.industry,
     image: item.images?.[0]?.src || '',
   });
 }
 
-function listingCategory(item) {
+function listingIndustry(item) {
   if (!item) return null;
   return JSON.stringify({
     slug: item.slug,
     name: item.name,
+    pathSlug: item.pathSlug,
     image: item.image,
-    line: item.line || '',
+    heroBg: item.heroBg || '',
   });
 }
 
@@ -26,26 +27,41 @@ function orderOf(list) {
   return (list || []).map((item) => item.slug).join('|');
 }
 
+function industryPath(industry, fallbackSlug) {
+  return industry?.pathSlug || industry?.slug || fallbackSlug || '';
+}
+
 export function catalogChanges(previous, next) {
-  const prevCategories = bySlug(previous?.categories);
-  const nextCategories = bySlug(next?.categories);
+  const prevIndustries = bySlug(previous?.industries);
+  const nextIndustries = bySlug(next?.industries);
   const prevProducts = bySlug(previous?.products);
   const nextProducts = bySlug(next?.products);
-  const categories = new Set();
+  // Public paths (industry pathSlug values) whose pages need a refresh.
+  const industries = new Set();
   const products = new Set();
-  let listingChanged = orderOf(previous?.categories) !== orderOf(next?.categories)
+  let listingChanged = orderOf(previous?.industries) !== orderOf(next?.industries)
     || orderOf(previous?.products) !== orderOf(next?.products);
 
-  for (const [slug, item] of nextCategories) {
-    const before = prevCategories.get(slug);
+  function addIndustryPath(slug, source) {
+    if (!slug) return;
+    const path = industryPath(source.get(slug), slug);
+    if (path) industries.add(path);
+  }
+
+  for (const [slug, item] of nextIndustries) {
+    const before = prevIndustries.get(slug);
     if (JSON.stringify(before) !== JSON.stringify(item)) {
-      categories.add(slug);
-      if (listingCategory(before) !== listingCategory(item)) listingChanged = true;
+      industries.add(industryPath(item, slug));
+      // A renamed URL also invalidates the old path.
+      if (before && industryPath(before, slug) !== industryPath(item, slug)) {
+        industries.add(industryPath(before, slug));
+      }
+      if (listingIndustry(before) !== listingIndustry(item)) listingChanged = true;
     }
   }
-  for (const slug of prevCategories.keys()) {
-    if (!nextCategories.has(slug)) {
-      categories.add(slug);
+  for (const [slug, item] of prevIndustries) {
+    if (!nextIndustries.has(slug)) {
+      industries.add(industryPath(item, slug));
       listingChanged = true;
     }
   }
@@ -54,14 +70,16 @@ export function catalogChanges(previous, next) {
     const before = prevProducts.get(slug);
     if (JSON.stringify(before) === JSON.stringify(item)) continue;
     products.add(slug);
-    if (item.category) categories.add(item.category);
-    if (before?.category && before.category !== item.category) categories.add(before.category);
+    addIndustryPath(item.industry, nextIndustries);
+    if (before?.industry && before.industry !== item.industry) {
+      addIndustryPath(before.industry, prevIndustries.size ? prevIndustries : nextIndustries);
+    }
     if (listingProduct(before) !== listingProduct(item)) listingChanged = true;
   }
   for (const [slug, item] of prevProducts) {
     if (nextProducts.has(slug)) continue;
     products.add(slug);
-    if (item.category) categories.add(item.category);
+    addIndustryPath(item.industry, prevIndustries.size ? prevIndustries : nextIndustries);
     listingChanged = true;
   }
 
@@ -71,7 +89,7 @@ export function catalogChanges(previous, next) {
 
   return {
     products: [...products],
-    categories: [...categories],
+    industries: [...industries],
     listingChanged,
     homeChanged,
   };
@@ -80,7 +98,7 @@ export function catalogChanges(previous, next) {
 export function pathsToRefresh(changes) {
   const paths = new Set();
   for (const slug of changes.products || []) paths.add(`/${slug}`);
-  for (const slug of changes.categories || []) paths.add(`/${slug}`);
+  for (const pathSlug of changes.industries || []) paths.add(`/${pathSlug}`);
   if (changes.listingChanged) {
     paths.add('/');
     paths.add('/industries');
@@ -99,5 +117,5 @@ export function refreshMessage(paths) {
     return 'Published. The changed pages and their listings were refreshed. Other cached pages stay available.';
   }
   if (productPages === 1) return 'Published. This page was refreshed. Other cached pages stay available.';
-  return 'Published. The product page and its category listing were refreshed. Other cached pages stay available.';
+  return 'Published. The product page and its industry listing were refreshed. Other cached pages stay available.';
 }

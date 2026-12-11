@@ -31,6 +31,8 @@ const examples = [
 export default function Testimonials({
   items = examples,
   heading = 'What our customers say',
+  headingTag = 'h2',
+  headingFontSize,
 } = {}) {
   const headingId = useId();
   const [position, setPosition] = useState(0);
@@ -56,9 +58,17 @@ export default function Testimonials({
     setPosition((current) => (current + dir + resolvedItems.length) % resolvedItems.length);
   };
 
+  const HeadingTag = ['h1', 'h2', 'h3', 'h4', 'p'].includes(headingTag) ? headingTag : 'h2';
+
   return (
     <section className={styles.section} aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.heading}>{heading}</h2>
+      <HeadingTag
+        id={headingId}
+        className={styles.heading}
+        style={{ fontSize: headingFontSize ? `${headingFontSize}px` : undefined }}
+      >
+        {heading}
+      </HeadingTag>
       <div className={styles.cards}>
         {visible.map(({ item, placement }) => (
           <article key={`${item.id}-${placement}`} className={`${styles.card} ${placement}`}>
@@ -66,10 +76,25 @@ export default function Testimonials({
             <span className={styles.surface} aria-hidden="true" />
             <div className={styles.content}>
               <img className={styles.avatar} src={item.avatar} width={98} height={98} alt="" />
-              <h3 className={styles.name}>{item.name}</h3>
-              <p className={styles.company}>{item.company}</p>
+              <h3
+                className={styles.name}
+                style={{ fontSize: item.nameFontSize ? `${item.nameFontSize}px` : undefined }}
+              >
+                {item.name}
+              </h3>
+              <p
+                className={styles.company}
+                style={{ fontSize: item.companyFontSize ? `${item.companyFontSize}px` : undefined }}
+              >
+                {item.company}
+              </p>
               <span className={styles.mark} aria-hidden="true">”</span>
-              <blockquote className={styles.quote}>{item.quote}</blockquote>
+              <blockquote
+                className={styles.quote}
+                style={{ fontSize: item.quoteFontSize ? `${item.quoteFontSize}px` : undefined }}
+              >
+                {item.quote}
+              </blockquote>
             </div>
           </article>
         ))}

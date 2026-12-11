@@ -36,6 +36,20 @@ const DEFAULT_FEATURES = [
   },
 ];
 
+function TextTag({ tag = 'p', children, className, id, fontSize }) {
+  const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
+  const Tag = allowed ? tag : 'p';
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={{ fontSize: fontSize ? `${fontSize}px` : undefined }}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 export default function HomeFeatures({ config } = {}) {
   const eyebrow = config?.eyebrow || 'Why Box Studio';
   const heading = config?.heading || 'Custom packaging that supports the sale';
@@ -48,6 +62,10 @@ export default function HomeFeatures({ config } = {}) {
           icon: FEATURE_ICONS[index % FEATURE_ICONS.length],
           title: item.title,
           text: item.text,
+          titleTag: item.titleTag || 'h3',
+          textTag: item.textTag || 'p',
+          titleFontSize: item.titleFontSize,
+          textFontSize: item.textFontSize,
         }))
       : DEFAULT_FEATURES;
 
@@ -56,13 +74,31 @@ export default function HomeFeatures({ config } = {}) {
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.inner}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>{eyebrow}</p>
-          <h2 id="home-features-heading">{heading}</h2>
-          <p className={styles.lead}>{lead}</p>
+          <TextTag
+            tag={config?.eyebrowTag || 'p'}
+            className={styles.eyebrow}
+            fontSize={config?.eyebrowFontSize}
+          >
+            {eyebrow}
+          </TextTag>
+          <TextTag
+            tag={config?.headingTag || 'h2'}
+            id="home-features-heading"
+            fontSize={config?.headingFontSize}
+          >
+            {heading}
+          </TextTag>
+          <TextTag
+            tag={config?.leadTag || 'p'}
+            className={styles.lead}
+            fontSize={config?.leadFontSize}
+          >
+            {lead}
+          </TextTag>
         </header>
 
         <ul className={styles.grid}>
-          {features.map(({ icon: Icon, title, text }, index) => (
+          {features.map(({ icon: Icon, title, text, titleTag, textTag, titleFontSize, textFontSize }, index) => (
             <li
               key={`${title}-${index}`}
               className={styles.item}
@@ -74,8 +110,8 @@ export default function HomeFeatures({ config } = {}) {
                   <Icon />
                 </span>
               </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
+              <TextTag tag={titleTag || 'h3'} fontSize={titleFontSize}>{title}</TextTag>
+              <TextTag tag={textTag || 'p'} fontSize={textFontSize}>{text}</TextTag>
             </li>
           ))}
         </ul>

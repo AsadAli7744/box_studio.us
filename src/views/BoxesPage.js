@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Accordion from '../components/Accordion';
 import CtaArrow from '../components/CtaArrow';
 import HomeFaq from '../components/HomeFaq';
 import ProductCard from '../components/ProductCard';
@@ -24,46 +23,29 @@ const INDUSTRY_DESCRIPTION_DUMMY_PARAS = [
 ];
 
 export default function BoxesPage({
-  categorySlug,
   initialQuery = '',
   initialIndustry = '',
 }) {
   const loadMoreRef = useRef(null);
   const [visibleCount, setVisibleCount] = useState(PRODUCT_BATCH_SIZE);
-  const { categories, products, industries: industryDefs, getCategory } = useCatalog();
+  const { products, industries: industryDefs } = useCatalog();
   const query = String(initialQuery || '').trim();
   const needle = query.toLowerCase();
   const industrySlug = String(initialIndustry || '').trim().toLowerCase();
-  const industry = categorySlug ? null : getIndustryGroup(industrySlug, categories, industryDefs);
-  const category = categorySlug ? getCategory(categorySlug) : null;
-  const pool = category
-    ? products.filter(
-        (item) =>
-          item.category === category.slug ||
-          (Array.isArray(item.categories) && item.categories.includes(category.slug))
-      )
-    : industry
-      ? products.filter((item) => {
-          const productCategories = Array.isArray(item.categories) && item.categories.length
-            ? item.categories
-            : [item.category];
-          return productCategories.some((slug) => industry.categorySlugs.includes(slug));
-        })
-      : products;
+  const industry = getIndustryGroup(industrySlug, industryDefs);
+  const pool = industry
+    ? products.filter((item) => item.industry === industry.slug)
+    : products;
   const results = needle
-    ? pool.filter((item) => [item.name, item.categoryLabel].join(' ').toLowerCase().includes(needle))
+    ? pool.filter((item) => [item.name, item.industryLabel].join(' ').toLowerCase().includes(needle))
     : pool;
-  const path = category
-    ? `/${category.slug}`
-    : industry
-      ? `/${industry.pathSlug || industry.slug}`
-      : '/industries';
-  const title = category
-    ? (category.heading || category.name)
-    : industry
-      ? (industry.title || `${industry.name} Packaging`)
-      : 'Shop By Industry';
-  const progressivelyLoad = !categorySlug;
+  const path = industry
+    ? `/${industry.pathSlug || industry.slug}`
+    : '/industries';
+  const title = industry
+    ? (industry.title || `${industry.name} Packaging`)
+    : 'Shop By Industry';
+  const progressivelyLoad = true;
   const visibleResults = progressivelyLoad ? results.slice(0, visibleCount) : results;
   const hasMore = progressivelyLoad && visibleCount < results.length;
   const industryFaqs = industry ? getIndustryDetailFaqs(industry) : [];
@@ -77,7 +59,7 @@ export default function BoxesPage({
 
   useEffect(() => {
     setVisibleCount(PRODUCT_BATCH_SIZE);
-  }, [categorySlug, industrySlug, needle]);
+  }, [industrySlug, needle]);
 
   useEffect(() => {
     const target = loadMoreRef.current;
@@ -96,19 +78,14 @@ export default function BoxesPage({
     return () => observer.disconnect();
   }, [hasMore, results.length]);
 
-  const metaTitle = category
-    ? (category.metaTitle || `${title} | Box Studio`)
-    : industry
-      ? (industry.metaTitle || `${title} | Box Studio`)
-      : 'Custom Product Boxes | Custom Packaging Catalog | Box Studio';
-  const metaDescription = category
-    ? (category.metaDescription || category.intro)
-    : industry
-      ? `Explore custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures, finishes, and request a production quote.`
-      : 'Browse custom product boxes and printed packaging by category. Open a box to review structure details and request a production quote.';
+  const metaTitle = industry
+    ? (industry.metaTitle || `${title} | Box Studio`)
+    : 'Custom Product Boxes | Custom Packaging Catalog | Box Studio';
+  const metaDescription = industry
+    ? (industry.metaDescription || `Explore custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures, finishes, and request a production quote.`)
+    : 'Browse custom product boxes and printed packaging by industry. Open a box to review structure details and request a production quote.';
 
-  const faqSource = category?.faqs?.length ? category.faqs : industryFaqs;
-  const faqEntities = faqSource
+  const faqEntities = industryFaqs
     .filter((item) => item?.q && item?.a)
     .map((item) => ({
       '@type': 'Question',
@@ -123,7 +100,7 @@ export default function BoxesPage({
     title: metaTitle,
     description: metaDescription,
     path,
-    image: absoluteUrl(category ? category.image : industryImage),
+    image: absoluteUrl(industryImage),
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -174,14 +151,12 @@ export default function BoxesPage({
         </section>
       ) : (
         <header className="page-intro">
-          <p className="eyebrow">{category ? (category.eyebrow || 'Category') : 'Catalog'}</p>
+          <p className="eyebrow">Catalog</p>
           <h1>{title}</h1>
           <p>
             {query
               ? `Boxes matching “${query}”.`
-              : category
-                ? `${category.intro} ${category.moq ? (category.moq.toLowerCase().startsWith('minimum') ? category.moq : `Minimum order quantity (MOQ) is ${category.moq}.`) : 'Minimum order quantity (MOQ) is 1,000 pcs.'}`
-                : 'Each box is named for the product it holds. The photo shows that product in the box. Minimum order quantity (MOQ) is 1,000 pcs.'}
+              : 'Each box is named for the product it holds. The photo shows that product in the box. Minimum order quantity (MOQ) is 1,000 pcs.'}
           </p>
         </header>
       )}
@@ -215,12 +190,6 @@ export default function BoxesPage({
           )}
         </div>
       </div>
-      {category?.faqs?.length ? (
-        <section className="faq-section category-faqs">
-          <h2>Questions about {category.name}</h2>
-          <Accordion items={category.faqs} />
-        </section>
-      ) : null}
       {industry && industryDescription ? (
         <section
           className="catalog-industry-description"

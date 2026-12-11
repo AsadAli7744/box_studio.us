@@ -222,7 +222,7 @@ export function ImageList({
             {note
               || (multiple
                 ? 'The first photo is the primary cover used in grids and search listings.'
-                : 'Used on banners and category cards.')}
+                : 'Used on banners and industry cards.')}
           </p>
         </div>
         {(!multiple && images.length >= 1) ? null : (
@@ -452,145 +452,6 @@ function Checks({ legend, options, selected, onChange }) {
   );
 }
 
-export function CategoryForm({ draft, onChange, upload, onShowProducts, productsCount }) {
-  function onNameChange(name) {
-    const prevAutoSlug = slugify(draft.name);
-    const shouldUpdateSlug = !draft.slug || draft.slug === prevAutoSlug;
-    const nextSlug = shouldUpdateSlug ? slugify(name) : draft.slug;
-    onChange({
-      ...draft,
-      name,
-      slug: nextSlug,
-      line: draft.line && draft.line !== draft.name ? draft.line : name,
-      short: draft.short || (name ? `Custom ${name.toLowerCase()} tailored to your brand.` : ''),
-      intro: draft.intro || (name ? `Custom ${name.toLowerCase()} designed and manufactured to your exact product specifications.` : ''),
-    });
-  }
-
-  return (
-    <div className="admin-form">
-      {draft.slug && typeof onShowProducts === 'function' ? (
-        <div className="admin-category-banner">
-          <div>
-            <strong>Current Category’s Products</strong>
-            <p className="admin-note">
-              {productsCount || 0} box product{productsCount === 1 ? '' : 's'} assigned to {draft.name || 'this category'}.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="btn btn-dark"
-            onClick={() => onShowProducts(draft.slug)}
-          >
-            View Category’s Products ({productsCount || 0}) →
-          </button>
-        </div>
-      ) : null}
-
-      <div className="admin-card">
-        <div className="admin-grid-2">
-          <Field label="Category Name">
-            <input
-              value={draft.name}
-              placeholder="e.g. Cosmetic Boxes"
-              onChange={(event) => onNameChange(event.target.value)}
-            />
-          </Field>
-          <UrlField slug={draft.slug} placeholder="cosmetic-boxes" onChange={(slug) => onChange({ ...draft, slug })} />
-        </div>
-
-        <Field label="Page Heading (H1)" hint="Shown as the main heading on the category page">
-          <input
-            value={draft.heading || ''}
-            placeholder={draft.name || 'Category packaging heading'}
-            onChange={(event) => onChange({ ...draft, heading: event.target.value })}
-          />
-        </Field>
-
-        <div className="admin-grid-2">
-          <Field label="Page Eyebrow" hint="Label above page heading (default: Category)">
-            <input
-              value={draft.eyebrow || ''}
-              placeholder="e.g. Category or Luxury Boxes"
-              onChange={(event) => onChange({ ...draft, eyebrow: event.target.value })}
-            />
-          </Field>
-          <Field label="Minimum Order Quantity (MOQ)" hint="Default: 1,000 pcs">
-            <input
-              value={draft.moq || ''}
-              placeholder="e.g. 1,000 pcs or 500 pcs"
-              onChange={(event) => onChange({ ...draft, moq: event.target.value })}
-            />
-          </Field>
-        </div>
-
-        <div className="admin-grid-2">
-          <Field label="Menu Line" hint="Short header label">
-            <input
-              value={draft.line}
-              placeholder="e.g. Folding cartons & cosmetic packaging"
-              onChange={(event) => onChange({ ...draft, line: event.target.value })}
-            />
-          </Field>
-          <Field label="Short Line" hint="One-line card summary">
-            <input
-              value={draft.short}
-              placeholder="e.g. Custom printed folding cartons for cosmetics."
-              onChange={(event) => onChange({ ...draft, short: event.target.value })}
-            />
-          </Field>
-        </div>
-
-        <Field label="Introduction" hint="Displayed at the top of the category landing page">
-          <textarea
-            rows={3}
-            value={draft.intro}
-            placeholder="Full category overview displayed at the top of the category page."
-            onChange={(event) => onChange({ ...draft, intro: event.target.value })}
-          />
-        </Field>
-      </div>
-
-      <div className="admin-card">
-        <div className="admin-card-head">
-          <h3>Google Search &amp; SEO Snippet</h3>
-          <p className="admin-note">Customize the search result title and meta description for this category.</p>
-        </div>
-        <div className="admin-grid-2">
-          <Field label="SEO Meta Title" hint="Search title (optimal: 30-60 characters)">
-            <input
-              value={draft.metaTitle || ''}
-              placeholder={draft.name ? `${draft.name} | Custom Packaging | Box Studio` : 'Category | Box Studio'}
-              onChange={(event) => onChange({ ...draft, metaTitle: event.target.value })}
-            />
-          </Field>
-          <Field label="SEO Meta Description" hint="Search snippet (optimal: 120-160 characters)">
-            <input
-              value={draft.metaDescription || ''}
-              placeholder={draft.intro || 'Custom printed boxes manufactured to your exact product specifications...'}
-              onChange={(event) => onChange({ ...draft, metaDescription: event.target.value })}
-            />
-          </Field>
-        </div>
-        <GoogleSnippetPreview
-          title={draft.metaTitle || (draft.name ? `${draft.name} | Custom Packaging | Box Studio` : 'Category | Box Studio')}
-          path={draft.slug || 'category-slug'}
-          description={draft.metaDescription || draft.intro || draft.short || 'Custom printed packaging boxes designed and manufactured to your exact product specifications.'}
-        />
-      </div>
-
-      <ImageList
-        images={draft.image ? [{ src: draft.image, alt: draft.alt }] : []}
-        multiple={false}
-        upload={upload}
-        onChange={(images) => onChange({ ...draft, image: images[0]?.src || '', alt: images[0]?.alt || '' })}
-      />
-
-      <FaqList items={draft.faqs} onChange={(faqs) => onChange({ ...draft, faqs })} />
-    </div>
-  );
-}
-
 export function HeroForm({ draft, onChange, upload }) {
   return (
     <div className="admin-form">
@@ -658,12 +519,12 @@ export function HeroForm({ draft, onChange, upload }) {
   );
 }
 
-export function ProductForm({ draft, categories, products, onChange, upload }) {
+export function ProductForm({ draft, industries, products, onChange, upload }) {
   const [activeTab, setActiveTab] = useState('general');
   const [boxToAdd, setBoxToAdd] = useState('');
   const [relSearch, setRelSearch] = useState('');
   const [targetSearch, setTargetSearch] = useState('');
-  const [targetCategory, setTargetCategory] = useState('');
+  const [targetIndustry, setTargetIndustry] = useState('');
 
   const structures = structureChoices();
   const others = products.filter((item) => item.slug !== draft.slug);
@@ -672,15 +533,15 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
   const filteredAvailableToAdd = availableToAdd.filter((p) => {
     if (!relSearch) return true;
     const q = relSearch.toLowerCase();
-    const cat = categories.find((c) => c.slug === p.category)?.name || p.category;
+    const cat = industries.find((c) => c.slug === p.industry)?.name || p.industry || "";
     return p.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
   });
 
   const filteredTargetProducts = others.filter((p) => {
-    if (targetCategory && p.category !== targetCategory) return false;
+    if (targetIndustry && p.industry !== targetIndustry) return false;
     if (!targetSearch) return true;
     const q = targetSearch.toLowerCase();
-    const cat = categories.find((c) => c.slug === p.category)?.name || p.category;
+    const cat = industries.find((c) => c.slug === p.industry)?.name || p.industry || "";
     return p.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
   });
 
@@ -771,7 +632,7 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
         <div className="admin-card">
           <div className="admin-card-head">
             <h3>Basic Information</h3>
-            <p className="admin-note">Name, address, category, and core descriptions.</p>
+            <p className="admin-note">Name, address, industry, and core descriptions.</p>
           </div>
 
           <div className="admin-grid-2">
@@ -786,10 +647,10 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
           </div>
 
           <div className="admin-grid-2">
-            <Field label="Category">
-              <select value={draft.category} onChange={(event) => onChange({ ...draft, category: event.target.value })}>
-                {categories.map((category) => (
-                  <option key={category.slug} value={category.slug}>{category.name}</option>
+            <Field label="Industry">
+              <select value={draft.industry || ""} onChange={(event) => onChange({ ...draft, industry: event.target.value })}>
+                {(industries || []).map((industry) => (
+                  <option key={industry.slug} value={industry.slug}>{industry.name}</option>
                 ))}
               </select>
             </Field>
@@ -1032,7 +893,7 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
                       : 'No matching products...'}
                   </option>
                   {filteredAvailableToAdd.map((product) => {
-                    const cat = categories.find((c) => c.slug === product.category);
+                    const cat = industries.find((c) => c.slug === product.industry);
                     return (
                       <option key={product.slug} value={product.slug}>
                         {product.name} {cat ? `(${cat.name})` : ''}
@@ -1057,14 +918,14 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
               <div className="admin-related-cards-grid">
                 {draft.related.map((link, index) => {
                   const product = others.find((item) => item.slug === link.slug);
-                  const cat = product ? categories.find((c) => c.slug === product.category) : null;
+                  const cat = product ? industries.find((c) => c.slug === product.industry) : null;
                   const imgSrc = product?.images?.[0]?.src || '/images/cat-all.jpg';
                   return (
                     <div className="admin-related-card" key={link.slug || index}>
                       <img src={imgSrc} alt="" />
                       <div className="admin-related-meta">
                         <strong>{product?.name || link.slug}</strong>
-                        <small>{cat?.name || product?.category || 'Box'}</small>
+                        <small>{cat?.name || product?.industry || 'Box'}</small>
                         <input
                           className="admin-related-note-input"
                           placeholder="Comparison note (optional)..."
@@ -1139,12 +1000,12 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
                 onChange={(e) => setTargetSearch(e.target.value)}
               />
               <select
-                value={targetCategory}
-                onChange={(e) => setTargetCategory(e.target.value)}
-                aria-label="Filter target products by category"
+                value={targetIndustry}
+                onChange={(e) => setTargetIndustry(e.target.value)}
+                aria-label="Filter target products by industry"
               >
-                <option value="">All categories ({categories.length})</option>
-                {categories.map((c) => (
+                <option value="">All industries ({(industries || []).length})</option>
+                {(industries || []).map((c) => (
                   <option key={c.slug} value={c.slug}>
                     {c.name}
                   </option>
@@ -1180,7 +1041,7 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
               {filteredTargetProducts.length > 0 ? (
                 filteredTargetProducts.map((p) => {
                   const isChecked = selectedTargets.includes(p.slug);
-                  const cat = categories.find((c) => c.slug === p.category);
+                  const cat = industries.find((c) => c.slug === p.industry);
                   const imgSrc = p.images?.[0]?.src || '/images/cat-all.jpg';
                   return (
                     <label
@@ -1195,7 +1056,7 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
                       <img src={imgSrc} alt="" className="admin-picker-thumb" />
                       <div className="admin-product-picker-meta">
                         <span className="admin-picker-name">{p.name}</span>
-                        <span className="admin-picker-category">{cat?.name || p.category}</span>
+                        <span className="admin-picker-category">{cat?.name || p.industry}</span>
                       </div>
                     </label>
                   );
@@ -1213,7 +1074,7 @@ export function ProductForm({ draft, categories, products, onChange, upload }) {
   );
 }
 
-export function IndustryForm({ draft, categories, onChange, upload }) {
+export function IndustryForm({ draft, onChange, upload }) {
   const [activeTab, setActiveTab] = useState('general');
 
   function onNameChange(name) {
@@ -1296,16 +1157,6 @@ export function IndustryForm({ draft, categories, onChange, upload }) {
             slug={draft.pathSlug || ''}
             placeholder="custom-skincare-packaging-boxes"
             onChange={(pathSlug) => onChange({ ...draft, pathSlug: slugify(pathSlug) })}
-          />
-
-          <Checks
-            legend="Linked Categories"
-            options={(categories || []).map((category) => ({
-              id: category.slug,
-              name: category.name,
-            }))}
-            selected={draft.categorySlugs || []}
-            onChange={(categorySlugs) => onChange({ ...draft, categorySlugs })}
           />
         </div>
       )}

@@ -27,21 +27,23 @@ export default function Header() {
   const industryButtonRef = useRef(null);
   const menuId = useId();
   const industryId = useId();
-  const { categories, products } = useCatalog();
+  const { industries, products } = useCatalog();
 
   const matches = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return [];
     return products
-      .filter((item) => [item.name, item.categoryLabel].join(' ').toLowerCase().includes(needle))
+      .filter((item) => [item.name, item.industryLabel].join(' ').toLowerCase().includes(needle))
       .slice(0, 6);
   }, [query, products]);
 
-  const menuCards = categories.map((category) => ({
-    ...category,
-    line: category.line || category.short,
-    href: `/${category.slug}`,
-  }));
+  const menuCards = industries
+    .filter((industry) => industry.listed !== false)
+    .map((industry) => ({
+      ...industry,
+      line: industry.intro || industry.title || industry.name,
+      href: `/${industry.pathSlug || industry.slug}`,
+    }));
 
   useEffect(() => {
     setMenuOpen(false);
@@ -178,19 +180,19 @@ export default function Header() {
             </button>
             <div className="dropdown-panel nav-menu" id={industryId} hidden={!industryOpen}>
               <div className="nav-menu-head">
-                <p className="use-label">Cosmetic & Beauty Boxes</p>
-                <Link href="/cosmetic-boxes" onClick={() => setIndustryOpen(false)}>
-                  Cosmetic Boxes →
+                <p className="use-label">Shop by industry</p>
+                <Link href="/industries" onClick={() => setIndustryOpen(false)}>
+                  All industries →
                 </Link>
               </div>
               <ul className="nav-industry">
-                {menuCards.map((category) => (
-                  <li key={category.slug}>
-                    <Link href={category.href} onClick={() => setIndustryOpen(false)}>
-                      <CatalogImage src={category.image} alt="" width={160} height={160} sizes="72px" />
+                {menuCards.map((industry) => (
+                  <li key={industry.slug}>
+                    <Link href={industry.href} onClick={() => setIndustryOpen(false)}>
+                      <CatalogImage src={industry.image} alt="" width={160} height={160} sizes="72px" />
                       <span>
-                        <strong>{category.name}</strong>
-                        <small>{category.line}</small>
+                        <strong>{industry.name}</strong>
+                        <small>{industry.line}</small>
                       </span>
                     </Link>
                   </li>
@@ -283,16 +285,13 @@ export default function Header() {
             {mobileIndustry ? (
               <ul className="mobile-sub">
                 <li>
-                  <Link href="/cosmetic-boxes">All Cosmetic Boxes</Link>
-                </li>
-                <li>
                   <Link href="/industries">All Industries</Link>
                 </li>
-                {categories.map((category) => (
-                  <li key={category.slug}>
-                    <Link href={`/${category.slug}`}>
-                      <CatalogImage src={category.image} alt="" width={128} height={96} sizes="64px" />
-                      <span>{category.name}</span>
+                {industries.filter((industry) => industry.listed !== false).map((industry) => (
+                  <li key={industry.slug}>
+                    <Link href={`/${industry.pathSlug || industry.slug}`}>
+                      <CatalogImage src={industry.image} alt="" width={128} height={96} sizes="64px" />
+                      <span>{industry.name}</span>
                     </Link>
                   </li>
                 ))}

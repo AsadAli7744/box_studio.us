@@ -3,8 +3,6 @@ import path from 'path';
 import { headers } from 'next/headers';
 import { getHighlight, highlightCards } from '../src/data/highlights';
 import {
-  getIndustryCategorySlugs,
-  getIndustryLandingSlugs,
   getIndustryPathSlugs,
   getLaunchProductsByIndustry,
 } from '../src/data/industries';
@@ -105,18 +103,12 @@ export default async function sitemap() {
     fileMtime('src/data/highlights.js', 'src/views/HighlightArticlePage.js', 'app/updates/[slug]/page.js') ||
     updatesModified;
 
-  const categoryBySlug = new Map(catalog.categories.map((item) => [item.slug, item]));
   const industryDefs = catalog.industries || [];
   const industryPathSlugs = getIndustryPathSlugs(industryDefs);
-  const industryLandingSlugs = getIndustryLandingSlugs(industryDefs);
-  const industryCategorySlugs = getIndustryCategorySlugs(industryDefs);
   const launchProducts = getLaunchProductsByIndustry(catalog.products, 2, industryDefs);
   const launchProductSlugs = new Set(launchProducts.map((item) => item.product.slug));
-  const prioritizedCategorySlugs = new Set([...industryLandingSlugs, ...industryCategorySlugs]);
 
-  // Crawl order: home → about → industries → dedicated industry SEO pages
-  // (e.g. /custom-healthcare-and-pharmaceuticals-packaging-boxes)
-  // → related industry categories → other categories → 2 products/industry → rest.
+  // Crawl order: home → about → industries → industry SEO pages → 2 products/industry → rest.
   const ordered = [
     entry('/', 1, 'weekly', homeModified),
     entry('/about', 0.95, 'monthly', aboutModified),
@@ -125,24 +117,6 @@ export default async function sitemap() {
 
   industryPathSlugs.forEach((slug) => {
     ordered.push(entry(`/${slug}`, 0.9, 'weekly', industriesModified));
-  });
-
-  industryLandingSlugs.forEach((slug) => {
-    const item = categoryBySlug.get(slug);
-    if (!item) return;
-    ordered.push(entry(`/${slug}`, 0.86, 'weekly', catalogItemStamp(item, catalogModified)));
-  });
-
-  industryCategorySlugs.forEach((slug) => {
-    if (industryLandingSlugs.includes(slug)) return;
-    const item = categoryBySlug.get(slug);
-    if (!item) return;
-    ordered.push(entry(`/${slug}`, 0.86, 'weekly', catalogItemStamp(item, catalogModified)));
-  });
-
-  catalog.categories.forEach((item) => {
-    if (prioritizedCategorySlugs.has(item.slug)) return;
-    ordered.push(entry(`/${item.slug}`, 0.8, 'weekly', catalogItemStamp(item, catalogModified)));
   });
 
   launchProducts.forEach(({ product }) => {

@@ -11,7 +11,7 @@ import SlidingPackColumns from '../components/SlidingPackColumns';
 import CtaArrow from '../components/CtaArrow';
 // import TrustedByBar from '../components/TrustedByBar';
 import { useCatalog } from '../context/CatalogContext';
-import { buildIndustryGroups } from '../data/industries';
+import { listedIndustries } from '../data/industries';
 import { absoluteUrl, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './HcpHomePage.module.css';
@@ -51,6 +51,20 @@ function SendIcon() {
   );
 }
 
+function TextTag({ tag = 'p', children, className, id, fontSize }) {
+  const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
+  const Tag = allowed ? tag : 'p';
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={{ fontSize: fontSize ? `${fontSize}px` : undefined }}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 function Hero({ hero }) {
   const headingText = (hero?.heading || 'Custom packaging boxes, printed for your brand').replace(/\n+/g, ' ');
   const lead =
@@ -69,8 +83,20 @@ function Hero({ hero }) {
     >
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
-          <h1 id="hcp-home-heading">{headingText}</h1>
-          <p className={styles.heroLead}>{lead}</p>
+          <TextTag
+            tag={hero?.headingTag || 'h1'}
+            id="hcp-home-heading"
+            fontSize={hero?.headingFontSize}
+          >
+            {headingText}
+          </TextTag>
+          <TextTag
+            tag={hero?.copyTag || 'p'}
+            className={styles.heroLead}
+            fontSize={hero?.copyFontSize}
+          >
+            {lead}
+          </TextTag>
         </div>
 
         <div className={styles.heroVisual}>
@@ -80,7 +106,9 @@ function Hero({ hero }) {
         <div className={styles.heroActions}>
           <Link href={quoteHref} className={styles.heroPrimaryCta}>
             <SendIcon />
-            <span>{ctaText}</span>
+            <span style={{ fontSize: hero?.primaryLabelFontSize ? `${hero.primaryLabelFontSize}px` : undefined }}>
+              {ctaText}
+            </span>
           </Link>
           <a href={`mailto:${site.email}`} className={styles.heroSecondaryCta}>
             <EmailIcon />
@@ -129,16 +157,28 @@ function IndustryPairs({ industries, section }) {
     >
       <div className={styles.industryPairsInner}>
         <header className={styles.industryPairsHeader}>
-          <p className={styles.industryPairsEyebrow}>
+          <TextTag
+            tag={section?.eyebrowTag || 'p'}
+            className={styles.industryPairsEyebrow}
+            fontSize={section?.eyebrowFontSize}
+          >
             {section?.eyebrow || 'Shop by industry'}
-          </p>
-          <h2 id="industry-pairs-heading">
+          </TextTag>
+          <TextTag
+            tag={section?.headingTag || 'h2'}
+            id="industry-pairs-heading"
+            fontSize={section?.headingFontSize}
+          >
             {section?.heading || 'Browse packaging by industry'}
-          </h2>
-          <p className={styles.industryPairsLead}>
+          </TextTag>
+          <TextTag
+            tag={section?.leadTag || 'p'}
+            className={styles.industryPairsLead}
+            fontSize={section?.leadFontSize}
+          >
             {section?.lead ||
               'Pick an industry to explore structures, finishes, and quote-ready options.'}
-          </p>
+          </TextTag>
         </header>
 
         <ul className={styles.industryPairs}>
@@ -173,8 +213,8 @@ function IndustryPairs({ industries, section }) {
 }
 
 export default function HcpHomePage() {
-  const { categories, industries: industryDefs, home } = useCatalog();
-  const industries = buildIndustryGroups(categories, industryDefs);
+  const { industries: industryDefs, home } = useCatalog();
+  const industries = listedIndustries(industryDefs);
   const homeData = home || {};
   const seo = homeData.seo || {};
   const hero = homeData.hero || {};
@@ -205,6 +245,8 @@ export default function HcpHomePage() {
       <HowItWorksAdvanced config={homeData.howItWorksSection} />
       <Testimonials
         heading={homeData.testimonialsSection?.heading || 'What our customers say'}
+        headingTag={homeData.testimonialsSection?.headingTag || 'h2'}
+        headingFontSize={homeData.testimonialsSection?.headingFontSize}
         items={
           Array.isArray(homeData.testimonialsSection?.items) && homeData.testimonialsSection.items.length
             ? homeData.testimonialsSection.items

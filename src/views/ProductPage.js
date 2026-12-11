@@ -206,8 +206,8 @@ function ProductInfoPanel({ product, seoGuide }) {
                   <dd>{product.name}</dd>
                 </div>
                 <div>
-                  <dt>Category</dt>
-                  <dd>{product.categoryLabel || product.category}</dd>
+                  <dt>Industry</dt>
+                  <dd>{product.industryLabel || product.industry}</dd>
                 </div>
                 {product.structureName ? (
                   <div>
@@ -317,7 +317,7 @@ function ProductInfoPanel({ product, seoGuide }) {
 
 export default function ProductPage() {
   const { slug } = useParams();
-  const { getProduct, getCategory } = useCatalog();
+  const { getProduct } = useCatalog();
   const product = getProduct(slug);
   const { withLoading } = useLoading();
   const { quote, updateQuote, addFiles, removeFile } = useRequest();
@@ -325,7 +325,6 @@ export default function ProductPage() {
   const [fileErrors, setFileErrors] = useState([]);
   const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const category = product ? getCategory(product.category) : null;
   const related = product?.related
     ? product.related
         .map((link) => ({ ...link, product: getProduct(link.slug) }))
@@ -335,7 +334,7 @@ export default function ProductPage() {
     ? [
         { label: 'Home', to: '/' },
         { label: 'Shop By Industry', to: '/industries' },
-        { label: product.categoryLabel, to: `/${product.category}` },
+        { label: product.industryLabel, to: product.industryHref || '/industries' },
         { label: product.name },
       ]
     : [];
@@ -365,7 +364,7 @@ export default function ProductPage() {
               description: product.meta || product.description,
               image: product.images.map((image) => absoluteUrl(image.src)),
               brand: { '@type': 'Brand', name: 'Box Studio' },
-              category: category?.name,
+              category: product.industryLabel,
               keywords: seoGuide?.searchPhrases?.slice(0, 12).join(', '),
             },
             {
@@ -398,7 +397,7 @@ export default function ProductPage() {
   const image = product.images[0];
   const artwork = quote.files[0];
   const tags = [
-    product.categoryLabel,
+    product.industryLabel,
     product.applications?.[0],
     site.name,
   ].filter(Boolean);
@@ -440,7 +439,7 @@ export default function ProductPage() {
     const notesWithBrief = [
       quote.notes.trim(),
       `Product: ${product.name}`,
-      product.categoryLabel ? `Category: ${product.categoryLabel}` : '',
+      product.industryLabel ? `Industry: ${product.industryLabel}` : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -465,7 +464,7 @@ export default function ProductPage() {
         formData.append('phone', phone);
         formData.append('company', quote.company.trim());
         formData.append('quantity', quantityValue);
-        formData.append('productType', product.categoryLabel || product.category || '');
+        formData.append('productType', product.industryLabel || product.industry || '');
         formData.append('length', '');
         formData.append('width', '');
         formData.append('height', '');

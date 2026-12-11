@@ -112,7 +112,7 @@ function ProductCard({ product }) {
           decoding="async"
         />
         <h3>{product.name}</h3>
-        <p>{product.short || product.categoryLabel || product.category}</p>
+        <p>{product.short || product.industryLabel || product.industry}</p>
       </Link>
     </article>
   );
@@ -133,7 +133,7 @@ function FeaturedProduct({ product }) {
         <div>
           <p className={styles.featuredLabel}>Featured format</p>
           <h3>{product.name}</h3>
-          <p>{product.short || product.description?.slice(0, 140) || product.categoryLabel}</p>
+          <p>{product.short || product.description?.slice(0, 140) || product.industryLabel}</p>
           <span className={styles.inlineCta}>View this box</span>
         </div>
       </Link>

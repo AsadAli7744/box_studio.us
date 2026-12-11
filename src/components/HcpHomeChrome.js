@@ -5,7 +5,7 @@ import Link from 'next/link';
 import CatalogImage from './CatalogImage';
 import Logo from './Logo';
 import { useCatalog } from '../context/CatalogContext';
-import { buildIndustryGroups } from '../data/industries';
+import { listedIndustries } from '../data/industries';
 import { site } from '../data/site';
 import styles from './HcpHomeChrome.module.css';
 
@@ -58,8 +58,8 @@ export function HcpHomeHeader() {
   const categoriesButtonRef = useRef(null);
   const categoriesId = useId();
   const mobileCategoriesId = useId();
-  const { categories, industries: industryDefs } = useCatalog();
-  const industries = buildIndustryGroups(categories, industryDefs);
+  const { industries: industryDefs } = useCatalog();
+  const industries = listedIndustries(industryDefs);
 
   useEffect(() => {
     if (!categoriesOpen) return undefined;
@@ -181,23 +181,7 @@ export function HcpHomeHeader() {
                           height={96}
                           sizes="40px"
                         />
-                        <span>{industry.title}</span>
-                      </Link>
-                    ))}
-                    {categories.slice(0, 5).map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        href={`/${cat.slug}`}
-                        onClick={() => setCategoriesOpen(false)}
-                      >
-                        <CatalogImage
-                          src={cat.image || '/images/cat-all.jpg'}
-                          alt=""
-                          width={96}
-                          height={96}
-                          sizes="40px"
-                        />
-                        <span>{cat.name}</span>
+                        <span>{industry.title || industry.name}</span>
                       </Link>
                     ))}
                   </div>

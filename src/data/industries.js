@@ -421,10 +421,57 @@ export const INDUSTRY_DEFINITIONS = [
     image: '/images/industries/closing/pastel-creams-folding-cartons.jpg',
     heroBg: '#f0e9e3',
   },
+  {
+    slug: 'box-styles',
+    name: 'Box Styles',
+    title: 'Box Styles',
+    metaTitle: 'Custom Box Styles & Packaging Formats | Box Studio',
+    categorySlugs: ['box-styles'],
+    image: '/images/cat-all.jpg',
+    heroBg: '#f2efed',
+    pathSlug: 'box-styles',
+    listed: false,
+  },
+  {
+    slug: 'print-and-inserts',
+    name: 'Print & Inserts',
+    title: 'Print & Inserts',
+    metaTitle: 'Custom Print & Packaging Inserts | Box Studio',
+    categorySlugs: ['print-and-inserts'],
+    image: '/images/cat-all.jpg',
+    heroBg: '#eef2f0',
+    pathSlug: 'print-and-inserts',
+    listed: false,
+  },
 ].map((industry) => ({
   ...industry,
-  pathSlug: industryPathSlug(industry.name),
+  pathSlug: industry.pathSlug || industryPathSlug(industry.name),
 }));
+
+/** Industries shown in Shop by Industry menus and grids. */
+export function listedIndustries(industryDefs = INDUSTRY_DEFINITIONS) {
+  return buildIndustryGroups(industryDefs).filter((industry) => industry.listed !== false);
+}
+
+/** Legacy category URL → industry public path (for redirects / resolution). */
+export const LEGACY_CATEGORY_REDIRECTS = Object.fromEntries(
+  INDUSTRY_DEFINITIONS.flatMap((industry) => {
+    const dest = `/${industry.pathSlug || industryPathSlug(industry.name)}`;
+    return (industry.categorySlugs || [])
+      .filter((slug) => slug && `/${slug}` !== dest)
+      .map((slug) => [slug, dest]);
+  }),
+);
+
+/** Map a legacy category slug to an industry slug. */
+export function industrySlugFromCategory(categorySlug) {
+  const needle = String(categorySlug || '').trim().toLowerCase();
+  if (!needle) return '';
+  const match = INDUSTRY_DEFINITIONS.find((industry) =>
+    (industry.categorySlugs || []).includes(needle) || industry.slug === needle,
+  );
+  return match?.slug || '';
+}
 
 /** Seed records for CMS / catalog when industries are not yet stored. */
 export function getDefaultIndustryRecords() {
@@ -440,7 +487,7 @@ export function getDefaultIndustryRecords() {
       heroBg: industry.heroBg || '#f2efed',
       image: industry.image || '/images/cat-all.jpg',
       alt: `${industry.title || industry.name} from Box Studio`,
-      categorySlugs: [...(industry.categorySlugs || [])],
+      listed: industry.listed !== false,
       intro: `Browse custom ${String(industry.name || '').toLowerCase()} packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.`,
       descriptionHeading: description.heading,
       descriptionParagraphs: [...description.paragraphs],
@@ -449,18 +496,13 @@ export function getDefaultIndustryRecords() {
   });
 }
 
-/** Primary dedicated category URL for an industry (legacy category landing). */
-export function getIndustryLandingSlug(industry) {
-  return industry?.categorySlugs?.[0] || null;
-}
+export function buildIndustryGroups(industryDefs = INDUSTRY_DEFINITIONS) {
+  // Back-compat: older callers passed (categories, industryDefs).
+  const list = arguments.length > 1 && Array.isArray(arguments[1]) && arguments[1].length
+    ? arguments[1]
+    : (Array.isArray(industryDefs) && industryDefs.length ? industryDefs : INDUSTRY_DEFINITIONS);
 
-export function buildIndustryGroups(categories = [], industryDefs = INDUSTRY_DEFINITIONS) {
-  const defs = Array.isArray(industryDefs) && industryDefs.length ? industryDefs : INDUSTRY_DEFINITIONS;
-  return defs.map((industry) => {
-    const members = (industry.categorySlugs || [])
-      .map((slug) => categories.find((category) => category.slug === slug))
-      .filter(Boolean);
-    const lead = members[0];
+  return list.map((industry) => {
     const title = industry.title || `${industry.name} Packaging`;
     const pathSlug = industry.pathSlug || industryPathSlug(industry.name);
 
@@ -477,12 +519,11 @@ export function buildIndustryGroups(categories = [], industryDefs = INDUSTRY_DEF
         ? [...industry.descriptionParagraphs]
         : [],
       faqs: Array.isArray(industry.faqs) ? industry.faqs.map((item) => ({ ...item })) : [],
-      // SEO URL matches the industry title pattern.
       href: `/${pathSlug}`,
       filterHref: `/${pathSlug}`,
-      image: industry.image || lead?.image || '/images/cat-all.jpg',
-      alt: industry.alt || lead?.alt || `${title} from Box Studio`,
-      categories: members,
+      image: industry.image || '/images/cat-all.jpg',
+      alt: industry.alt || `${title} from Box Studio`,
+      listed: industry.listed !== false,
     };
   });
 }
@@ -493,20 +534,19 @@ export function getIndustryPathSlugs(industryDefs = INDUSTRY_DEFINITIONS) {
   return defs.map((industry) => industry.pathSlug || industryPathSlug(industry.name)).filter(Boolean);
 }
 
-/** First category slug per industry — preferred crawl/discovery landings. */
-export function getIndustryLandingSlugs(industryDefs = INDUSTRY_DEFINITIONS) {
-  const defs = Array.isArray(industryDefs) && industryDefs.length ? industryDefs : INDUSTRY_DEFINITIONS;
-  return defs.map((industry) => getIndustryLandingSlug(industry)).filter(Boolean);
-}
-
-export function getIndustryGroup(slug, categories = [], industryDefs = INDUSTRY_DEFINITIONS) {
+export function getIndustryGroup(slug, industryDefs = INDUSTRY_DEFINITIONS) {
+  // Back-compat: older callers passed (slug, categories, industryDefs).
+  const defs = arguments.length > 2
+    ? arguments[2]
+    : (Array.isArray(industryDefs) && industryDefs.length ? industryDefs : INDUSTRY_DEFINITIONS);
   const needle = String(slug || '').trim().toLowerCase();
   if (!needle) return null;
-  return buildIndustryGroups(categories, industryDefs).find(
+  return buildIndustryGroups(defs).find(
     (industry) =>
       industry.slug === needle ||
       industry.pathSlug === needle ||
-      industryPathSlug(industry.name) === needle,
+      industryPathSlug(industry.name) === needle ||
+      (industry.categorySlugs || []).includes(needle),
   ) || null;
 }
 
@@ -520,47 +560,30 @@ const SKIP_LAUNCH_PRODUCT_SLUGS = new Set([
   'beauty-subscription-boxes',
 ]);
 
-/** Extra category pools when an industry’s own categories lack sellable product pages. */
-const LAUNCH_FALLBACK_CATEGORIES = {
-  'cosmetics-makeup': ['skincare-packaging-boxes'],
-  skincare: ['soap-bath-and-personal-care-boxes'],
-  'supplements-wellness': ['healthcare-and-pharmaceuticals-boxes'],
-  'healthcare-pharmaceuticals': ['supplements-and-wellness-boxes'],
+const LAUNCH_FALLBACK_INDUSTRIES = {
+  'cosmetics-makeup': ['skincare'],
+  skincare: ['soap-bath-personal-care'],
+  'supplements-wellness': ['healthcare-pharmaceuticals'],
+  'healthcare-pharmaceuticals': ['supplements-wellness'],
 };
 
-/** Category slugs in industry display order (for sitemap / crawl priority). */
-export function getIndustryCategorySlugs(industryDefs = INDUSTRY_DEFINITIONS) {
-  const defs = Array.isArray(industryDefs) && industryDefs.length ? industryDefs : INDUSTRY_DEFINITIONS;
-  const seen = new Set();
-  const ordered = [];
-  defs.forEach((industry) => {
-    (industry.categorySlugs || []).forEach((slug) => {
-      if (seen.has(slug)) return;
-      seen.add(slug);
-      ordered.push(slug);
-    });
-  });
-  return ordered;
-}
-
-function pickProductsFromCategories(products, categorySlugs, used, limit) {
+function pickProductsFromIndustries(products, industrySlugs, used, limit) {
   const picked = [];
-  for (const categorySlug of categorySlugs) {
-    for (const product of products) {
-      if (product.category !== categorySlug) continue;
-      if (SKIP_LAUNCH_PRODUCT_SLUGS.has(product.slug)) continue;
-      if (used.has(product.slug)) continue;
-      picked.push(product);
-      used.add(product.slug);
-      if (picked.length >= limit) return picked;
-    }
+  const allowed = new Set(industrySlugs);
+  for (const product of products) {
+    const industry = product.industry || industrySlugFromCategory(product.category);
+    if (!allowed.has(industry)) continue;
+    if (SKIP_LAUNCH_PRODUCT_SLUGS.has(product.slug)) continue;
+    if (used.has(product.slug)) continue;
+    picked.push(product);
+    used.add(product.slug);
+    if (picked.length >= limit) return picked;
   }
   return picked;
 }
 
 /**
- * Up to two product pages per industry, preferring primary category matches
- * in industry category order. Used for launch crawl priority in the sitemap.
+ * Up to two product pages per industry for launch crawl priority in the sitemap.
  */
 export function getLaunchProductsByIndustry(products = [], perIndustry = 2, industryDefs = INDUSTRY_DEFINITIONS) {
   const defs = Array.isArray(industryDefs) && industryDefs.length ? industryDefs : INDUSTRY_DEFINITIONS;
@@ -568,12 +591,12 @@ export function getLaunchProductsByIndustry(products = [], perIndustry = 2, indu
   const used = new Set();
 
   defs.forEach((industry) => {
-    let picked = pickProductsFromCategories(products, industry.categorySlugs || [], used, perIndustry);
+    let picked = pickProductsFromIndustries(products, [industry.slug], used, perIndustry);
     if (picked.length < perIndustry) {
-      const fallback = LAUNCH_FALLBACK_CATEGORIES[industry.slug] || [];
+      const fallback = LAUNCH_FALLBACK_INDUSTRIES[industry.slug] || [];
       picked = [
         ...picked,
-        ...pickProductsFromCategories(products, fallback, used, perIndustry - picked.length),
+        ...pickProductsFromIndustries(products, fallback, used, perIndustry - picked.length),
       ];
     }
     picked.forEach((product) => {

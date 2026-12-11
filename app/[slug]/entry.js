@@ -9,10 +9,9 @@ import ProductPage from '../../src/views/ProductPage';
 
 export default function EntryPage() {
   const { slug } = useParams();
-  const { categories, industries, getProduct, getCategory } = useCatalog();
+  const { industries, getProduct } = useCatalog();
   if (getProduct(slug)) return <ProductPage />;
-  if (getCategory(slug)) return <BoxesPage categorySlug={slug} />;
-  const industry = getIndustryGroup(slug, categories, industries);
+  const industry = getIndustryGroup(slug, industries);
   if (industry) return <BoxesPage initialIndustry={industry.slug} />;
   return <NotFoundPage />;
 }

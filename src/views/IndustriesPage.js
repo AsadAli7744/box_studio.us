@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import HomeFaq from '../components/HomeFaq';
 import { useCatalog } from '../context/CatalogContext';
-import { buildIndustryGroups, INDUSTRY_PAGE_FAQS } from '../data/industries';
+import { listedIndustries, INDUSTRY_PAGE_FAQS } from '../data/industries';
 import { DEFAULT_INDUSTRIES_PAGE } from '../data/catalogContent';
 import { absoluteUrl } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -62,8 +62,8 @@ function FadeImages({ images, alt }) {
 }
 
 export default function IndustriesPage() {
-  const { categories, industries: industryDefs, home } = useCatalog();
-  const industries = buildIndustryGroups(categories, industryDefs);
+  const { industries: industryDefs, home } = useCatalog();
+  const industries = listedIndustries(industryDefs);
   const industriesPage = home?.industriesPage || {};
 
   usePageMeta({
