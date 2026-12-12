@@ -468,7 +468,12 @@ export default function IndustriesCmsEditor() {
       setBaseline(next);
       setSource(data.source || source);
       setUpdatedAt(data.updatedAt || null);
-      setStatus('Saved & published to the live industry pages.');
+      const remapped = Number(data.productsRemapped) || 0;
+      setStatus(
+        remapped > 0
+          ? `Saved & published. Updated ${remapped} product${remapped === 1 ? '' : 's'} to the new industry link.`
+          : 'Saved & published to the live industry pages.',
+      );
     } catch (saveError) {
       setError(saveError.message);
       setStatus('');
@@ -480,7 +485,6 @@ export default function IndustriesCmsEditor() {
   function onNameChange(index, name) {
     patchIndustry(index, (current) => {
       const previousName = current.name || '';
-      const previousAutoSlug = slugify(previousName);
       const previousAutoPath = industryPathSlug(previousName);
       const previousAutoTitle = previousName ? `${previousName} Packaging` : '';
       const previousAutoIntro = autoIntro(previousName);
@@ -490,7 +494,7 @@ export default function IndustriesCmsEditor() {
         : current.title;
       return {
         name,
-        slug: !current.slug || current.slug === previousAutoSlug ? slugify(name) : current.slug,
+        // Keep internal slug stable — products link by this field.
         pathSlug: !current.pathSlug || current.pathSlug === previousAutoPath
           ? industryPathSlug(name)
           : current.pathSlug,
@@ -911,10 +915,10 @@ export default function IndustriesCmsEditor() {
                   <Field label="Industry name">
                     <input value={industry.name || ''} onChange={(event) => onNameChange(selectedIndex, event.target.value)} />
                   </Field>
-                  <Field label="Internal slug">
+                  <Field label="Internal slug (links products)">
                     <input value={industry.slug || ''} onChange={(event) => patchIndustry(selectedIndex, { slug: slugify(event.target.value) })} />
                   </Field>
-                  <Field label="Public path">
+                  <Field label="Public path (URL)">
                     <div className={styles.pathInput}><span>/</span><input value={industry.pathSlug || ''} onChange={(event) => patchIndustry(selectedIndex, { pathSlug: slugify(event.target.value) })} /></div>
                   </Field>
                   <label className={styles.checkboxField}>

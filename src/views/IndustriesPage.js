@@ -172,19 +172,6 @@ export default function IndustriesPage() {
           </div>
         </div>
       </section>
-
-      <section className={`${styles.section} ${styles.white}`}>
-        <div className={styles.closing}>
-          <h2>From idea to finished packaging</h2>
-          <div>
-            <p>
-              Once you choose an industry path, refine the structure, materials and finishing details.
-              Box Studio helps turn that brief into packaging ready for print and production.
-            </p>
-            <TextLink href="/quote">Get a Quote for This Box</TextLink>
-          </div>
-        </div>
-      </section>
       <div className={styles.featureWrap}>
         <FadeImages
           images={closingImages}

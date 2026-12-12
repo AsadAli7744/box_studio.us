@@ -1,10 +1,65 @@
-import { normalizeProductsCms } from '../data/catalogContent';
+import {
+  applyIndustrySlugRemapToProducts,
+  normalizeProductsCms,
+} from '../data/catalogContent';
 import { readCatalog, writeCatalog } from './catalogFile';
 import { dbConfigured, query } from './db';
 import { ensureHomeCmsSchema } from './homeCms';
 import { getIndustriesContent } from './industriesCms';
 
 const PRODUCTS_PAGE_SLUG = 'products';
+
+async function readRawProductItems() {
+  if (!dbConfigured()) {
+    try {
+      const catalog = readCatalog();
+      return Array.isArray(catalog?.products) ? catalog.products : [];
+    } catch {
+      return [];
+    }
+  }
+
+  await ensureHomeCmsSchema();
+  const result = await query(
+    'SELECT content FROM cms_pages WHERE slug = $1 LIMIT 1',
+    [PRODUCTS_PAGE_SLUG],
+  );
+  if (!result.rows.length) {
+    try {
+      const catalog = readCatalog();
+      return Array.isArray(catalog?.products) ? catalog.products : [];
+    } catch {
+      return [];
+    }
+  }
+  const content = result.rows[0]?.content;
+  if (Array.isArray(content?.items)) return content.items;
+  if (Array.isArray(content?.products)) return content.products;
+  if (Array.isArray(content)) return content;
+  return [];
+}
+
+/** After industry slug renames, rewrite product.industry and persist. */
+export async function remapProductsForIndustrySlugs(slugMap) {
+  const map = slugMap && typeof slugMap === 'object' ? slugMap : {};
+  if (!Object.keys(map).length) {
+    return { changed: 0, content: null };
+  }
+
+  const rawItems = await readRawProductItems();
+  const { items, changed } = applyIndustrySlugRemapToProducts(rawItems, map);
+  if (!changed) {
+    return { changed: 0, content: null };
+  }
+
+  const saved = await saveProductsContent({ items });
+  return {
+    changed,
+    content: saved.content,
+    updatedAt: saved.updatedAt,
+    source: saved.source,
+  };
+}
 
 async function resolveIndustries() {
   let catalogIndustries = [];

@@ -2,6 +2,7 @@ import fs from 'fs';
 import { unstable_cache } from 'next/cache';
 import { catalogFilePath, readCatalog } from './catalogFile';
 import { dbConfigured } from './db';
+import { getAboutContent } from './aboutCms';
 import { getHomeContent } from './homeCms';
 import { getIndustriesContent } from './industriesCms';
 import { getProductsContent } from './productsCms';
@@ -76,6 +77,18 @@ export async function getPublicCatalog() {
     }
   } catch {
     // Fall back to catalog.json products if DB is unreachable.
+  }
+
+  try {
+    const about = await getAboutContent();
+    if (about?.content) {
+      next = {
+        ...next,
+        about: about.content,
+      };
+    }
+  } catch {
+    // Fall back to catalog.json / default about if DB is unreachable.
   }
 
   return next;

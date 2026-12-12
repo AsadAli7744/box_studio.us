@@ -193,6 +193,88 @@ export function normalizeIndustriesCms(input = {}) {
   };
 }
 
+/** Map old industry slugs → new slugs after an industries CMS save. */
+export function buildIndustrySlugRemap(previousItems = [], nextItems = []) {
+  const previous = Array.isArray(previousItems) ? previousItems : [];
+  const next = Array.isArray(nextItems) ? nextItems : [];
+  const nextSlugs = new Set(
+    next.map((item) => String(item?.slug || '').trim()).filter(Boolean),
+  );
+  const prevSlugs = new Set(
+    previous.map((item) => String(item?.slug || '').trim()).filter(Boolean),
+  );
+
+  const unmatchedPrev = previous.filter((item) => {
+    const slug = String(item?.slug || '').trim();
+    return slug && !nextSlugs.has(slug);
+  });
+  const unmatchedNext = next.filter((item) => {
+    const slug = String(item?.slug || '').trim();
+    return slug && !prevSlugs.has(slug);
+  });
+
+  const remap = {};
+  const usedNext = new Set();
+
+  function claim(prev, match) {
+    if (!match) return false;
+    const from = String(prev?.slug || '').trim();
+    const to = String(match?.slug || '').trim();
+    if (!from || !to || from === to || usedNext.has(to)) return false;
+    remap[from] = to;
+    usedNext.add(to);
+    return true;
+  }
+
+  for (const prev of unmatchedPrev) {
+    const byPath = unmatchedNext.find((item) => (
+      !usedNext.has(String(item?.slug || '').trim())
+      && item?.pathSlug
+      && prev?.pathSlug
+      && item.pathSlug === prev.pathSlug
+    ));
+    if (claim(prev, byPath)) continue;
+
+    const byName = unmatchedNext.find((item) => (
+      !usedNext.has(String(item?.slug || '').trim())
+      && item?.name
+      && prev?.name
+      && item.name === prev.name
+    ));
+    if (claim(prev, byName)) continue;
+  }
+
+  const stillPrev = unmatchedPrev.filter((item) => !remap[String(item?.slug || '').trim()]);
+  const stillNext = unmatchedNext.filter((item) => !usedNext.has(String(item?.slug || '').trim()));
+  const pairCount = Math.min(stillPrev.length, stillNext.length);
+  for (let i = 0; i < pairCount; i += 1) {
+    claim(stillPrev[i], stillNext[i]);
+  }
+
+  return remap;
+}
+
+export function applyIndustrySlugRemapToProducts(products = [], slugMap = {}) {
+  const map = slugMap && typeof slugMap === 'object' ? slugMap : {};
+  if (!Object.keys(map).length) {
+    return { items: Array.isArray(products) ? products : [], changed: 0 };
+  }
+
+  let changed = 0;
+  const items = (Array.isArray(products) ? products : []).map((item) => {
+    const current = String(item?.industry || item?.industrySlug || '').trim();
+    const next = map[current];
+    if (!next || next === current) return item;
+    changed += 1;
+    return {
+      ...item,
+      industry: next,
+    };
+  });
+
+  return { items, changed };
+}
+
 export const DEFAULT_HOME_FAQS = [
   {
     q: '1. How do I request a custom box quote?',
@@ -1012,6 +1094,187 @@ export function normalizeProductsCms(input = {}, industriesInput) {
   };
 }
 
+export const DEFAULT_ABOUT_PAGE = {
+  seo: {
+    metaTitle: 'About Box Studio | Custom Packaging',
+    metaDescription:
+      'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, healthcare, food and retail brands. Production is based in Karachi, with service for United States brands.',
+  },
+  hero: {
+    heading: 'About Box Studio',
+    headingTag: 'h1',
+    headingFontSize: '',
+    subheading:
+      'Box Studio is a packaging partner for the design, development and manufacture of custom printed boxes',
+    subheadingTag: 'h2',
+    subheadingFontSize: '',
+    p1:
+      'From first concept through production, Box Studio works with beauty, skincare, fragrance, healthcare, food and retail brands to design and supply packaging shaped around the product it holds. We focus on clear structures, print-ready finishes and a quote-led path from sample brief to finished run.',
+    p1Tag: 'p',
+    p1FontSize: '',
+    p2:
+      'Folding cartons, rigid boxes, kraft formats, sleeves, trays, gift sets and related print finishing are developed around your dimensions, materials and brand presentation — then quoted for manufacture and shipping to your delivery address.',
+    p2Tag: 'p',
+    p2FontSize: '',
+    backdropImage: '/images/about/beauty-collection.webp',
+    image: '/images/about/beauty-collection.webp',
+    imageAlt: 'Custom Box Studio beauty packaging collection.',
+  },
+  stats: [
+    { value: 'CUSTOM', label: 'Packaging formats' },
+    { value: 'MULTI', label: 'Industry collections' },
+    { value: 'QUOTE', label: 'Project-led quoting' },
+    { value: '1,000', label: 'pcs MOQ' },
+  ],
+  contactSection: {
+    heading: 'Company details & contact',
+    headingTag: 'h2',
+    headingFontSize: '',
+    intro:
+      'Box Studio is a custom packaging company serving brands across our markets. Manufacturing and production operations are based in our production location, with United States market presence where listed. Country-of-origin details for each order are confirmed on production documents and shipping paperwork.',
+    introTag: 'p',
+    introFontSize: '',
+    followText: 'Follow Box Studio on',
+    followTextTag: 'p',
+    followTextFontSize: '',
+  },
+  features: [
+    {
+      id: 'end-to-end',
+      heading: 'End-to-end support for your brand',
+      headingTag: 'h2',
+      headingFontSize: '',
+      copy:
+        'With a clear focus on structure, materials and finishing detail, Box Studio supports brands from early packaging direction through artwork guidance and production quoting — so teams get direct feedback and a practical path to finished packaging.',
+      copyTag: 'p',
+      copyFontSize: '',
+      linkText: 'Discover packaging by industry',
+      linkHref: '/industries',
+      image: '/images/about/brow-products.webp',
+      imageAlt: 'Custom brow product packaging from Box Studio.',
+    },
+    {
+      id: 'production-shipping',
+      heading: 'Where is packaging produced and shipped?',
+      headingTag: 'h2',
+      headingFontSize: '',
+      copy:
+        'Custom packaging is manufactured at our production location. Finished orders are packed and shipped to the delivery address confirmed on your quote. Lead times, freight method, and country-of-origin marking are confirmed before production starts — including any sample or proof step you request.',
+      copyTag: 'p',
+      copyFontSize: '',
+      linkText: 'Request a packaging quote',
+      linkHref: '/quote',
+      image: '/images/about/tottles-bottles.webp',
+      imageAlt: 'Custom bottle and tottle packaging formats from Box Studio.',
+    },
+    {
+      id: 'capabilities',
+      heading: 'Production-ready packaging capabilities',
+      headingTag: 'h2',
+      headingFontSize: '',
+      copy:
+        'The Box Studio portfolio includes folding cartons, rigid boxes, kraft packaging, sleeves and trays, gift formats and related print finishes. Brands choose a structure, confirm dimensions and materials, then request a quote for production. Minimum order quantity is 1,000 pcs.',
+      copyTag: 'p',
+      copyFontSize: '',
+      linkText: 'Browse by industry',
+      linkHref: '/industries',
+      image: '/images/about/compacts-palettes-kits.webp',
+      imageAlt: 'Custom compact, palette and kit packaging from Box Studio.',
+    },
+  ],
+};
+
+export function normalizeAboutPage(input) {
+  const raw = input && typeof input === 'object' ? input : {};
+  const defaults = DEFAULT_ABOUT_PAGE;
+  const rawHero = raw.hero && typeof raw.hero === 'object' ? raw.hero : {};
+  const rawContact = raw.contactSection && typeof raw.contactSection === 'object' ? raw.contactSection : {};
+  const rawSeo = raw.seo && typeof raw.seo === 'object' ? raw.seo : {};
+
+  const statsSource = Array.isArray(raw.stats) && raw.stats.length ? raw.stats : defaults.stats;
+  const stats = statsSource.slice(0, 8).map((item, index) => ({
+    value: cleanText(item?.value, 40) || defaults.stats[index]?.value || '',
+    label: cleanText(item?.label, 80) || defaults.stats[index]?.label || '',
+    valueTag: normalizeTextTag(item?.valueTag, 'p'),
+    labelTag: normalizeTextTag(item?.labelTag, 'p'),
+    valueFontSize: normalizeFontSizePx(item?.valueFontSize),
+    labelFontSize: normalizeFontSizePx(item?.labelFontSize),
+  })).filter((item) => item.value || item.label);
+
+  const featureDefaults = defaults.features;
+  const featuresSource = Array.isArray(raw.features) && raw.features.length
+    ? raw.features
+    : featureDefaults;
+  const usedIds = new Set();
+  const features = featuresSource.slice(0, 6).map((item, index) => {
+    const fallback = featureDefaults[index] || featureDefaults[0];
+    let id = slugify(item?.id || item?.heading) || fallback.id || `feature-${index + 1}`;
+    const base = id;
+    let n = 2;
+    while (usedIds.has(id)) {
+      id = `${base}-${n}`;
+      n += 1;
+    }
+    usedIds.add(id);
+    return {
+      id,
+      heading: cleanText(item?.heading, 200) || fallback.heading,
+      headingTag: normalizeTextTag(item?.headingTag, 'h2'),
+      headingFontSize: normalizeFontSizePx(item?.headingFontSize),
+      copy: cleanText(item?.copy, 2000) || fallback.copy,
+      copyTag: normalizeTextTag(item?.copyTag, 'p'),
+      copyFontSize: normalizeFontSizePx(item?.copyFontSize),
+      linkText: cleanText(item?.linkText, 120) || fallback.linkText,
+      linkHref: optionalPagePath(item?.linkHref, fallback.linkHref || '/industries'),
+      image: imagePath(item?.image) || fallback.image,
+      imageAlt: cleanText(item?.imageAlt, 200) || fallback.imageAlt || '',
+    };
+  });
+
+  return {
+    seo: {
+      metaTitle: cleanText(rawSeo.metaTitle, 120) || defaults.seo.metaTitle,
+      metaDescription: cleanText(rawSeo.metaDescription, 320) || defaults.seo.metaDescription,
+    },
+    hero: {
+      heading: cleanText(rawHero.heading, 120) || defaults.hero.heading,
+      headingTag: normalizeTextTag(rawHero.headingTag, 'h1'),
+      headingFontSize: normalizeFontSizePx(rawHero.headingFontSize),
+      subheading: cleanText(rawHero.subheading, 300) || defaults.hero.subheading,
+      subheadingTag: normalizeTextTag(rawHero.subheadingTag, 'h2'),
+      subheadingFontSize: normalizeFontSizePx(rawHero.subheadingFontSize),
+      p1: cleanText(rawHero.p1, 2000) || defaults.hero.p1,
+      p1Tag: normalizeTextTag(rawHero.p1Tag, 'p'),
+      p1FontSize: normalizeFontSizePx(rawHero.p1FontSize),
+      p2: cleanText(rawHero.p2, 2000) || defaults.hero.p2,
+      p2Tag: normalizeTextTag(rawHero.p2Tag, 'p'),
+      p2FontSize: normalizeFontSizePx(rawHero.p2FontSize),
+      backdropImage: imagePath(rawHero.backdropImage) || defaults.hero.backdropImage,
+      image: imagePath(rawHero.image) || defaults.hero.image,
+      imageAlt: cleanText(rawHero.imageAlt, 200) || defaults.hero.imageAlt,
+    },
+    stats: stats.length ? stats : defaults.stats.map((item) => ({
+      ...item,
+      valueTag: 'p',
+      labelTag: 'p',
+      valueFontSize: '',
+      labelFontSize: '',
+    })),
+    contactSection: {
+      heading: cleanText(rawContact.heading, 160) || defaults.contactSection.heading,
+      headingTag: normalizeTextTag(rawContact.headingTag, 'h2'),
+      headingFontSize: normalizeFontSizePx(rawContact.headingFontSize),
+      intro: cleanText(rawContact.intro, 2000) || defaults.contactSection.intro,
+      introTag: normalizeTextTag(rawContact.introTag, 'p'),
+      introFontSize: normalizeFontSizePx(rawContact.introFontSize),
+      followText: cleanText(rawContact.followText, 160) || defaults.contactSection.followText,
+      followTextTag: normalizeTextTag(rawContact.followTextTag, 'p'),
+      followTextFontSize: normalizeFontSizePx(rawContact.followTextFontSize),
+    },
+    features: features.length ? features : featureDefaults,
+  };
+}
+
 export function normalizeCatalog(input) {
   const source = input && typeof input === 'object' ? input : {};
   const industries = normalizeIndustries(source.industries);
@@ -1019,7 +1282,8 @@ export function normalizeCatalog(input) {
   const products = normalizeProducts(source.products, industries);
   const heroSlides = normalizeHeroSlides(source.heroSlides);
   const home = normalizeHomePage(source.home);
-  return { home, heroSlides, products, industries };
+  const about = normalizeAboutPage(source.about);
+  return { home, about, heroSlides, products, industries };
 }
 
 export function presentCatalog(doc) {
@@ -1082,6 +1346,7 @@ export function presentCatalog(doc) {
 
   return {
     home: doc.home ? normalizeHomePage(doc.home) : DEFAULT_HOME_PAGE,
+    about: doc.about ? normalizeAboutPage(doc.about) : DEFAULT_ABOUT_PAGE,
     heroSlides: (doc.heroSlides || []).map((slide) => ({ ...slide })),
     products,
     industries,

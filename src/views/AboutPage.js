@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useCatalog } from '../context/CatalogContext';
+import { DEFAULT_ABOUT_PAGE } from '../data/catalogContent';
 import { absoluteUrl, configuredContact, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './AboutPage.module.css';
@@ -24,20 +26,43 @@ function TextLink({ href, children }) {
   );
 }
 
-const stats = [
-  { value: 'CUSTOM', label: 'Packaging formats' },
-  { value: 'MULTI', label: 'Industry collections' },
-  { value: 'QUOTE', label: 'Project-led quoting' },
-  { value: '1,000', label: 'pcs MOQ' },
-];
+function TextTag({ tag = 'p', children, className, id, fontSize }) {
+  const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
+  const Tag = allowed ? tag : 'p';
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
+    >
+      {children}
+    </Tag>
+  );
+}
 
 export default function AboutPage() {
+  const { about: aboutFromCatalog } = useCatalog();
+  const about = aboutFromCatalog || DEFAULT_ABOUT_PAGE;
+  const hero = about.hero || DEFAULT_ABOUT_PAGE.hero;
+  const stats = Array.isArray(about.stats) && about.stats.length
+    ? about.stats
+    : DEFAULT_ABOUT_PAGE.stats;
+  const contactSection = about.contactSection || DEFAULT_ABOUT_PAGE.contactSection;
+  const features = Array.isArray(about.features) && about.features.length
+    ? about.features
+    : DEFAULT_ABOUT_PAGE.features;
+  const seo = about.seo || DEFAULT_ABOUT_PAGE.seo;
+
   usePageMeta({
-    title: 'About Box Studio | Custom Packaging',
+    title: seo.metaTitle || 'About Box Studio | Custom Packaging',
     description:
-      'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, healthcare, food and retail brands. Production is based in Karachi, with service for United States brands.',
+      seo.metaDescription
+      || 'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, healthcare, food and retail brands. Production is based in Karachi, with service for United States brands.',
     path: '/about',
-    image: absoluteUrl('/images/about/beauty-collection.webp'),
+    image: (() => {
+      const src = hero.image || '/images/about/beauty-collection.webp';
+      return /^https?:\/\//i.test(src) ? src : absoluteUrl(src);
+    })(),
   });
 
   return (
@@ -45,33 +70,36 @@ export default function AboutPage() {
       <section className={styles.hero} aria-labelledby="about-heading">
         <div className={styles.heroCopy}>
           <div className={styles.heroBackdrop} aria-hidden="true">
-            <img src="/images/about/beauty-collection.webp" alt="" loading="eager" decoding="async" />
+            <img
+              src={hero.backdropImage || hero.image}
+              alt=""
+              loading="eager"
+              decoding="async"
+            />
           </div>
           <div className={styles.heroCard}>
-            <h1 id="about-heading">About Box Studio</h1>
-            <h2>
-              Box Studio is a packaging partner for the design, development and
-              manufacture of custom printed boxes
-            </h2>
-            <p>
-              From first concept through production, Box Studio works with beauty,
-              skincare, fragrance, healthcare, food and retail brands to design and
-              supply packaging shaped around the product it holds. We focus on clear
-              structures, print-ready finishes and a quote-led path from sample brief
-              to finished run.
-            </p>
-            <p>
-              Folding cartons, rigid boxes, kraft formats, sleeves, trays, gift sets
-              and related print finishing are developed around your dimensions,
-              materials and brand presentation — then quoted for manufacture and
-              shipping to your delivery address.
-            </p>
+            <TextTag
+              id="about-heading"
+              tag={hero.headingTag || 'h1'}
+              fontSize={hero.headingFontSize}
+            >
+              {hero.heading}
+            </TextTag>
+            <TextTag tag={hero.subheadingTag || 'h2'} fontSize={hero.subheadingFontSize}>
+              {hero.subheading}
+            </TextTag>
+            <TextTag tag={hero.p1Tag || 'p'} fontSize={hero.p1FontSize}>
+              {hero.p1}
+            </TextTag>
+            <TextTag tag={hero.p2Tag || 'p'} fontSize={hero.p2FontSize}>
+              {hero.p2}
+            </TextTag>
           </div>
         </div>
         <div className={styles.heroMedia}>
           <img
-            src="/images/about/beauty-collection.webp"
-            alt="Custom Box Studio beauty packaging collection."
+            src={hero.image}
+            alt={hero.imageAlt || ''}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -81,28 +109,29 @@ export default function AboutPage() {
 
       <section className={styles.stats} aria-label="Box Studio at a glance">
         {stats.map((item) => (
-          <div key={item.label} className={styles.stat}>
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
+          <div key={`${item.value}-${item.label}`} className={styles.stat}>
+            <strong style={item.valueFontSize ? { fontSize: `${item.valueFontSize}px` } : undefined}>
+              {item.value}
+            </strong>
+            <span style={item.labelFontSize ? { fontSize: `${item.labelFontSize}px` } : undefined}>
+              {item.label}
+            </span>
           </div>
         ))}
       </section>
 
       <section className={styles.proof} aria-labelledby="about-contact-heading">
         <div className={styles.proofInner}>
-          <h2 id="about-contact-heading">Company details &amp; contact</h2>
-          <p>
-            Box Studio ({site.name}) is a custom packaging company serving brands in the{' '}
-            {site.areaServed}. Manufacturing and production operations are based in{' '}
-            <strong>{site.productionLocation}</strong>
-            {site.usPresence ? (
-              <>
-                , with a United States market presence in <strong>{site.usPresence}</strong>
-              </>
-            ) : null}
-            . Country-of-origin details for each order are confirmed on production documents and
-            shipping paperwork.
-          </p>
+          <TextTag
+            id="about-contact-heading"
+            tag={contactSection.headingTag || 'h2'}
+            fontSize={contactSection.headingFontSize}
+          >
+            {contactSection.heading}
+          </TextTag>
+          <TextTag tag={contactSection.introTag || 'p'} fontSize={contactSection.introFontSize}>
+            {contactSection.intro}
+          </TextTag>
           <dl className={styles.proofList}>
             {contact.address ? (
               <div>
@@ -133,8 +162,8 @@ export default function AboutPage() {
               </div>
             ) : null}
           </dl>
-          <p>
-            Follow Box Studio on{' '}
+          <TextTag tag={contactSection.followTextTag || 'p'} fontSize={contactSection.followTextFontSize}>
+            {contactSection.followText}{' '}
             <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
@@ -147,74 +176,34 @@ export default function AboutPage() {
               Facebook
             </a>
             .
-          </p>
+          </TextTag>
         </div>
       </section>
 
       <div className={styles.featuresWrap}>
-        <section className={styles.feature}>
-          <div className={styles.featureCopy}>
-            <h2>End-to-end support for your brand</h2>
-            <p>
-              With a clear focus on structure, materials and finishing detail, Box
-              Studio supports brands from early packaging direction through artwork
-              guidance and production quoting — so teams get direct feedback and a
-              practical path to finished packaging.
-            </p>
-            <TextLink href="/industries">Discover packaging by industry</TextLink>
-          </div>
-          <div className={styles.featureMedia}>
-            <img
-              src="/images/about/brow-products.webp"
-              alt="Custom brow product packaging from Box Studio."
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </section>
-
-        <section className={styles.feature}>
-          <div className={styles.featureCopy}>
-            <h2>Where is packaging produced and shipped?</h2>
-            <p>
-              Custom packaging is manufactured in {site.productionLocation}. Finished
-              orders are packed and shipped to the delivery address confirmed on your
-              quote. Lead times, freight method, and country-of-origin marking are
-              confirmed before production starts — including any sample or proof step
-              you request.
-            </p>
-            <TextLink href="/quote">Request a packaging quote</TextLink>
-          </div>
-          <div className={styles.featureMedia}>
-            <img
-              src="/images/about/tottles-bottles.webp"
-              alt="Custom bottle and tottle packaging formats from Box Studio."
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </section>
-
-        <section className={styles.feature}>
-          <div className={styles.featureCopy}>
-            <h2>Production-ready packaging capabilities</h2>
-            <p>
-              The Box Studio portfolio includes folding cartons, rigid boxes, kraft
-              packaging, sleeves and trays, gift formats and related print finishes.
-              Brands choose a structure, confirm dimensions and materials, then
-              request a quote for production. Minimum order quantity is 1,000 pcs.
-            </p>
-            <TextLink href="/industries">Browse by industry</TextLink>
-          </div>
-          <div className={styles.featureMedia}>
-            <img
-              src="/images/about/compacts-palettes-kits.webp"
-              alt="Custom compact, palette and kit packaging from Box Studio."
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </section>
+        {features.map((feature) => (
+          <section key={feature.id} className={styles.feature}>
+            <div className={styles.featureCopy}>
+              <TextTag tag={feature.headingTag || 'h2'} fontSize={feature.headingFontSize}>
+                {feature.heading}
+              </TextTag>
+              <TextTag tag={feature.copyTag || 'p'} fontSize={feature.copyFontSize}>
+                {feature.copy}
+              </TextTag>
+              {feature.linkText ? (
+                <TextLink href={feature.linkHref || '/industries'}>{feature.linkText}</TextLink>
+              ) : null}
+            </div>
+            <div className={styles.featureMedia}>
+              <img
+                src={feature.image}
+                alt={feature.imageAlt || ''}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

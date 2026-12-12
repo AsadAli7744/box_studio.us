@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/admin/home', label: 'Home CMS' },
   { href: '/admin/industries', label: 'Industries CMS' },
   { href: '/admin/products', label: 'Products CMS' },
+  { href: '/admin/about', label: 'About CMS' },
 ];
 
 export default function CmsNavbar({
