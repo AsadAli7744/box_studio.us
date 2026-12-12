@@ -14,6 +14,7 @@ import {
 } from '../../data/catalogContent';
 import { industryPathSlug } from '../../data/industries';
 import industriesPageStyles from '../../views/IndustriesPage.module.css';
+import CmsNavbar from './CmsNavbar';
 import styles from './IndustriesCmsEditor.module.css';
 
 const STORAGE_KEY = 'boxstudio-admin-login';
@@ -628,67 +629,80 @@ export default function IndustriesCmsEditor() {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <div className={styles.topbarLeft}>
-          <strong>Industries CMS</strong>
-          <span>
-            <b className={styles.sourceBadge}>{source === 'postgres' ? 'Postgres' : 'Catalog'}</b>
-            {updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleString()}` : ''}
-          </span>
-        </div>
-        <div className={styles.topbarActions}>
-          {error ? <span className={styles.statusError}>{error}</span> : null}
-          {status && !dirty ? <span className={styles.status}>{status}</span> : null}
-          <Link href="/industries" className="btn btn-ghost btn-sm" target="_blank">View live</Link>
-          <Link href="/admin/home" className="btn btn-ghost btn-sm">Home CMS</Link>
-          <Link href="/admin/products" className="btn btn-ghost btn-sm">Products CMS</Link>
-          <Link href="/admin" className="btn btn-ghost btn-sm">Catalog admin</Link>
-        </div>
-      </header>
-
-      <div className={styles.workspace}>
-        <aside className={styles.sidebar}>
-          <button
-            type="button"
-            className={`${styles.listItem} ${selected === 'landing' ? styles.isSelected : ''}`.trim()}
-            onClick={() => setSelected('landing')}
+      <CmsNavbar active="/admin/industries" liveHref="/industries">
+        {(error || (status && !dirty)) ? (
+          <span className={error ? styles.statusError : styles.status}>{error || status}</span>
+        ) : null}
+        <button
+          type="button"
+          className={`${styles.toolbarChip} ${selected === 'landing' ? styles.isSelected : ''}`.trim()}
+          onClick={() => setSelected('landing')}
+        >
+          Landing page
+        </button>
+        <label className={styles.toolbarField}>
+          <span>Industry</span>
+          <select
+            value={selected === 'landing' ? '' : String(selectedIndex)}
+            onChange={(event) => {
+              const value = event.target.value;
+              if (value === '') {
+                setSelected('landing');
+                return;
+              }
+              setSelected(Number(value));
+              setQuery('');
+            }}
           >
-            <span className={styles.landingIcon}>IN</span>
-            <span><strong>Landing page</strong><small>/industries</small></span>
-          </button>
+            <option value="">Landing page</option>
+            {items.map((item, index) => (
+              <option key={`${item.slug || 'industry'}-${index}`} value={index}>
+                {item.name || item.title || `Industry ${index + 1}`}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={styles.toolbarField}>
+          <span>Search</span>
           <input
-            className={styles.search}
             type="search"
             value={query}
-            placeholder="Search industries"
+            placeholder="Filter industries"
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className={styles.industryList}>
-            {filteredItems.map(({ item, index }) => (
-              <button
-                key={`${item.slug || 'new'}-${index}`}
-                type="button"
-                className={`${styles.listItem} ${selectedIndex === index ? styles.isSelected : ''}`.trim()}
-                onClick={() => setSelected(index)}
-              >
-                <img src={item.image || '/images/cat-all.jpg'} alt="" />
-                <span>
-                  <strong>{item.name || item.title || 'New industry'}</strong>
-                  <small>/{item.pathSlug || item.slug || 'new-industry'}</small>
-                </span>
-              </button>
-            ))}
-          </div>
-          <button type="button" className={styles.addIndustry} onClick={addIndustry}>+ Add industry</button>
+        </label>
+        {query.trim() ? (
+          <label className={styles.toolbarField}>
+            <span>Matches</span>
+            <select
+              value={selectedIndex >= 0 ? String(selectedIndex) : ''}
+              onChange={(event) => {
+                if (event.target.value === '') return;
+                setSelected(Number(event.target.value));
+              }}
+            >
+              <option value="" disabled>Select match</option>
+              {filteredItems.map(({ item, index }) => (
+                <option key={`match-${item.slug || index}`} value={index}>
+                  {item.name || item.title || item.slug}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        <div className={styles.toolbarActions}>
+          <button type="button" className="btn btn-dark btn-sm" onClick={addIndustry}>+ Add industry</button>
           {selectedIndex >= 0 ? (
-            <div className={styles.sidebarActions}>
-              <button type="button" onClick={() => moveSelected(-1)} disabled={selectedIndex === 0}>Move up</button>
-              <button type="button" onClick={() => moveSelected(1)} disabled={selectedIndex === items.length - 1}>Move down</button>
-              <button type="button" className={styles.dangerBtn} onClick={removeSelected}>Remove</button>
-            </div>
+            <>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSelected(-1)} disabled={selectedIndex === 0}>Move up</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSelected(1)} disabled={selectedIndex === items.length - 1}>Move down</button>
+              <button type="button" className={`btn btn-ghost btn-sm ${styles.dangerBtn}`} onClick={removeSelected}>Remove</button>
+            </>
           ) : null}
-        </aside>
+        </div>
+      </CmsNavbar>
 
+      <div className={styles.workspace}>
         <main className={styles.main}>
           <p className={styles.hint}>
             Click text to edit it in place. Hover an image and choose Change to replace it.
@@ -1000,7 +1014,7 @@ export default function IndustriesCmsEditor() {
                 </section>
               </div>
             ) : (
-              <div className={styles.emptyState}>Select an industry from the sidebar.</div>
+              <div className={styles.emptyState}>Select an industry from the navbar.</div>
             )}
           </div>
         </main>

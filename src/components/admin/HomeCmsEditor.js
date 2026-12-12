@@ -17,6 +17,7 @@ import HcpHomePageStyles from '../../views/HcpHomePage.module.css';
 import homeFeaturesStyles from '../HomeFeatures.module.css';
 import howItWorksStyles from '../HowItWorksAdvanced.module.css';
 import testimonialsStyles from '../Testimonials.module.css';
+import CmsNavbar from './CmsNavbar';
 import styles from './HomeCmsEditor.module.css';
 
 const STORAGE_KEY = 'boxstudio-admin-login';
@@ -506,31 +507,12 @@ export default function HomeCmsEditor() {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <div className={styles.topbarLeft}>
-          <strong>Home page CMS</strong>
-          <span>
-            {dbConfigured ? 'Postgres' : 'Catalog fallback'}
-            {updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleString()}` : ''}
-          </span>
-        </div>
-        <div className={styles.topbarActions}>
-          {error ? <span className={styles.statusError}>{error}</span> : null}
-          {status && !dirty ? <span className={styles.status}>{status}</span> : null}
-          <Link href="/" className="btn btn-ghost btn-sm" target="_blank">
-            View live
-          </Link>
-          <Link href="/admin/industries" className="btn btn-ghost btn-sm">
-            Industries CMS
-          </Link>
-          <Link href="/admin/products" className="btn btn-ghost btn-sm">
-            Products CMS
-          </Link>
-          <Link href="/admin" className="btn btn-ghost btn-sm">
-            Catalog admin
-          </Link>
-        </div>
-      </header>
+      <CmsNavbar active="/admin/home" liveHref="/" />
+      {(error || (status && !dirty)) ? (
+        <p className={error ? styles.statusError : styles.status} style={{ margin: 0, padding: '0.55rem 1.15rem' }}>
+          {error || status}
+        </p>
+      ) : null}
 
       <div className={styles.canvas}>
         <p className={styles.hint}>

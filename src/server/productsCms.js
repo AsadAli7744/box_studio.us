@@ -7,17 +7,21 @@ import { getIndustriesContent } from './industriesCms';
 const PRODUCTS_PAGE_SLUG = 'products';
 
 async function resolveIndustries() {
+  let catalogIndustries = [];
+  try {
+    catalogIndustries = readCatalog()?.industries || [];
+  } catch {
+    catalogIndustries = [];
+  }
+
   try {
     const industries = await getIndustriesContent();
     if (industries?.content?.items?.length) return industries.content.items;
   } catch {
     // Fall through to catalog industries.
   }
-  try {
-    return readCatalog()?.industries || [];
-  } catch {
-    return [];
-  }
+
+  return catalogIndustries;
 }
 
 function seedProductsFromCatalog(industries) {

@@ -10,9 +10,26 @@ import {
   slugify,
   TEXT_TAG_OPTIONS,
 } from '../../data/catalogContent';
+import { useCatalog } from '../../context/CatalogContext';
+import { listedIndustries } from '../../data/industries';
+import CmsNavbar from './CmsNavbar';
 import styles from './ProductsCmsEditor.module.css';
 
 const STORAGE_KEY = 'boxstudio-admin-login';
+
+function industriesFromProducts(products = []) {
+  const seen = new Map();
+  for (const product of products) {
+    const slug = String(product?.industry || '').trim();
+    if (!slug || seen.has(slug)) continue;
+    seen.set(slug, {
+      slug,
+      name: product.industryLabel || product.industryHeading || slug,
+      title: product.industryHeading || product.industryLabel || slug,
+    });
+  }
+  return [...seen.values()];
+}
 
 function authHeaders(username, password, json = false) {
   const headers = { 'x-admin-user': username, 'x-admin-key': password };
@@ -327,6 +344,7 @@ function uniqueSlug(base, items) {
 }
 
 export default function ProductsCmsEditor() {
+  const { industries: catalogIndustries } = useCatalog();
   const emptyContent = useMemo(() => ({ items: [] }), []);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -353,9 +371,17 @@ export default function ProductsCmsEditor() {
   const dirty = useMemo(() => !sameContent(content, baseline), [content, baseline]);
   const selectedIndex = items.findIndex((item) => item.slug === selectedSlug);
   const product = selectedIndex >= 0 ? items[selectedIndex] : null;
+
+  const industryOptions = useMemo(() => {
+    if (industries.length) return industries;
+    const fromCatalog = listedIndustries(catalogIndustries || []);
+    if (fromCatalog.length) return fromCatalog;
+    return industriesFromProducts(items);
+  }, [industries, catalogIndustries, items]);
+
   const industryProducts = useMemo(() => items
     .map((item, index) => ({ item, index }))
-    .filter(({ item }) => item.industry === selectedIndustry), [items, selectedIndustry]);
+    .filter(({ item }) => !selectedIndustry || item.industry === selectedIndustry), [items, selectedIndustry]);
   const filteredProducts = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return industryProducts.filter(({ item }) => (
@@ -363,6 +389,17 @@ export default function ProductsCmsEditor() {
     ));
   }, [industryProducts, query]);
   const selectedIndustryPosition = industryProducts.findIndex(({ index }) => index === selectedIndex);
+
+  useEffect(() => {
+    if (selectedIndustry || !industryOptions.length) return;
+    const firstIndustry = industryOptions[0]?.slug || '';
+    if (!firstIndustry) return;
+    setSelectedIndustry(firstIndustry);
+    if (!selectedSlug) {
+      const firstProduct = items.find((item) => item.industry === firstIndustry);
+      setSelectedSlug(firstProduct?.slug || items[0]?.slug || '');
+    }
+  }, [industryOptions, selectedIndustry, selectedSlug, items]);
 
   const patchContent = useCallback((updater) => {
     setContent((current) => (typeof updater === 'function' ? updater(current) : updater));
@@ -398,11 +435,14 @@ export default function ProductsCmsEditor() {
       }
       if (!response.ok) throw new Error(data.error || 'Could not load Products CMS.');
       const next = data.content || emptyContent;
-      const nextIndustries = Array.isArray(data.industries) ? data.industries : [];
-      const firstIndustry = nextIndustries[0]?.slug || next.items?.[0]?.industry || '';
-      const firstProduct = (next.items || []).find((item) => item.industry === firstIndustry);
-      setContent(next);
-      setBaseline(next);
+      const nextItems = Array.isArray(next.items) ? next.items : [];
+      const nextIndustries = Array.isArray(data.industries) && data.industries.length
+        ? data.industries
+        : industriesFromProducts(nextItems);
+      const firstIndustry = nextIndustries[0]?.slug || nextItems[0]?.industry || '';
+      const firstProduct = nextItems.find((item) => item.industry === firstIndustry) || nextItems[0];
+      setContent({ items: nextItems });
+      setBaseline({ items: nextItems });
       setIndustries(nextIndustries);
       setStructures(Array.isArray(data.structures) ? data.structures : []);
       setMaterials(Array.isArray(data.materials) ? data.materials : []);
@@ -583,81 +623,74 @@ export default function ProductsCmsEditor() {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.topbar}>
-        <div className={styles.topbarLeft}>
-          <strong>Products CMS</strong>
-          <span>
-            <b className={styles.sourceBadge}>{source === 'postgres' ? 'Postgres' : 'Catalog'}</b>
-            {updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleString()}` : ''}
-          </span>
-        </div>
-        <div className={styles.topbarActions}>
-          {error ? <span className={styles.statusError}>{error}</span> : null}
-          {status && !dirty ? <span className={styles.status}>{status}</span> : null}
-          {product?.slug ? <Link href={`/${product.slug}`} className="btn btn-ghost btn-sm" target="_blank">View live</Link> : null}
-          <Link href="/admin/home" className="btn btn-ghost btn-sm">Home CMS</Link>
-          <Link href="/admin/industries" className="btn btn-ghost btn-sm">Industries CMS</Link>
-          <Link href="/admin" className="btn btn-ghost btn-sm">Catalog admin</Link>
-        </div>
-      </header>
-
-      <div className={styles.workspace}>
-        <aside className={styles.sidebar}>
-          <span className={styles.sidebarLabel}>Industries</span>
-          <div className={styles.industryTabs}>
-            {industries.map((industry) => {
+      <CmsNavbar active="/admin/products" liveHref={product?.slug ? `/${product.slug}` : '/industries'}>
+        {(error || (status && !dirty)) ? (
+          <span className={error ? styles.statusError : styles.status}>{error || status}</span>
+        ) : null}
+        <label className={styles.toolbarField}>
+          <span>Industry</span>
+          <select
+            aria-label="Select industry"
+            value={selectedIndustry}
+            onChange={(event) => {
+              const nextIndustry = event.target.value;
+              setSelectedIndustry(nextIndustry);
+              setSelectedSlug(items.find((item) => item.industry === nextIndustry)?.slug || '');
+              setQuery('');
+            }}
+          >
+            {!industryOptions.length ? <option value="">No industries loaded</option> : null}
+            {industryOptions.map((industry) => {
               const count = items.filter((item) => item.industry === industry.slug).length;
               return (
-                <button
-                  key={industry.slug}
-                  type="button"
-                  className={selectedIndustry === industry.slug ? styles.isSelected : ''}
-                  onClick={() => {
-                    setSelectedIndustry(industry.slug);
-                    setSelectedSlug(items.find((item) => item.industry === industry.slug)?.slug || '');
-                    setQuery('');
-                  }}
-                >
-                  <span>{industry.name || industry.title || industry.slug}</span>
-                  <small>{count}</small>
-                </button>
+                <option key={industry.slug} value={industry.slug}>
+                  {industry.name || industry.title || industry.slug} ({count})
+                </option>
               );
             })}
-          </div>
+          </select>
+        </label>
+        <label className={styles.toolbarField}>
+          <span>Product</span>
+          <select
+            aria-label="Select product"
+            value={selectedSlug}
+            onChange={(event) => setSelectedSlug(event.target.value)}
+          >
+            {!filteredProducts.length ? (
+              <option value="">{selectedIndustry ? 'No products in this industry' : 'Select an industry'}</option>
+            ) : null}
+            {filteredProducts.map(({ item }) => (
+              <option key={item.slug} value={item.slug}>
+                {item.name || item.slug}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={styles.toolbarField}>
+          <span>Search</span>
           <input
-            className={styles.search}
             type="search"
             value={query}
-            placeholder="Search products"
+            placeholder="Filter products"
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className={styles.productList}>
-            {filteredProducts.map(({ item, index }) => (
-              <button
-                key={`${item.slug}-${index}`}
-                type="button"
-                className={`${styles.listItem} ${selectedIndex === index ? styles.isSelected : ''}`.trim()}
-                onClick={() => setSelectedSlug(item.slug)}
-              >
-                <img src={item.images?.[0]?.src || '/images/cat-all.jpg'} alt="" />
-                <span>
-                  <strong>{item.name || 'New product'}</strong>
-                  <small>/{item.slug || 'new-product'}</small>
-                </span>
-              </button>
-            ))}
-            {!filteredProducts.length ? <p className={styles.noProducts}>No products in this industry.</p> : null}
-          </div>
-          <button type="button" className={styles.addProduct} onClick={addProduct}>+ Add product</button>
+        </label>
+        <div className={styles.toolbarActions}>
+          <button type="button" className="btn btn-dark btn-sm" onClick={addProduct} disabled={!selectedIndustry}>
+            + Add product
+          </button>
           {selectedIndex >= 0 ? (
-            <div className={styles.sidebarActions}>
-              <button type="button" onClick={() => moveSelected(-1)} disabled={selectedIndustryPosition <= 0}>Move up</button>
-              <button type="button" onClick={() => moveSelected(1)} disabled={selectedIndustryPosition >= industryProducts.length - 1}>Move down</button>
-              <button type="button" className={styles.dangerBtn} onClick={removeSelected}>Remove product</button>
-            </div>
+            <>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSelected(-1)} disabled={selectedIndustryPosition <= 0}>Move up</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => moveSelected(1)} disabled={selectedIndustryPosition >= industryProducts.length - 1}>Move down</button>
+              <button type="button" className={`btn btn-ghost btn-sm ${styles.dangerBtn}`} onClick={removeSelected}>Remove</button>
+            </>
           ) : null}
-        </aside>
+        </div>
+      </CmsNavbar>
 
+      <div className={styles.workspace}>
         <main className={styles.main}>
           <p className={styles.hint}>
             Click product text to edit it in place. Hover an image to replace it, and use the text controls
@@ -780,7 +813,9 @@ export default function ProductsCmsEditor() {
                       patchProduct(selectedIndex, { industry: event.target.value });
                       setSelectedIndustry(event.target.value);
                     }}>
-                      {industries.map((industry) => <option key={industry.slug} value={industry.slug}>{industry.name || industry.title}</option>)}
+                      {industryOptions.map((industry) => (
+                        <option key={industry.slug} value={industry.slug}>{industry.name || industry.title}</option>
+                      ))}
                     </select>
                   </Field>
                   <Field label="Structure">
@@ -884,7 +919,7 @@ export default function ProductsCmsEditor() {
                               })}
                             />
                             <img src={candidate.images?.[0]?.src || '/images/cat-all.jpg'} alt="" />
-                            <span><strong>{candidate.name}</strong><small>{industries.find((industry) => industry.slug === candidate.industry)?.name || candidate.industry}</small></span>
+                            <span><strong>{candidate.name}</strong><small>{industryOptions.find((industry) => industry.slug === candidate.industry)?.name || candidate.industry}</small></span>
                           </label>
                           {checked ? (
                             <input
@@ -975,7 +1010,7 @@ export default function ProductsCmsEditor() {
                 </section>
               </>
             ) : (
-              <div className={styles.emptyState}>Select a product from the sidebar or add one to this industry.</div>
+              <div className={styles.emptyState}>Select a product from the navbar or add one to this industry.</div>
             )}
           </div>
         </main>

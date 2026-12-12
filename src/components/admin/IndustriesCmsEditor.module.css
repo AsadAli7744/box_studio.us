@@ -69,36 +69,64 @@
 }
 
 .workspace {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  align-items: start;
-  width: min(1580px, 100%);
-  margin: 0 auto;
+  width: min(1280px, calc(100% - 1.5rem));
+  margin: 1rem auto 2.5rem;
 }
 
-.sidebar {
-  position: sticky;
-  top: 4.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  height: calc(100vh - 4.25rem);
-  padding: 1rem;
-  overflow: auto;
-  border-right: 1px solid var(--cms-line);
-  background: #f8faf9;
-}
-
-.search {
-  width: 100%;
-  margin: 0.35rem 0;
-  padding: 0.58rem 0.7rem;
+.toolbarChip {
   border: 1px solid var(--cms-line);
-  border-radius: 0.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cms-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+.toolbarChip.isSelected {
+  border-color: var(--cms-accent);
+  background: var(--cms-accent);
+  color: #fff;
+}
+
+.toolbarField {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 11rem;
+}
+
+.toolbarField span {
+  color: var(--cms-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.toolbarField select,
+.toolbarField input {
+  min-width: 12rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--cms-line);
+  border-radius: 0.45rem;
   background: #fff;
   color: var(--cms-ink);
   font: inherit;
   font-size: 0.85rem;
+}
+
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.dangerBtn {
+  color: #9b1c1c !important;
 }
 
 .industryList {
@@ -215,7 +243,7 @@
 
 .main {
   min-width: 0;
-  padding: 1rem;
+  padding: 0;
 }
 
 .hint {
@@ -766,36 +794,15 @@
 }
 
 @media (max-width: 1100px) {
-  .workspace {
-    grid-template-columns: 230px minmax(0, 1fr);
-  }
-
   .itemMetaPanel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .topbar,
-  .workspace {
-    display: block;
-  }
-
-  .sidebar {
-    position: static;
-    height: auto;
-    max-height: 24rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--cms-line);
-  }
-
-  .topbarActions {
-    justify-content: flex-start;
-    margin-top: 0.6rem;
-  }
-
-  .main {
-    padding: 0.65rem;
+  .toolbarActions {
+    margin-left: 0;
+    width: 100%;
   }
 
   .itemMetaPanel,
