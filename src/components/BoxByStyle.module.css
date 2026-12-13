@@ -29,7 +29,7 @@
 
 .header h2 {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display, futura-pt, sans-serif);
+  font-family: var(--font-display, Epilogue, sans-serif);
   font-size: clamp(1.7rem, 3vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.03em;

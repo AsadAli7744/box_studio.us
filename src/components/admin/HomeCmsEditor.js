@@ -15,6 +15,7 @@ import { useCatalog } from '../../context/CatalogContext';
 import { DEFAULT_PACK_COLUMNS } from '../SlidingPackColumns';
 import HcpHomePageStyles from '../../views/HcpHomePage.module.css';
 import homeFeaturesStyles from '../HomeFeatures.module.css';
+import homeShowcaseStyles from '../HomeShowcase.module.css';
 import howItWorksStyles from '../HowItWorksAdvanced.module.css';
 import testimonialsStyles from '../Testimonials.module.css';
 import CmsNavbar from './CmsNavbar';
@@ -320,8 +321,32 @@ function sameHome(left, right) {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
+const DEFAULT_INDUSTRY_POINTS = [
+  'Custom structures',
+  'Print-ready finishes',
+  'Quote-led production',
+];
+
+function industryCardPoints(industry, products) {
+  const related = (Array.isArray(products) ? products : [])
+    .filter((product) => product?.industry === industry.slug)
+    .map((product) => String(product?.name || '').trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  if (related.length) return related;
+
+  const fromIntro = String(industry?.intro || '')
+    .split(/[.;]/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 18 && part.length < 56)
+    .slice(0, 3);
+  if (fromIntro.length >= 2) return fromIntro;
+
+  return DEFAULT_INDUSTRY_POINTS;
+}
+
 export default function HomeCmsEditor() {
-  const { industries: industryDefs } = useCatalog();
+  const { industries: industryDefs, products } = useCatalog();
   const industries = useMemo(() => listedIndustries(industryDefs), [industryDefs]);
 
   const [username, setUsername] = useState('');
@@ -335,6 +360,7 @@ export default function HomeCmsEditor() {
   const [uploadingKey, setUploadingKey] = useState('');
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
+  const [showcaseIndex, setShowcaseIndex] = useState(0);
   const slideInputRef = useRef(null);
 
   const dirty = useMemo(() => !sameHome(home, baseline), [home, baseline]);
@@ -471,11 +497,26 @@ export default function HomeCmsEditor() {
 
   const hero = home.hero || {};
   const industriesSection = home.industriesSection || {};
+  const showcaseSection = home.showcaseSection || DEFAULT_HOME_PAGE.showcaseSection || { items: [] };
+  const showcaseItems = Array.isArray(showcaseSection.items) ? showcaseSection.items : [];
   const featuresSection = home.featuresSection || {};
   const howItWorksSection = home.howItWorksSection || {};
   const testimonialsSection = home.testimonialsSection || {};
   const faqs = Array.isArray(home.faqs) ? home.faqs : [];
   const seo = home.seo || {};
+
+  function patchShowcaseItem(index, patch) {
+    patchHome((current) => {
+      const section = current.showcaseSection || DEFAULT_HOME_PAGE.showcaseSection || { items: [] };
+      const items = Array.isArray(section.items) ? [...section.items] : [];
+      const nextPatch = typeof patch === 'function' ? patch(items[index] || {}) : patch;
+      items[index] = { ...(items[index] || {}), ...nextPatch };
+      return {
+        ...current,
+        showcaseSection: { ...section, items },
+      };
+    });
+  }
 
   if (locked) {
     return (
@@ -729,163 +770,340 @@ export default function HomeCmsEditor() {
               />
             </header>
             <ul className={HcpHomePageStyles.industryPairs}>
-              {industries.slice(0, 8).map((item) => (
-                <li key={item.slug} className={HcpHomePageStyles.industryPairCard}>
-                  <div
-                    className={HcpHomePageStyles.industryPairMedia}
-                    style={item.heroBg ? { backgroundColor: item.heroBg } : undefined}
-                  >
-                    <img src={item.image} alt="" loading="lazy" />
-                  </div>
-                  <div className={HcpHomePageStyles.industryPairBody}>
-                    <h3>{item.name || item.title}</h3>
-                  </div>
-                </li>
-              ))}
+              {industries.slice(0, 9).map((item) => {
+                const points = industryCardPoints(item, products);
+                return (
+                  <li key={item.slug} className={HcpHomePageStyles.industryPairCard}>
+                    <div className={HcpHomePageStyles.industryPairLink}>
+                      <div className={HcpHomePageStyles.industryPairMedia}>
+                        <img src={item.image} alt="" loading="lazy" />
+                      </div>
+                      <div className={HcpHomePageStyles.industryPairBody}>
+                        <h3>{item.name || item.title}</h3>
+                        <ul className={HcpHomePageStyles.industryPairPoints}>
+                          {points.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                        <span className={HcpHomePageStyles.industryPairAction}>
+                          Explore
+                        </span>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
+            {industries.length > 9 ? (
+              <div className={HcpHomePageStyles.industryPairsMore}>
+                <span className={HcpHomePageStyles.industryPairsMoreBtn}>
+                  See all industries
+                </span>
+              </div>
+            ) : null}
           </div>
         </section>
 
-        {/* Why Box Studio */}
+        {/* Featured packaging slides */}
+        <section className={homeShowcaseStyles.section} aria-label="Featured packaging">
+          <div className={homeShowcaseStyles.inner}>
+            {(() => {
+              const index = Math.min(showcaseIndex, Math.max(showcaseItems.length - 1, 0));
+              const item = showcaseItems[index] || {};
+              const imageLeft = index % 2 === 0;
+              return (
+                <>
+                  <article
+                    className={`${homeShowcaseStyles.slide} ${imageLeft ? homeShowcaseStyles.imageLeft : homeShowcaseStyles.imageRight}`.trim()}
+                  >
+                    <div className={homeShowcaseStyles.media}>
+                      <EditableImage
+                        src={item.image}
+                        alt={item.imageAlt || ''}
+                        busy={uploadingKey === `showcase-${index}`}
+                        onReplace={async (file) => {
+                          const src = await uploadImage(file, `showcase-${index}`);
+                          if (!src) return;
+                          patchShowcaseItem(index, { image: src });
+                        }}
+                      />
+                    </div>
+                    <div className={homeShowcaseStyles.copy}>
+                      <InlineText
+                        tag={item.labelTag || 'p'}
+                        onTagChange={(labelTag) => patchShowcaseItem(index, { labelTag })}
+                        fontSize={item.labelFontSize}
+                        onFontSizeChange={(labelFontSize) => patchShowcaseItem(index, { labelFontSize })}
+                        className={homeShowcaseStyles.label}
+                        value={item.label || ''}
+                        placeholder="Label"
+                        onChange={(label) => patchShowcaseItem(index, { label })}
+                      />
+                      <h2 className={homeShowcaseStyles.heading}>
+                        <InlineText
+                          tag={item.headingTag || 'span'}
+                          onTagChange={(headingTag) => patchShowcaseItem(index, { headingTag })}
+                          fontSize={item.headingFontSize}
+                          onFontSizeChange={(headingFontSize) => patchShowcaseItem(index, { headingFontSize })}
+                          className={homeShowcaseStyles.headingMain}
+                          value={item.heading || ''}
+                          placeholder="Heading"
+                          onChange={(heading) => patchShowcaseItem(index, { heading })}
+                        />
+                        {' '}
+                        <InlineText
+                          tag={item.headingAccentTag || 'span'}
+                          onTagChange={(headingAccentTag) => patchShowcaseItem(index, { headingAccentTag })}
+                          fontSize={item.headingAccentFontSize}
+                          onFontSizeChange={(headingAccentFontSize) => patchShowcaseItem(index, { headingAccentFontSize })}
+                          className={homeShowcaseStyles.headingAccent}
+                          value={item.headingAccent || ''}
+                          placeholder="Accent"
+                          onChange={(headingAccent) => patchShowcaseItem(index, { headingAccent })}
+                        />
+                      </h2>
+                      <InlineText
+                        tag={item.copyTag || 'p'}
+                        onTagChange={(copyTag) => patchShowcaseItem(index, { copyTag })}
+                        fontSize={item.copyFontSize}
+                        onFontSizeChange={(copyFontSize) => patchShowcaseItem(index, { copyFontSize })}
+                        className={homeShowcaseStyles.body}
+                        value={item.copy || ''}
+                        placeholder="Supporting copy"
+                        multiline
+                        onChange={(copy) => patchShowcaseItem(index, { copy })}
+                      />
+                      <Field label="CTA label">
+                        <input
+                          value={item.ctaLabel || ''}
+                          onChange={(event) => patchShowcaseItem(index, { ctaLabel: event.target.value })}
+                        />
+                      </Field>
+                      <Field label="CTA path">
+                        <input
+                          value={item.ctaHref || ''}
+                          onChange={(event) => patchShowcaseItem(index, { ctaHref: event.target.value })}
+                          placeholder="/quote"
+                        />
+                      </Field>
+                      <span className={homeShowcaseStyles.cta}>{item.ctaLabel || 'Get a quote'}</span>
+                    </div>
+                  </article>
+                  {showcaseItems.length > 1 ? (
+                    <div className={homeShowcaseStyles.controls}>
+                      <button
+                        type="button"
+                        className={homeShowcaseStyles.navBtn}
+                        aria-label="Previous slide"
+                        onClick={() => setShowcaseIndex((current) => (
+                          (current - 1 + showcaseItems.length) % showcaseItems.length
+                        ))}
+                      >
+                        ‹
+                      </button>
+                      <div className={homeShowcaseStyles.dots}>
+                        {showcaseItems.slice(0, 4).map((slide, dotIndex) => (
+                          <button
+                            key={slide.id || dotIndex}
+                            type="button"
+                            aria-label={`Edit slide ${dotIndex + 1}`}
+                            className={`${homeShowcaseStyles.dot} ${dotIndex === index ? homeShowcaseStyles.isActive : ''}`.trim()}
+                            onClick={() => setShowcaseIndex(dotIndex)}
+                          />
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        className={homeShowcaseStyles.navBtn}
+                        aria-label="Next slide"
+                        onClick={() => setShowcaseIndex((current) => (
+                          (current + 1) % showcaseItems.length
+                        ))}
+                      >
+                        ›
+                      </button>
+                    </div>
+                  ) : null}
+                </>
+              );
+            })()}
+          </div>
+        </section>
+
+        {/* Why Choose Us */}
         <section className={homeFeaturesStyles.section}>
           <div className={homeFeaturesStyles.inner}>
-            <header className={homeFeaturesStyles.header}>
-              <InlineText
-                tag={featuresSection.eyebrowTag || 'p'}
-                onTagChange={(eyebrowTag) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, eyebrowTag },
-                }))}
-                fontSize={featuresSection.eyebrowFontSize}
-                onFontSizeChange={(eyebrowFontSize) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, eyebrowFontSize },
-                }))}
-                className={homeFeaturesStyles.eyebrow}
-                value={featuresSection.eyebrow || ''}
-                placeholder="Why Box Studio"
-                onChange={(eyebrow) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, eyebrow },
-                }))}
-              />
-              <InlineText
-                tag={featuresSection.headingTag || 'h2'}
-                onTagChange={(headingTag) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, headingTag },
-                }))}
-                fontSize={featuresSection.headingFontSize}
-                onFontSizeChange={(headingFontSize) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, headingFontSize },
-                }))}
-                value={featuresSection.heading || ''}
-                placeholder="Section heading"
-                onChange={(heading) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, heading },
-                }))}
-              />
-              <InlineText
-                tag={featuresSection.leadTag || 'p'}
-                onTagChange={(leadTag) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, leadTag },
-                }))}
-                fontSize={featuresSection.leadFontSize}
-                onFontSizeChange={(leadFontSize) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, leadFontSize },
-                }))}
-                className={homeFeaturesStyles.lead}
-                value={featuresSection.lead || ''}
-                placeholder="Lead copy"
-                multiline
-                onChange={(lead) => patchHome((current) => ({
-                  ...current,
-                  featuresSection: { ...current.featuresSection, lead },
-                }))}
-              />
-            </header>
-            <div className={styles.featureGrid}>
-              {(featuresSection.items || []).map((item, index) => (
-                <div key={`feature-${index}`} className={styles.featureCard}>
-                  <div className={styles.itemMeta}>
-                    <span>Card {index + 1}</span>
-                    <button
-                      type="button"
-                      className={styles.removeBtn}
-                      onClick={() => patchHome((current) => ({
-                        ...current,
-                        featuresSection: {
-                          ...current.featuresSection,
-                          items: (current.featuresSection.items || []).filter((_, i) => i !== index),
-                        },
-                      }))}
-                    >
-                      Remove
-                    </button>
-                  </div>
-                  <InlineText
-                    tag={item.titleTag || 'h3'}
-                    onTagChange={(titleTag) => patchHome((current) => {
-                      const items = [...(current.featuresSection.items || [])];
-                      items[index] = { ...items[index], titleTag };
-                      return { ...current, featuresSection: { ...current.featuresSection, items } };
-                    })}
-                    fontSize={item.titleFontSize}
-                    onFontSizeChange={(titleFontSize) => patchHome((current) => {
-                      const items = [...(current.featuresSection.items || [])];
-                      items[index] = { ...items[index], titleFontSize };
-                      return { ...current, featuresSection: { ...current.featuresSection, items } };
-                    })}
-                    value={item.title || ''}
-                    placeholder="Feature title"
-                    onChange={(title) => patchHome((current) => {
-                      const items = [...(current.featuresSection.items || [])];
-                      items[index] = { ...items[index], title };
-                      return { ...current, featuresSection: { ...current.featuresSection, items } };
-                    })}
-                  />
-                  <InlineText
-                    tag={item.textTag || 'p'}
-                    onTagChange={(textTag) => patchHome((current) => {
-                      const items = [...(current.featuresSection.items || [])];
-                      items[index] = { ...items[index], textTag };
-                      return { ...current, featuresSection: { ...current.featuresSection, items } };
-                    })}
-                    fontSize={item.textFontSize}
-                    onFontSizeChange={(textFontSize) => patchHome((current) => {
-                      const items = [...(current.featuresSection.items || [])];
-                      items[index] = { ...items[index], textFontSize };
-                      return { ...current, featuresSection: { ...current.featuresSection, items } };
-                    })}
-                    value={item.text || ''}
-                    placeholder="Feature text"
-                    multiline
-                    onChange={(text) => patchHome((current) => {
-                      const items = [...(current.featuresSection.items || [])];
-                      items[index] = { ...items[index], text };
-                      return { ...current, featuresSection: { ...current.featuresSection, items } };
-                    })}
-                  />
-                </div>
-              ))}
+            <div className={homeFeaturesStyles.bento}>
+              <header className={homeFeaturesStyles.intro}>
+                <InlineText
+                  tag={featuresSection.eyebrowTag || 'p'}
+                  onTagChange={(eyebrowTag) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, eyebrowTag },
+                  }))}
+                  fontSize={featuresSection.eyebrowFontSize}
+                  onFontSizeChange={(eyebrowFontSize) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, eyebrowFontSize },
+                  }))}
+                  className={homeFeaturesStyles.eyebrow}
+                  value={featuresSection.eyebrow || ''}
+                  placeholder="Why BoxStudio"
+                  onChange={(eyebrow) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, eyebrow },
+                  }))}
+                />
+                <InlineText
+                  tag={featuresSection.headingTag || 'h2'}
+                  onTagChange={(headingTag) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, headingTag },
+                  }))}
+                  fontSize={featuresSection.headingFontSize}
+                  onFontSizeChange={(headingFontSize) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, headingFontSize },
+                  }))}
+                  className={homeFeaturesStyles.heading}
+                  value={featuresSection.heading || ''}
+                  placeholder="Why Choose BoxStudio?"
+                  multiline
+                  onChange={(heading) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, heading },
+                  }))}
+                />
+                <InlineText
+                  tag={featuresSection.leadTag || 'p'}
+                  onTagChange={(leadTag) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, leadTag },
+                  }))}
+                  fontSize={featuresSection.leadFontSize}
+                  onFontSizeChange={(leadFontSize) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, leadFontSize },
+                  }))}
+                  className={homeFeaturesStyles.lead}
+                  value={featuresSection.lead || ''}
+                  placeholder="Intro copy"
+                  multiline
+                  onChange={(lead) => patchHome((current) => ({
+                    ...current,
+                    featuresSection: { ...current.featuresSection, lead },
+                  }))}
+                />
+              </header>
+
+              {(featuresSection.items || []).slice(0, 4).map((item, index) => {
+                const cardClass = [
+                  homeFeaturesStyles.cardTopMid,
+                  homeFeaturesStyles.cardTopRight,
+                  homeFeaturesStyles.cardWide,
+                  homeFeaturesStyles.cardBottomRight,
+                ][index];
+                const fallback = (DEFAULT_HOME_PAGE.featuresSection.items || [])[index] || {};
+                const image = item.image || fallback.image || '';
+                const icon = item.icon || fallback.icon || '';
+                const hasImage = Boolean(image);
+                return (
+                  <article
+                    key={`feature-${index}`}
+                    className={`${homeFeaturesStyles.card} ${hasImage ? homeFeaturesStyles.hasImage : ''} ${cardClass}`.trim()}
+                  >
+                    <div className={homeFeaturesStyles.cardMediaEdit}>
+                      <EditableImage
+                        src={image}
+                        alt={item.imageAlt || fallback.imageAlt || ''}
+                        busy={uploadingKey === `feature-bg-${index}`}
+                        emptyLabel="Add background"
+                        onReplace={async (file) => {
+                          const src = await uploadImage(file, `feature-bg-${index}`);
+                          if (!src) return;
+                          patchHome((current) => {
+                            const items = [...(current.featuresSection.items || [])];
+                            items[index] = { ...items[index], image: src };
+                            return { ...current, featuresSection: { ...current.featuresSection, items } };
+                          });
+                        }}
+                        onRemove={() => patchHome((current) => {
+                          const items = [...(current.featuresSection.items || [])];
+                          items[index] = { ...items[index], image: '' };
+                          return { ...current, featuresSection: { ...current.featuresSection, items } };
+                        })}
+                      />
+                    </div>
+                    <div className={homeFeaturesStyles.cardShade} aria-hidden="true" />
+                    {icon ? (
+                      <span className={homeFeaturesStyles.iconWrap} aria-hidden="true">
+                        {icon === 'pen' ? (
+                          <svg className={homeFeaturesStyles.icon} viewBox="0 0 24 24">
+                            <path d="M14.5 4.5l5 5M4 20l1.2-4.4L15.8 5l3.2 3.2L8.4 18.8 4 20z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        ) : null}
+                        {icon === 'layers' ? (
+                          <svg className={homeFeaturesStyles.icon} viewBox="0 0 24 24">
+                            <path d="M12 4l8 4-8 4-8-4 8-4zm-8 8l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        ) : null}
+                        {icon === 'globe' ? (
+                          <svg className={homeFeaturesStyles.icon} viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                            <path d="M3.75 12h16.5M12 3.75c2.4 2.6 2.4 13.9 0 16.5M12 3.75c-2.4 2.6-2.4 13.9 0 16.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                          </svg>
+                        ) : null}
+                      </span>
+                    ) : null}
+                    <InlineText
+                      tag={item.titleTag || 'h3'}
+                      onTagChange={(titleTag) => patchHome((current) => {
+                        const items = [...(current.featuresSection.items || [])];
+                        items[index] = { ...items[index], titleTag };
+                        return { ...current, featuresSection: { ...current.featuresSection, items } };
+                      })}
+                      fontSize={item.titleFontSize}
+                      onFontSizeChange={(titleFontSize) => patchHome((current) => {
+                        const items = [...(current.featuresSection.items || [])];
+                        items[index] = { ...items[index], titleFontSize };
+                        return { ...current, featuresSection: { ...current.featuresSection, items } };
+                      })}
+                      className={homeFeaturesStyles.cardTitle}
+                      value={item.title || ''}
+                      placeholder="Card heading"
+                      onChange={(title) => patchHome((current) => {
+                        const items = [...(current.featuresSection.items || [])];
+                        items[index] = { ...items[index], title };
+                        return { ...current, featuresSection: { ...current.featuresSection, items } };
+                      })}
+                    />
+                    <InlineText
+                      tag={item.textTag || 'p'}
+                      onTagChange={(textTag) => patchHome((current) => {
+                        const items = [...(current.featuresSection.items || [])];
+                        items[index] = { ...items[index], textTag };
+                        return { ...current, featuresSection: { ...current.featuresSection, items } };
+                      })}
+                      fontSize={item.textFontSize}
+                      onFontSizeChange={(textFontSize) => patchHome((current) => {
+                        const items = [...(current.featuresSection.items || [])];
+                        items[index] = { ...items[index], textFontSize };
+                        return { ...current, featuresSection: { ...current.featuresSection, items } };
+                      })}
+                      className={homeFeaturesStyles.cardText}
+                      value={item.text || ''}
+                      placeholder="Card text"
+                      multiline
+                      onChange={(text) => patchHome((current) => {
+                        const items = [...(current.featuresSection.items || [])];
+                        items[index] = { ...items[index], text };
+                        return { ...current, featuresSection: { ...current.featuresSection, items } };
+                      })}
+                    />
+                  </article>
+                );
+              })}
             </div>
-            <button
-              type="button"
-              className={styles.addBtn}
-              onClick={() => patchHome((current) => ({
-                ...current,
-                featuresSection: {
-                  ...current.featuresSection,
-                  items: [...(current.featuresSection.items || []), { title: '', text: '' }],
-                },
-              }))}
-            >
-              + Add feature card
-            </button>
           </div>
         </section>
 

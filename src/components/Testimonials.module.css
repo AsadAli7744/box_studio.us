@@ -6,7 +6,7 @@
   padding: clamp(3rem, 10vw, 6rem) 24px 4.75rem;
   color: #161a18;
   text-align: center;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-ui, Epilogue, sans-serif);
 }
 
 .heading {
@@ -132,7 +132,7 @@
 .name { margin: 0; font-size: 1.34rem; line-height: 1.2; font-weight: 500; }
 .center .name { font-size: 1.7rem; }
 .company { margin: 4px 0 0; color: #626a65; font-size: 0.82rem; }
-.mark { display: block; height: 31px; color: var(--green); font: 2.7rem/1 Georgia, serif; }
+.mark { display: block; height: 31px; color: var(--green); font: 2.7rem/1 var(--font-display, Epilogue, sans-serif); }
 .quote { margin: 0 auto; max-width: 23ch; color: #626a65; font-size: 0.84rem; line-height: 1.5; font-style: italic; }
 .center .quote { font-size: 0.92rem; }
 

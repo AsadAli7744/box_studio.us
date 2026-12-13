@@ -47,11 +47,14 @@ export const TEXT_TAG_OPTIONS = [
   { value: 'h3', label: 'Heading 3' },
   { value: 'h4', label: 'Heading 4' },
   { value: 'p', label: 'Paragraph' },
+  { value: 'span', label: 'Inline' },
 ];
 
 export function normalizeTextTag(value, fallback = 'p') {
   const tag = String(value || '').toLowerCase().trim();
-  if (tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p') return tag;
+  if (tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p' || tag === 'span') {
+    return tag;
+  }
   return fallback;
 }
 
@@ -342,27 +345,91 @@ export const DEFAULT_HOME_PAGE = {
     mobileImage: '/images/Premium products in six elegant arches.png',
     mobileImageAlt: 'Custom packaging across beauty, food, healthcare, and retail industries.',
   },
-  featuresSection: {
-    eyebrow: 'Why Box Studio',
-    heading: 'Custom packaging that supports the sale',
-    lead:
-      'From folding cartons to rigid formats, Box Studio helps brands choose a structure, refine print and finishing, and move into production with a clear proof step.',
+  showcaseSection: {
     items: [
       {
-        title: 'Packaging specialists on call',
-        text: 'Talk through structure, board, and finish choices with a packaging specialist before you lock artwork or quantity.',
+        id: 'mailer-boxes',
+        label: 'Best Seller',
+        heading: 'Custom',
+        headingAccent: 'Mailer Boxes',
+        copy:
+          'Sturdy, print-ready mailer boxes with tape-free interlocking styles. Sized to your product and branded for unboxing that sells.',
+        ctaLabel: 'Get a quote',
+        ctaHref: '/quote',
+        image: '/images/g-mailer-closed.jpg',
+        imageAlt: 'Custom printed mailer boxes from Box Studio',
       },
       {
-        title: 'Quotes that match the job',
-        text: 'Share dimensions and volume to get a production quote sized to your run — no cookie-cutter pricing grids.',
+        id: 'rigid-boxes',
+        label: 'Premium Pick',
+        heading: 'Custom',
+        headingAccent: 'Rigid Boxes',
+        copy:
+          'Magnetic closure and lid-base rigid formats for gifts, kits, and luxury launches. Clean edges, soft-touch options, and proof-led production.',
+        ctaLabel: 'Get a quote',
+        ctaHref: '/quote',
+        image: '/images/category-rigid-boxes.jpg',
+        imageAlt: 'Custom rigid packaging boxes from Box Studio',
       },
       {
-        title: 'One path from design to ship',
-        text: 'Carton structure, print, finishing, proof approval, and delivery coordination stay in one workflow with Box Studio.',
+        id: 'folding-cartons',
+        label: 'High Volume',
+        heading: 'Custom',
+        headingAccent: 'Folding Cartons',
+        copy:
+          'Die-cut friendly cartons for cosmetics, skincare, and retail lines. Match board, print, and finishing to your brand system.',
+        ctaLabel: 'Get a quote',
+        ctaHref: '/quote',
+        image: '/images/cat-makeup-lineup.jpg',
+        imageAlt: 'Custom folding carton packaging from Box Studio',
       },
       {
-        title: 'Proof before production',
-        text: 'Review a digital proof, confirm details, then we start manufacturing — so quality checks happen before the press runs.',
+        id: 'gift-sets',
+        label: 'Seasonal Favorite',
+        heading: 'Custom',
+        headingAccent: 'Gift Sets',
+        copy:
+          'Drawer styles, sleeves, and set packaging built for presentation. Ideal for launches, kits, and holiday collections.',
+        ctaLabel: 'Get a quote',
+        ctaHref: '/quote',
+        image: '/images/g-gift-closed.jpg',
+        imageAlt: 'Custom gift set packaging from Box Studio',
+      },
+    ],
+  },
+  featuresSection: {
+    eyebrow: 'Why BoxStudio',
+    heading: 'Why Choose BoxStudio?',
+    lead:
+      'Design, production, and global delivery — a complete packaging partner for your brand.',
+    items: [
+      {
+        title: 'Design Comes Free',
+        text: 'Custom, brand-focused packaging design at no extra cost.',
+        image: '/images/why us/design.png',
+        imageAlt: 'Custom packaging design with dieline and foil-stamped box',
+        icon: 'pen',
+      },
+      {
+        title: 'In-House Production',
+        text: 'Complete control for consistent quality and faster turnaround.',
+        image: '/images/why us/manufacturing.png',
+        imageAlt: 'In-house packaging manufacturing equipment',
+        icon: 'layers',
+      },
+      {
+        title: 'Premium Packaging, Better Value',
+        text: 'Global quality with competitive manufacturing costs.',
+        image: '/images/why us/production_design.png',
+        imageAlt: 'BoxStudio branded custom packaging',
+        icon: '',
+      },
+      {
+        title: 'Global Order Support',
+        text: 'Reliable shipping and export assistance to the US and worldwide.',
+        image: '/images/why us/global.png',
+        imageAlt: 'Global shipping and order support',
+        icon: 'globe',
       },
     ],
   },
@@ -594,27 +661,74 @@ export function normalizeHomePage(input) {
     mobileImageAlt: cleanText(rawInd.mobileImageAlt, 300) || d.industriesSection.mobileImageAlt,
   };
 
+  const rawShowcase = source.showcaseSection || {};
+  const showcaseDefaults = d.showcaseSection || { items: [] };
+  const showcaseSource = Array.isArray(rawShowcase.items) && rawShowcase.items.length
+    ? rawShowcase.items
+    : showcaseDefaults.items;
+  const showcaseItems = showcaseSource.slice(0, 4).map((item, index) => {
+    const fallback = showcaseDefaults.items[index] || showcaseDefaults.items[0] || {};
+    let id = slugify(item?.id || item?.headingAccent || item?.heading) || fallback.id || `slide-${index + 1}`;
+    return {
+      id,
+      label: cleanText(item?.label, 80) || fallback.label || '',
+      labelTag: normalizeTextTag(item?.labelTag, 'p'),
+      labelFontSize: normalizeFontSizePx(item?.labelFontSize),
+      heading: cleanText(item?.heading, 120) || fallback.heading || '',
+      headingTag: normalizeTextTag(item?.headingTag, 'span'),
+      headingFontSize: normalizeFontSizePx(item?.headingFontSize),
+      headingAccent: cleanText(item?.headingAccent, 120) || fallback.headingAccent || '',
+      headingAccentTag: normalizeTextTag(item?.headingAccentTag, 'span'),
+      headingAccentFontSize: normalizeFontSizePx(item?.headingAccentFontSize),
+      copy: cleanText(item?.copy || item?.text || item?.p1, 2000) || fallback.copy || '',
+      copyTag: normalizeTextTag(item?.copyTag, 'p'),
+      copyFontSize: normalizeFontSizePx(item?.copyFontSize),
+      ctaLabel: cleanText(item?.ctaLabel || item?.buttonLabel, 80) || fallback.ctaLabel || 'Get a quote',
+      ctaHref: optionalPagePath(item?.ctaHref || item?.buttonHref, fallback.ctaHref || '/quote'),
+      image: imagePath(item?.image) || fallback.image || '',
+      imageAlt: cleanText(item?.imageAlt || item?.alt, 200) || fallback.imageAlt || '',
+    };
+  });
+  const showcaseSection = {
+    items: showcaseItems.length ? showcaseItems : showcaseDefaults.items,
+  };
+
   const rawFeatures = source.featuresSection || {};
   const featureDefaults = d.featuresSection || {};
-  const featureItems = (
-    Array.isArray(rawFeatures.items) && rawFeatures.items.length
-      ? rawFeatures.items
-      : featureDefaults.items || []
-  )
-    .map((item) => ({
-      title: cleanText(item?.title, 120),
-      text: cleanText(item?.text, 400),
-      titleTag: normalizeTextTag(item?.titleTag, 'h3'),
-      textTag: normalizeTextTag(item?.textTag, 'p'),
-      titleFontSize: normalizeFontSizePx(item?.titleFontSize),
-      textFontSize: normalizeFontSizePx(item?.textFontSize),
-    }))
+  const rawFeatureItems = Array.isArray(rawFeatures.items) ? rawFeatures.items : [];
+  const hasWhyUsArt = rawFeatureItems.some((item) =>
+    /\/images\/why[- ]us\//i.test(String(item?.image || '')),
+  );
+  const featureSourceItems = hasWhyUsArt && rawFeatureItems.length
+    ? rawFeatureItems
+    : featureDefaults.items || [];
+  const featureItems = featureSourceItems
+    .map((item, index) => {
+      const fallback = (featureDefaults.items || [])[index] || {};
+      return {
+        title: cleanText(item?.title, 160) || fallback.title || '',
+        text: cleanText(item?.text, 1200) || fallback.text || '',
+        image: imagePath(item?.image) || fallback.image || '',
+        imageAlt: cleanText(item?.imageAlt || item?.alt, 200) || fallback.imageAlt || '',
+        icon: cleanText(item?.icon, 40) || fallback.icon || '',
+        titleTag: normalizeTextTag(item?.titleTag, 'h3'),
+        textTag: normalizeTextTag(item?.textTag, 'p'),
+        titleFontSize: normalizeFontSizePx(item?.titleFontSize),
+        textFontSize: normalizeFontSizePx(item?.textFontSize),
+      };
+    })
     .filter((item) => item.title || item.text)
-    .slice(0, 8);
+    .slice(0, 4);
   const featuresSection = {
-    eyebrow: cleanText(rawFeatures.eyebrow, 80) || featureDefaults.eyebrow || 'Why Box Studio',
-    heading: cleanText(rawFeatures.heading, 160) || featureDefaults.heading || '',
-    lead: cleanText(rawFeatures.lead, 1200) || featureDefaults.lead || '',
+    eyebrow: hasWhyUsArt
+      ? (cleanText(rawFeatures.eyebrow, 80) || featureDefaults.eyebrow || 'Why BoxStudio')
+      : (featureDefaults.eyebrow || 'Why BoxStudio'),
+    heading: hasWhyUsArt
+      ? (cleanText(rawFeatures.heading, 200) || featureDefaults.heading || '')
+      : (featureDefaults.heading || ''),
+    lead: hasWhyUsArt
+      ? (cleanText(rawFeatures.lead, 1200) || featureDefaults.lead || '')
+      : (featureDefaults.lead || ''),
     eyebrowTag: normalizeTextTag(rawFeatures.eyebrowTag, 'p'),
     headingTag: normalizeTextTag(rawFeatures.headingTag, 'h2'),
     leadTag: normalizeTextTag(rawFeatures.leadTag, 'p'),
@@ -747,6 +861,7 @@ export function normalizeHomePage(input) {
     hero,
     industriesSection,
     industriesPage,
+    showcaseSection,
     featuresSection,
     howItWorksSection,
     testimonialsSection,

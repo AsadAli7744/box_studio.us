@@ -169,7 +169,7 @@ export default function BoxStyleArt({ variant = 'seal' }) {
         .dim {
           fill: currentColor;
           font-size: 11px;
-          font-family: ui-sans-serif, system-ui, sans-serif;
+          font-family: Epilogue, sans-serif;
           font-weight: 600;
           opacity: 0.7;
         }

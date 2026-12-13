@@ -12,13 +12,13 @@ export default function MeasurementFigure() {
         <line x1="86" y1="176" x2="160" y2="176" stroke="#E96A1A" strokeWidth="1.4" />
         <polyline points="86,172 86,180" fill="none" stroke="#E96A1A" />
         <polyline points="160,172 160,180" fill="none" stroke="#E96A1A" />
-        <text x="96" y="194" fill="#292D2B" fontSize="13" fontFamily="Segoe UI, system-ui, sans-serif">Length</text>
+        <text x="96" y="194" fill="#292D2B" fontSize="13" fontFamily="Epilogue, sans-serif">Length</text>
         <line x1="176" y1="172" x2="250" y2="136" stroke="#E96A1A" strokeWidth="1.4" />
-        <text x="214" y="168" fill="#292D2B" fontSize="13" fontFamily="Segoe UI, system-ui, sans-serif">Width</text>
+        <text x="214" y="168" fill="#292D2B" fontSize="13" fontFamily="Epilogue, sans-serif">Width</text>
         <line x1="272" y1="80" x2="272" y2="128" stroke="#E96A1A" strokeWidth="1.4" />
         <polyline points="268,80 276,80" fill="none" stroke="#E96A1A" />
         <polyline points="268,128 276,128" fill="none" stroke="#E96A1A" />
-        <text x="282" y="108" fill="#292D2B" fontSize="13" fontFamily="Segoe UI, system-ui, sans-serif">Height</text>
+        <text x="282" y="108" fill="#292D2B" fontSize="13" fontFamily="Epilogue, sans-serif">Height</text>
       </svg>
       <figcaption>Internal length × width × height. Measure the space inside the walls.</figcaption>
     </figure>

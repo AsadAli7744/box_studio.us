@@ -5,17 +5,22 @@ import Link from 'next/link';
 import CatalogImage from './CatalogImage';
 import Logo from './Logo';
 import { useCatalog } from '../context/CatalogContext';
+import { BOX_STYLES } from '../data/boxStyles';
 import { listedIndustries } from '../data/industries';
 import { site } from '../data/site';
 import styles from './HcpHomeChrome.module.css';
 
 const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop By Industry', href: '/industries' },
   { label: 'Christmas', href: '/christmas-boxes' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/updates' },
 ];
+
+const STYLE_MENU_ITEMS = BOX_STYLES.slice(0, 11);
+
+function styleMenuLabel(title) {
+  return String(title || '').replace(/^Custom\s+/i, '');
+}
 
 function SearchIcon() {
   return (
@@ -52,26 +57,63 @@ function InstagramGlyph() {
 
 export function HcpHomeHeader() {
   const [open, setOpen] = useState(false);
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [openMega, setOpenMega] = useState(null);
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
-  const categoriesRef = useRef(null);
-  const categoriesButtonRef = useRef(null);
-  const categoriesId = useId();
+  const [mobileStylesOpen, setMobileStylesOpen] = useState(false);
+  const industryRef = useRef(null);
+  const stylesRef = useRef(null);
+  const industryButtonRef = useRef(null);
+  const stylesButtonRef = useRef(null);
+  const megaCloseTimer = useRef(null);
+  const industryId = useId();
+  const stylesId = useId();
   const mobileCategoriesId = useId();
+  const mobileStylesId = useId();
   const { industries: industryDefs } = useCatalog();
   const industries = listedIndustries(industryDefs);
+  const industryOpen = openMega === 'industry';
+  const stylesOpen = openMega === 'styles';
+
+  function clearMegaCloseTimer() {
+    if (megaCloseTimer.current) {
+      clearTimeout(megaCloseTimer.current);
+      megaCloseTimer.current = null;
+    }
+  }
+
+  function openMegaMenu(key) {
+    clearMegaCloseTimer();
+    setOpenMega(key);
+  }
+
+  function scheduleMegaClose() {
+    clearMegaCloseTimer();
+    megaCloseTimer.current = setTimeout(() => {
+      setOpenMega(null);
+      megaCloseTimer.current = null;
+    }, 320);
+  }
+
+  useEffect(() => () => clearMegaCloseTimer(), []);
 
   useEffect(() => {
-    if (!categoriesOpen) return undefined;
+    if (!openMega) return undefined;
 
     function closeOnOutsideClick(event) {
-      if (!categoriesRef.current?.contains(event.target)) setCategoriesOpen(false);
+      const inIndustry = industryRef.current?.contains(event.target);
+      const inStyles = stylesRef.current?.contains(event.target);
+      if (!inIndustry && !inStyles) {
+        clearMegaCloseTimer();
+        setOpenMega(null);
+      }
     }
 
     function closeOnEscape(event) {
       if (event.key === 'Escape') {
-        setCategoriesOpen(false);
-        categoriesButtonRef.current?.focus();
+        clearMegaCloseTimer();
+        const focusTarget = openMega === 'styles' ? stylesButtonRef.current : industryButtonRef.current;
+        setOpenMega(null);
+        focusTarget?.focus();
       }
     }
 
@@ -81,7 +123,7 @@ export function HcpHomeHeader() {
       document.removeEventListener('pointerdown', closeOnOutsideClick);
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [categoriesOpen]);
+  }, [openMega]);
 
   return (
     <header className={styles.headerWrap}>
@@ -100,79 +142,77 @@ export function HcpHomeHeader() {
             </a>
           </div>
           <div className={styles.topbarActions}>
+            <a href={`mailto:${site.email}`} className={styles.topbarEmail}>
+              {site.email}
+            </a>
             <Link href="/quote" className={styles.topBtn}>Get a Quote</Link>
           </div>
         </div>
       </div>
 
-      {/* Desktop Middle Bar (Logo + Search + Expert Call) */}
+      {/* Desktop Middle Bar (Logo + Nav + Search) */}
       <div className={styles.mainBar}>
-        <div className={styles.mainBarInner}>
+        <div
+          className={styles.mainBarInner}
+          onMouseLeave={() => {
+            if (
+              openMega
+              && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+            ) {
+              scheduleMegaClose();
+            }
+          }}
+        >
           <Link href="/" className={styles.logoLink} aria-label="Boxstudio.us, home">
             <Logo />
           </Link>
 
-          <form className={styles.searchForm} action="/industries">
-            <label className="sr-only" htmlFor="home-header-search">Search boxes</label>
-            <input id="home-header-search" name="q" type="search" placeholder="Search custom packaging boxes..." />
-            <button type="submit" aria-label="Search boxes">
-              <SearchIcon />
-            </button>
-          </form>
-
-          <div className={styles.expertCall}>
-            <span className={styles.expertLabel}>Book a call with experts</span>
-            <a href={`mailto:${site.email}`} className={styles.expertPhone}>{site.email}</a>
-            <span className={styles.expertSub}>Speak to our experts in 1 min · Mon - Fri</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop Bottom Navigation Bar */}
-      <div className={styles.navBar}>
-        <div className={styles.navBarInner}>
           <nav className={styles.navLinks} aria-label="Primary navigation">
-            <Link href="/">Home</Link>
             <div
               className={styles.categoryDropdown}
-              ref={categoriesRef}
-              data-open={categoriesOpen ? 'true' : undefined}
-              onMouseLeave={() => {
-                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setCategoriesOpen(false);
-              }}
+              ref={industryRef}
+              data-open={industryOpen ? 'true' : undefined}
             >
               <button
                 type="button"
-                ref={categoriesButtonRef}
+                ref={industryButtonRef}
                 className={styles.categoryTrigger}
-                aria-expanded={categoriesOpen}
-                aria-controls={categoriesId}
+                aria-expanded={industryOpen}
+                aria-controls={industryId}
                 onMouseEnter={() => {
-                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setCategoriesOpen(true);
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    openMegaMenu('industry');
+                  }
                 }}
-                onClick={() => setCategoriesOpen((current) => !current)}
+                onFocus={() => openMegaMenu('industry')}
+                onClick={() => {
+                  clearMegaCloseTimer();
+                  setOpenMega((current) => (current === 'industry' ? null : 'industry'));
+                }}
               >
                 Shop By Industry
                 <span className={styles.caret} aria-hidden="true" />
               </button>
+              {industryOpen ? (
+                <div
+                  className={styles.categoryBridge}
+                  aria-hidden="true"
+                  onMouseEnter={() => openMegaMenu('industry')}
+                />
+              ) : null}
               <div
-                id={categoriesId}
+                id={industryId}
                 className={styles.categoryPanel}
-                hidden={!categoriesOpen}
+                hidden={!industryOpen}
+                onMouseEnter={() => openMegaMenu('industry')}
               >
-                <div className={styles.categoryPanelHead}>
-                  <strong>Our Packaging · Your Brand</strong>
-                  <Link href="/industries" onClick={() => setCategoriesOpen(false)}>
-                    View all industries →
-                  </Link>
-                </div>
                 <div className={styles.megaBody}>
                   <div className={styles.categoryGrid}>
-                    {industries.map((industry) => (
+                    {industries.slice(0, -1).map((industry) => (
                       <Link
                         key={industry.slug}
                         href={industry.href}
-                        onClick={() => setCategoriesOpen(false)}
+                        onClick={() => setOpenMega(null)}
                       >
                         <CatalogImage
                           src={industry.image}
@@ -184,6 +224,13 @@ export function HcpHomeHeader() {
                         <span>{industry.title || industry.name}</span>
                       </Link>
                     ))}
+                    <Link
+                      href="/industries"
+                      className={styles.megaExploreCell}
+                      onClick={() => setOpenMega(null)}
+                    >
+                      Explore all industries
+                    </Link>
                   </div>
                   <div className={styles.megaPromo}>
                     <div className={styles.megaPromoMedia}>
@@ -194,7 +241,7 @@ export function HcpHomeHeader() {
                       <p>
                         Explore custom printed cartons, cosmetic packaging, and finishes tailored to your product dimensions.
                       </p>
-                      <Link href="/quote" className={styles.megaPromoCta} onClick={() => setCategoriesOpen(false)}>
+                      <Link href="/quote" className={styles.megaPromoCta} onClick={() => setOpenMega(null)}>
                         Get a Quote
                       </Link>
                     </div>
@@ -202,18 +249,101 @@ export function HcpHomeHeader() {
                 </div>
               </div>
             </div>
-            <Link href="/box-by-style">Shop By Style</Link>
-            {navLinks.slice(1).map((item) => (
+
+            <div
+              className={styles.categoryDropdown}
+              ref={stylesRef}
+              data-open={stylesOpen ? 'true' : undefined}
+            >
+              <button
+                type="button"
+                ref={stylesButtonRef}
+                className={styles.categoryTrigger}
+                aria-expanded={stylesOpen}
+                aria-controls={stylesId}
+                onMouseEnter={() => {
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    openMegaMenu('styles');
+                  }
+                }}
+                onFocus={() => openMegaMenu('styles')}
+                onClick={() => {
+                  clearMegaCloseTimer();
+                  setOpenMega((current) => (current === 'styles' ? null : 'styles'));
+                }}
+              >
+                Shop By Style
+                <span className={styles.caret} aria-hidden="true" />
+              </button>
+              {stylesOpen ? (
+                <div
+                  className={styles.categoryBridge}
+                  aria-hidden="true"
+                  onMouseEnter={() => openMegaMenu('styles')}
+                />
+              ) : null}
+              <div
+                id={stylesId}
+                className={styles.categoryPanel}
+                hidden={!stylesOpen}
+                onMouseEnter={() => openMegaMenu('styles')}
+              >
+                <div className={styles.megaBody}>
+                  <div className={styles.categoryGrid}>
+                    {STYLE_MENU_ITEMS.map((style) => (
+                      <Link
+                        key={style.slug}
+                        href={`/box-by-style#${style.slug}`}
+                        onClick={() => setOpenMega(null)}
+                      >
+                        <CatalogImage
+                          src={style.image}
+                          alt=""
+                          width={96}
+                          height={96}
+                          sizes="40px"
+                        />
+                        <span>{styleMenuLabel(style.title)}</span>
+                      </Link>
+                    ))}
+                    <Link
+                      href="/box-by-style"
+                      className={styles.megaExploreCell}
+                      onClick={() => setOpenMega(null)}
+                    >
+                      Explore all styles
+                    </Link>
+                  </div>
+                  <div className={styles.megaPromo}>
+                    <div className={styles.megaPromoMedia}>
+                      <img src="/images/box-styles/pillow-box.png" alt="Custom box styles" loading="lazy" />
+                    </div>
+                    <div className={styles.megaPromoBody}>
+                      <h3>Find the Right Structure</h3>
+                      <p>
+                        From tuck ends and trays to sleeves and gift formats — choose a style built for your product.
+                      </p>
+                      <Link href="/quote" className={styles.megaPromoCta} onClick={() => setOpenMega(null)}>
+                        Get a Quote
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {navLinks.map((item) => (
               <Link key={item.href} href={item.href}>{item.label}</Link>
             ))}
           </nav>
 
-          <div className={styles.navCtas}>
-            <Link href="/quote" className={styles.navCtaBtn}>Request a Quote</Link>
-            <Link href="/industries" className={`${styles.navCtaBtn} ${styles.navCtaGhost}`}>
-              Shop By Industry
-            </Link>
-          </div>
+          <form className={styles.searchForm} action="/industries">
+            <label className="sr-only" htmlFor="home-header-search">Search boxes</label>
+            <input id="home-header-search" name="q" type="search" placeholder="Search custom packaging boxes..." />
+            <button type="submit" aria-label="Search boxes">
+              <SearchIcon />
+            </button>
+          </form>
         </div>
       </div>
 
@@ -258,16 +388,7 @@ export function HcpHomeHeader() {
         className={open ? `${styles.mobileMenu} ${styles.isOpen}` : styles.mobileMenu}
         aria-label="Mobile navigation"
       >
-        <form className={styles.mobileDrawerSearch} action="/industries" onSubmit={() => setOpen(false)}>
-          <label className="sr-only" htmlFor="mobile-header-search">Search boxes</label>
-          <input id="mobile-header-search" name="q" type="search" placeholder="Search boxes..." />
-          <button type="submit" aria-label="Submit search">
-            <SearchIcon />
-          </button>
-        </form>
-
         <div className={styles.mobileNavLinks}>
-          <Link href="/" onClick={() => setOpen(false)}>Home</Link>
           <button
             type="button"
             className={styles.mobileCategoryTrigger}
@@ -298,10 +419,39 @@ export function HcpHomeHeader() {
               </Link>
             ))}
           </div>
-          <Link href="/box-by-style" onClick={() => setOpen(false)}>
-            Shop By Style
-          </Link>
-          {navLinks.slice(1).map((item) => (
+
+          <button
+            type="button"
+            className={styles.mobileCategoryTrigger}
+            aria-expanded={mobileStylesOpen}
+            aria-controls={mobileStylesId}
+            onClick={() => setMobileStylesOpen((current) => !current)}
+          >
+            <span>Shop By Style</span>
+            <i className={styles.caret} aria-hidden="true" />
+          </button>
+          <div
+            id={mobileStylesId}
+            className={
+              mobileStylesOpen
+                ? `${styles.mobileCategoryList} ${styles.isOpen}`
+                : styles.mobileCategoryList
+            }
+            aria-hidden={!mobileStylesOpen}
+          >
+            <Link href="/box-by-style" onClick={() => setOpen(false)}>All Styles</Link>
+            {STYLE_MENU_ITEMS.map((style) => (
+              <Link
+                key={style.slug}
+                href={`/box-by-style#${style.slug}`}
+                onClick={() => setOpen(false)}
+              >
+                {styleMenuLabel(style.title)}
+              </Link>
+            ))}
+          </div>
+
+          {navLinks.map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
             </Link>

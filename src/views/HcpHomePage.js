@@ -1,15 +1,17 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Testimonials from '../components/Testimonials';
 // import BoxByStyle from '../components/BoxByStyle';
 import HomeBlogs from '../components/HomeBlogs';
 import HomeFaq from '../components/HomeFaq';
 import HomeFeatures from '../components/HomeFeatures';
+import HomeShowcase from '../components/HomeShowcase';
 import HowItWorksAdvanced from '../components/HowItWorksAdvanced';
 import SlidingPackColumns from '../components/SlidingPackColumns';
 import CtaArrow from '../components/CtaArrow';
-// import TrustedByBar from '../components/TrustedByBar';
+import TrustedByBar from '../components/TrustedByBar';
 import { useCatalog } from '../context/CatalogContext';
 import { listedIndustries } from '../data/industries';
 import { absoluteUrl, site } from '../data/site';
@@ -149,7 +151,51 @@ function Hero({ hero }) {
   );
 }
 
-function IndustryPairs({ industries, section }) {
+const DEFAULT_INDUSTRY_POINTS = [
+  'Custom structures',
+  'Print-ready finishes',
+  'Quote-led production',
+];
+
+function industryCardPoints(industry, products) {
+  const related = (Array.isArray(products) ? products : [])
+    .filter((product) => product?.industry === industry.slug)
+    .map((product) => String(product?.name || '').trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  if (related.length) return related;
+
+  const fromIntro = String(industry?.intro || '')
+    .split(/[.;]/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 18 && part.length < 56)
+    .slice(0, 3);
+  if (fromIntro.length >= 2) return fromIntro;
+
+  return DEFAULT_INDUSTRY_POINTS;
+}
+
+const INDUSTRY_PREVIEW_DESKTOP = 9;
+const INDUSTRY_PREVIEW_MOBILE = 6;
+
+function IndustryPairs({ industries, products, section }) {
+  const [expanded, setExpanded] = useState(false);
+  const [previewCount, setPreviewCount] = useState(INDUSTRY_PREVIEW_DESKTOP);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)');
+    const sync = () => {
+      setPreviewCount(media.matches ? INDUSTRY_PREVIEW_MOBILE : INDUSTRY_PREVIEW_DESKTOP);
+    };
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  const list = Array.isArray(industries) ? industries : [];
+  const hasMore = list.length > previewCount;
+  const visible = expanded || !hasMore ? list : list.slice(0, previewCount);
+
   return (
     <section
       className={styles.industryPairsSection}
@@ -182,38 +228,56 @@ function IndustryPairs({ industries, section }) {
         </header>
 
         <ul className={styles.industryPairs}>
-          {industries.map((item) => (
-            <li key={item.slug} className={styles.industryPairCard}>
-              <Link href={item.href} className={styles.industryPairLink}>
-                <div
-                  className={styles.industryPairMedia}
-                  style={item.heroBg ? { backgroundColor: item.heroBg } : undefined}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className={styles.industryPairAction}>
-                    Explore
-                    <CtaArrow className={styles.industryPairActionArrow} />
-                  </span>
-                </div>
-                <div className={styles.industryPairBody}>
-                  <h3>{item.name || item.title}</h3>
-                </div>
-              </Link>
-            </li>
-          ))}
+          {visible.map((item) => {
+            const points = industryCardPoints(item, products);
+            return (
+              <li key={item.slug} className={styles.industryPairCard}>
+                <Link href={item.href} className={styles.industryPairLink}>
+                  <div className={styles.industryPairMedia}>
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className={styles.industryPairBody}>
+                    <h3>{item.name || item.title}</h3>
+                    <ul className={styles.industryPairPoints}>
+                      {points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <span className={styles.industryPairAction}>
+                      Explore
+                      <CtaArrow className={styles.industryPairActionArrow} />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
+
+        {hasMore && !expanded ? (
+          <div className={styles.industryPairsMore}>
+            <button
+              type="button"
+              className={styles.industryPairsMoreBtn}
+              onClick={() => setExpanded(true)}
+            >
+              See all industries
+              <CtaArrow className={styles.industryPairActionArrow} />
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );
 }
 
 export default function HcpHomePage() {
-  const { industries: industryDefs, home } = useCatalog();
+  const { industries: industryDefs, products, home } = useCatalog();
   const industries = listedIndustries(industryDefs);
   const homeData = home || {};
   const seo = homeData.seo || {};
@@ -238,8 +302,13 @@ export default function HcpHomePage() {
   return (
     <div className={styles.home}>
       <Hero hero={hero} />
-      {/* <TrustedByBar /> */}
-      <IndustryPairs industries={industries} section={homeData.industriesSection} />
+      <TrustedByBar />
+      <IndustryPairs
+        industries={industries}
+        products={products}
+        section={homeData.industriesSection}
+      />
+      <HomeShowcase config={homeData.showcaseSection} />
       <HomeFeatures config={homeData.featuresSection} />
       {/* <BoxByStyle /> */}
       <HowItWorksAdvanced config={homeData.howItWorksSection} />

@@ -29,7 +29,7 @@
 
 .header h2 {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display, futura-pt, sans-serif);
+  font-family: var(--font-display, Epilogue, sans-serif);
   font-size: clamp(1.7rem, 3vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -247,7 +247,7 @@
 .quoteText {
   margin: 0 0 0.75rem;
   color: #fff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-body, Epilogue, sans-serif);
   font-size: 0.9rem;
   font-style: italic;
   line-height: 1.45;
@@ -441,7 +441,7 @@
 
 .spotlightQuote {
   margin-bottom: 1rem !important;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-body, Epilogue, sans-serif);
   font-style: italic;
 }
 

@@ -9,7 +9,8 @@ let schemaReady = false;
 export const HOME_SECTIONS = [
   { key: 'hero', label: 'Hero' },
   { key: 'industriesSection', label: 'Shop by industry' },
-  { key: 'featuresSection', label: 'Why Box Studio' },
+  { key: 'showcaseSection', label: 'Featured packaging' },
+  { key: 'featuresSection', label: 'Why Choose Us' },
   { key: 'howItWorksSection', label: 'How it works' },
   { key: 'testimonialsSection', label: 'What our customers say' },
   { key: 'faqs', label: 'Homepage FAQs' },

@@ -19,12 +19,6 @@ import { selectionFromProduct, withPreservedContact } from '../utils/quoteDraft'
 import { buildQuoteSummary } from '../utils/summary';
 import NotFoundPage from './NotFoundPage';
 
-const INFO_TABS = [
-  { id: 'description', label: 'Description' },
-  { id: 'specs', label: 'Product Specification' },
-  { id: 'faqs', label: "FAQ's" },
-];
-
 function TextTag({ tag = 'p', children, className, id, fontSize }) {
   const allowed = tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4' || tag === 'p';
   const Tag = allowed ? tag : 'p';
@@ -41,17 +35,35 @@ function TextTag({ tag = 'p', children, className, id, fontSize }) {
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3.2 8.2 6.4 11.4 12.8 4.6" />
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 13l4 4L19 7" />
     </svg>
   );
 }
+
+const GALLERY_PLACEHOLDER_SLOTS = 4;
 
 function ProductFadeImages({ images, alt, interval = 2800 }) {
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
-  const sources = useMemo(() => images.map((image) => image.src), [images]);
+
+  const galleryImages = useMemo(() => {
+    if (!images?.length) return [];
+    if (images.length > 1) return images;
+    const main = images[0];
+    return Array.from({ length: GALLERY_PLACEHOLDER_SLOTS }, (_, index) => ({
+      ...main,
+      galleryKey: index,
+    }));
+  }, [images]);
+
+  const sources = useMemo(() => {
+    const unique = new Set(galleryImages.map((image) => image.src));
+    return [...unique];
+  }, [galleryImages]);
+
+  const canAutoRotate = images.length > 1;
 
   useEffect(() => {
     setActive(0);
@@ -84,12 +96,12 @@ function ProductFadeImages({ images, alt, interval = 2800 }) {
   }, [sources]);
 
   useEffect(() => {
-    if (!ready || paused || sources.length < 2) return undefined;
+    if (!ready || paused || !canAutoRotate || galleryImages.length < 2) return undefined;
     const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % sources.length);
+      setActive((current) => (current + 1) % galleryImages.length);
     }, interval);
     return () => window.clearInterval(timer);
-  }, [sources.length, interval, ready, paused]);
+  }, [galleryImages.length, interval, ready, paused, canAutoRotate]);
 
   function selectImage(index) {
     setActive(index);
@@ -99,9 +111,9 @@ function ProductFadeImages({ images, alt, interval = 2800 }) {
   return (
     <div className="product-gallery">
       <div className="product-fade-images">
-        {images.map((image, index) => (
+        {galleryImages.map((image, index) => (
           <img
-            key={image.src}
+            key={image.galleryKey != null ? `gallery-${image.galleryKey}` : image.src}
             src={image.src}
             alt={index === active ? (image.alt || alt) : ''}
             aria-hidden={index === active ? undefined : true}
@@ -114,27 +126,31 @@ function ProductFadeImages({ images, alt, interval = 2800 }) {
         ))}
       </div>
 
-      {images.length > 1 ? (
+      {galleryImages.length > 1 ? (
         <div className="product-gallery-thumbs" role="list" aria-label="Product images">
-          {images.map((image, index) => (
-            <button
-              key={`${image.src}-thumb`}
-              type="button"
-              role="listitem"
-              className={`product-gallery-thumb${index === active ? ' is-active' : ''}`}
-              aria-label={`Show image ${index + 1}${image.alt ? `: ${image.alt}` : ''}`}
-              aria-current={index === active ? 'true' : undefined}
-              onClick={() => selectImage(index)}
-            >
-              <img
-                src={image.src}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-              />
-            </button>
-          ))}
+          {galleryImages.map((image, index) => {
+            const thumbKey = image.galleryKey != null ? `thumb-${image.galleryKey}` : `${image.src}-${index}`;
+            const isActive = index === active;
+            return (
+              <button
+                key={thumbKey}
+                type="button"
+                role="listitem"
+                className={`product-gallery-thumb${isActive ? ' is-active' : ''}`}
+                aria-label={`Show image ${index + 1}${image.alt ? `: ${image.alt}` : ''}`}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => selectImage(index)}
+              >
+                <img
+                  src={image.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+              </button>
+            );
+          })}
         </div>
       ) : null}
     </div>
@@ -147,183 +163,190 @@ function labelList(ids = [], lookup) {
     .filter(Boolean);
 }
 
-function ProductInfoPanel({ product, seoGuide }) {
-  const [tab, setTab] = useState('description');
+function buildDetailBlocks(product, seoGuide) {
+  const blocks = [];
+  const sections = seoGuide?.descriptionSections || [];
+
+  if (sections.length) {
+    sections.forEach((section) => {
+      if (section.heading) blocks.push({ type: 'h2', text: section.heading });
+      (section.paragraphs || []).forEach((paragraph) => {
+        if (paragraph) blocks.push({ type: 'p', text: paragraph });
+      });
+    });
+  } else if (product.description) {
+    blocks.push({ type: 'h2', text: 'Overview' });
+    blocks.push({ type: 'p', text: product.description });
+  }
+
   const materialNames = labelList(product.materialIds, getMaterial);
   const finishNames = labelList(product.finishIds, getFinish);
   const insertNames = labelList(
     (product.insertIds || []).filter((id) => id && id !== 'none'),
     getInsert,
   );
-  const uses = product.applications || [];
-  const options = product.structuralOptions || [];
   const commerce = getProductCommerceNotes(product);
-  const faqItems = seoGuide?.aeoFaqs?.length ? seoGuide.aeoFaqs : product.faqs || [];
+  const specItems = [
+    product.structureName ? `Structure: ${product.structureName}` : null,
+    materialNames.length ? `Materials: ${materialNames.join(', ')}` : null,
+    finishNames.length ? `Finishes: ${finishNames.join(', ')}` : null,
+    insertNames.length ? `Insert options: ${insertNames.join(', ')}` : null,
+    product.defaults
+      ? `Starter size: ${product.defaults.length} × ${product.defaults.width} × ${product.defaults.height} ${product.defaults.unit || 'mm'}`
+      : null,
+    `Minimum order (MOQ): ${product.moq || '1,000 pcs'}`,
+    commerce?.leadTime ? `Lead time: ${commerce.leadTime}` : null,
+    commerce?.sampling ? `Samples & proofs: ${commerce.sampling}` : null,
+  ].filter(Boolean);
+
+  if (specItems.length) {
+    blocks.push({ type: 'h2', text: 'Specifications' });
+    blocks.push({ type: 'ul', items: specItems });
+  }
+
+  if (product.structure) {
+    blocks.push({ type: 'h2', text: 'Structure and use cases' });
+    blocks.push({ type: 'p', text: product.structure });
+  }
+
+  if (product.measurement) {
+    blocks.push({ type: 'h3', text: 'How to measure' });
+    blocks.push({ type: 'p', text: product.measurement });
+  }
+
+  if (product.structuralOptions?.length) {
+    blocks.push({ type: 'h3', text: 'Structural options' });
+    blocks.push({ type: 'ul', items: product.structuralOptions });
+  }
+
+  if (product.applications?.length) {
+    blocks.push({ type: 'h3', text: 'Best used for' });
+    blocks.push({ type: 'ul', items: product.applications });
+  }
+
+  return blocks;
+}
+
+function ProductDetailScrollSection({ product, seoGuide }) {
+  const blocks = useMemo(() => buildDetailBlocks(product, seoGuide), [product, seoGuide]);
+  if (!blocks.length) return null;
 
   return (
-    <section className="product-info-panel" aria-label={`${product.name} product information`}>
-      <div className="product-info-tabs" role="tablist" aria-label="Product information tabs">
-        {INFO_TABS.map((item) => {
-          const selected = tab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              id={`product-tab-${item.id}`}
-              aria-selected={selected}
-              aria-controls={`product-panel-${item.id}`}
-              tabIndex={selected ? 0 : -1}
-              className={selected ? 'is-active' : undefined}
-              onClick={() => setTab(item.id)}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+    <section
+      className="product-detail-scroll"
+      aria-labelledby="product-detail-scroll-heading"
+    >
+      <div className="product-detail-scroll-head">
+        <div className="product-detail-scroll-head-copy">
+          <h2 id="product-detail-scroll-heading">Product details</h2>
+          <p>
+            Specifications, materials, finishing, and ordering notes for{' '}
+            <span>{product.name}</span>. Scroll the panel below to read the full brief.
+          </p>
+        </div>
+        <div className="product-detail-scroll-hint" aria-hidden="true">
+          <span />
+          Scroll for more
+        </div>
       </div>
 
-      <div className="product-info-frame">
+      <div className="product-detail-scroll-body">
         <div
-          className="product-info-scroll"
-          role="tabpanel"
-          id={`product-panel-${tab}`}
-          aria-labelledby={`product-tab-${tab}`}
+          className="product-detail-scroll-panel"
           tabIndex={0}
+          role="region"
+          aria-label={`Extended product details for ${product.name}`}
         >
-          {tab === 'description' && seoGuide ? (
-            <div className="product-info-copy">
-              {seoGuide.descriptionSections.map((section) => (
-                <div key={section.heading} className="product-info-section">
-                  <h2>{section.heading}</h2>
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+          {blocks.map((block, index) => {
+            const key = `${block.type}-${index}`;
+            if (block.type === 'h2') {
+              return (
+                <h3 key={key} className="product-detail-scroll-h2">
+                  {block.text}
+                </h3>
+              );
+            }
+            if (block.type === 'h3') {
+              return (
+                <h4 key={key} className="product-detail-scroll-h3">
+                  {block.text}
+                </h4>
+              );
+            }
+            if (block.type === 'ul') {
+              return (
+                <ul key={key} className="product-detail-scroll-list">
+                  {block.items.map((item) => (
+                    <li key={item}>
+                      <span aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
                   ))}
-                </div>
-              ))}
-            </div>
-          ) : null}
-
-          {tab === 'specs' ? (
-            <div className="product-info-copy">
-              <div className="product-info-section">
-                <h2>Product Specification</h2>
-                <p>
-                  Clear details for {product.name.toLowerCase()} so you know what you are ordering and what to send
-                  with your quote.
-                </p>
-              </div>
-
-              <dl className="product-spec-list">
-                <div>
-                  <dt>Product</dt>
-                  <dd>{product.name}</dd>
-                </div>
-                <div>
-                  <dt>Industry</dt>
-                  <dd>{product.industryLabel || product.industry}</dd>
-                </div>
-                {product.structureName ? (
-                  <div>
-                    <dt>Structure</dt>
-                    <dd>{product.structureName}</dd>
-                  </div>
-                ) : null}
-                {materialNames.length ? (
-                  <div>
-                    <dt>Materials</dt>
-                    <dd>{materialNames.join(', ')}</dd>
-                  </div>
-                ) : null}
-                {finishNames.length ? (
-                  <div>
-                    <dt>Finishes</dt>
-                    <dd>{finishNames.join(', ')}</dd>
-                  </div>
-                ) : null}
-                {insertNames.length ? (
-                  <div>
-                    <dt>Insert options</dt>
-                    <dd>{insertNames.join(', ')}</dd>
-                  </div>
-                ) : null}
-                {product.defaults ? (
-                  <div>
-                    <dt>Starter size</dt>
-                    <dd>
-                      {product.defaults.length} × {product.defaults.width} × {product.defaults.height}{' '}
-                      {product.defaults.unit || 'mm'} (confirm against your closed product)
-                    </dd>
-                  </div>
-                ) : null}
-                {commerce?.leadTime ? (
-                  <div>
-                    <dt>Lead time</dt>
-                    <dd>{commerce.leadTime}</dd>
-                  </div>
-                ) : null}
-                {commerce?.sampling ? (
-                  <div>
-                    <dt>Samples &amp; proofs</dt>
-                    <dd>{commerce.sampling}</dd>
-                  </div>
-                ) : null}
-                <div>
-                  <dt>Minimum order (MOQ)</dt>
-                  <dd>{product.moq || '1,000 pcs'}</dd>
-                </div>
-              </dl>
-
-              {product.structure ? (
-                <div className="product-info-section">
-                  <h3>How the structure works</h3>
-                  <p>{product.structure}</p>
-                </div>
-              ) : null}
-
-              {product.measurement ? (
-                <div className="product-info-section">
-                  <h3>How to measure</h3>
-                  <p>{product.measurement}</p>
-                </div>
-              ) : null}
-
-              {options.length ? (
-                <div className="product-info-section">
-                  <h3>Structural options</h3>
-                  <ul>
-                    {options.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {uses.length ? (
-                <div className="product-info-section">
-                  <h3>Best used for</h3>
-                  <ul>
-                    {uses.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-
-          {tab === 'faqs' ? (
-            <div className="product-info-copy">
-              <div className="product-info-section">
-                <h2>Frequently Asked Questions</h2>
-                <p>Simple answers about {product.name.toLowerCase()}, ordering, and fit.</p>
-              </div>
-              <div className="product-info-faq">
-                <Accordion items={faqItems} />
-              </div>
-            </div>
-          ) : null}
+                </ul>
+              );
+            }
+            return (
+              <p key={key} className="product-detail-scroll-p">
+                {block.text}
+              </p>
+            );
+          })}
         </div>
+        <div className="product-detail-scroll-fade" aria-hidden="true" />
+      </div>
+
+      <p className="product-detail-scroll-foot">
+        Final materials, finishes, and timelines are confirmed on your order and artwork approval.
+      </p>
+    </section>
+  );
+}
+
+function ProductFaqSection({ product, seoGuide }) {
+  const faqItems = useMemo(() => {
+    const list = [...(seoGuide?.aeoFaqs || []), ...(product.faqs || [])];
+    const seen = new Set();
+    return list.filter((item) => {
+      const key = String(item.q || '').toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [product, seoGuide]);
+
+  if (!faqItems.length) return null;
+
+  return (
+    <section className="product-faq-section" aria-labelledby="product-faq-heading">
+      <div className="product-faq-intro">
+        <h2 id="product-faq-heading">Frequently asked questions</h2>
+        <p>About {product.name} — ordering, customisation, and timelines.</p>
+      </div>
+      <div className="product-faq-list">
+        <Accordion items={faqItems} />
+      </div>
+    </section>
+  );
+}
+
+function ProductQuoteCta({ product }) {
+  const image = product.images?.[0];
+  return (
+    <section className="product-quote-cta" aria-labelledby="product-quote-cta-heading">
+      <div className="product-quote-cta-card">
+        {image ? (
+          <div className="product-quote-cta-media">
+            <img src={image.src} alt="" loading="lazy" decoding="async" />
+          </div>
+        ) : null}
+        <div className="product-quote-cta-copy">
+          <h2 id="product-quote-cta-heading">Ready to build packaging that grows your brand?</h2>
+          <p>Share your quantity and artwork — we will confirm structure, board, and finish with your quote.</p>
+        </div>
+        <a className="product-quote-cta-btn" href="#product-hero-heading">
+          Get a Quote
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   );
@@ -515,36 +538,38 @@ export default function ProductPage() {
         <div className="product-hero-layout">
           <div className="product-hero-visual">
             <div className="product-hero-media">
-              <ProductFadeImages images={product.images} alt={image.alt} />
+              <ProductFadeImages images={product.images} alt={image.alt || product.name} />
             </div>
           </div>
 
           <div className="product-hero-panel">
-            <TextTag
-              tag={product.nameTag || 'h1'}
-              id="product-hero-heading"
-              fontSize={product.nameFontSize}
-            >
-              {product.name}
-            </TextTag>
-            <TextTag
-              tag={product.shortTag || 'p'}
-              className="product-hero-lead"
-              fontSize={product.shortFontSize}
-            >
-              {product.short || product.description}
-            </TextTag>
+            <div className="product-hero-intro">
+              <TextTag
+                tag={product.nameTag || 'h1'}
+                id="product-hero-heading"
+                fontSize={product.nameFontSize}
+              >
+                {product.name}
+              </TextTag>
+              <TextTag
+                tag={product.shortTag || 'p'}
+                className="product-hero-lead"
+                fontSize={product.shortFontSize}
+              >
+                {product.short || product.description}
+              </TextTag>
 
-            {tags.length ? (
-              <ul className="product-hero-tags">
-                {tags.map((tag) => (
-                  <li key={tag}>
-                    <CheckIcon />
-                    <span>{tag}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+              {tags.length ? (
+                <ul className="product-hero-tags">
+                  {tags.map((tag) => (
+                    <li key={tag}>
+                      <CheckIcon />
+                      <span>{tag}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
 
             {submitted ? (
               <div className="product-hero-success">
@@ -652,9 +677,12 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {seoGuide ? <ProductInfoPanel key={product.slug} product={product} seoGuide={seoGuide} /> : null}
-
-      <RelatedSlider items={related} />
+      <div className="product-page-lower">
+        <ProductDetailScrollSection key={product.slug} product={product} seoGuide={seoGuide} />
+        <RelatedSlider items={related} />
+        <ProductFaqSection product={product} seoGuide={seoGuide} />
+        <ProductQuoteCta product={product} />
+      </div>
     </article>
   );
 }
