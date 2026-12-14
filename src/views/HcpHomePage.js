@@ -68,11 +68,13 @@ function TextTag({ tag = 'p', children, className, id, fontSize }) {
 }
 
 function Hero({ hero }) {
-  const headingText = (hero?.heading || 'Custom packaging boxes, printed for your brand').replace(/\n+/g, ' ');
+  const headingText = (
+    hero?.heading || 'Custom Packaging Design & Manufacturing for Businesses'
+  ).replace(/\n+/g, ' ');
   const lead =
     hero?.copy ||
     hero?.p1 ||
-    'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.';
+    'Box Studio designs and manufactures custom packaging for businesses across industries. Our capabilities span folding cartons, rigid boxes, mailer boxes, labels, stickers, paper bags and hang tags. From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.';
   const quoteHref = hero?.primaryHref || hero?.ctaHref || '/quote';
   const ctaText = hero?.primaryLabel || hero?.ctaText || 'Get a Quote';
   const heroBackground = hero?.backgroundColor || '#eef4f2';
@@ -284,12 +286,21 @@ export default function HcpHomePage() {
   const hero = homeData.hero || {};
 
   usePageMeta({
-    title: seo.metaTitle || 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
+    title: seo.metaTitle || 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
     description:
       seo.metaDescription ||
-      'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
+      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
     path: '/',
     image: absoluteUrl(HERO_OG),
+    keywords: [
+      'custom packaging boxes',
+      'custom printed boxes',
+      'cosmetic packaging boxes',
+      'skincare packaging',
+      'makeup boxes',
+      'perfume boxes',
+      'Box Studio',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

@@ -14,11 +14,20 @@ import {
 
 export const metadata = {
   ...buildPageMetadata({
-    title: 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
+    title: 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
     description:
-      'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
+      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
     path: '/',
     image: absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp'),
+    keywords: [
+      'custom packaging boxes',
+      'custom printed boxes',
+      'cosmetic packaging boxes',
+      'skincare packaging',
+      'makeup boxes',
+      'perfume boxes',
+      'Box Studio',
+    ],
   }),
   icons: {
     icon: [

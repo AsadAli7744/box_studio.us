@@ -28,11 +28,17 @@ export default function QuotePage({ initialProductSlug = '' }) {
   const productSlug = String(initialProductSlug || '').trim();
 
   usePageMeta({
-    title: 'Request a Custom Packaging Quote | Box Studio',
+    title: 'Request a Custom Packaging Quote | MOQ 1,000 pcs | Box Studio',
     description:
-      'Request a custom packaging quote from Box Studio. Share product type, quantity (MOQ 1,000 pcs), and artwork. Typical turnaround is confirmed after proof approval.',
+      'Request a custom packaging quote. Share product type, size, material, finish, quantity (MOQ 1,000 pcs), and artwork. Box Studio confirms structure, proof, and production timing.',
     path: '/quote',
     image: absoluteUrl('/images/hero-smooth.png'),
+    keywords: [
+      'custom packaging quote',
+      'order custom boxes',
+      'packaging MOQ',
+      'request packaging quote',
+    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',

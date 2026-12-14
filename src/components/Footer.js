@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { industries } from '../data/uses';
 import { configuredContact } from '../data/site';
 import Logo from './Logo';
 
@@ -19,31 +18,28 @@ export default function Footer() {
           <h2>Shop By Industry</h2>
           <ul>
             <li>
-              <Link href="/cosmetic-boxes">All Cosmetic Boxes</Link>
+              <Link href="/industries">All Industries</Link>
             </li>
             <li>
-              <Link href="/makeup-boxes">Makeup Boxes</Link>
+              <Link href="/custom-cosmetics-and-skincare-packaging-boxes">Cosmetics & Skincare</Link>
             </li>
             <li>
-              <Link href="/skincare-boxes">Skincare Boxes</Link>
+              <Link href="/custom-makeup-and-color-cosmetics-packaging-boxes">Makeup & Color Cosmetics</Link>
             </li>
             <li>
-              <Link href="/sun-care-boxes">Sun Care Boxes</Link>
+              <Link href="/custom-hair-care-packaging-boxes">Hair Care</Link>
             </li>
             <li>
-              <Link href="/hair-care-boxes">Hair Care Boxes</Link>
+              <Link href="/custom-fragrance-and-essential-oils-packaging-boxes">Perfume & Fragrance</Link>
             </li>
             <li>
-              <Link href="/soap-body-care-boxes">Soap & Body Care Boxes</Link>
+              <Link href="/custom-bakery-and-desserts-packaging-boxes">Bakery & Desserts</Link>
             </li>
             <li>
-              <Link href="/fragrance-boxes">Perfume & Fragrance Boxes</Link>
+              <Link href="/custom-pharmaceutical-and-healthcare-packaging-boxes">Healthcare</Link>
             </li>
             <li>
-              <Link href="/mens-grooming-boxes">Men’s Grooming Boxes</Link>
-            </li>
-            <li>
-              <Link href="/beauty-gift-boxes">Beauty Gift & Product Sets</Link>
+              <Link href="/custom-jewelry-watches-and-accessories-packaging-boxes">Jewelry</Link>
             </li>
           </ul>
         </div>
@@ -51,22 +47,19 @@ export default function Footer() {
           <h2>Explore & Services</h2>
           <ul>
             <li>
-              <Link href="/custom-printed-boxes">Custom Printed Boxes</Link>
+              <Link href="/box-by-style">Shop By Style</Link>
             </li>
             <li>
-              <Link href="/cosmetic-packaging-design">Packaging Design</Link>
+              <Link href="/shop-by-material">Shop By Material</Link>
             </li>
             <li>
-              <Link href="/beauty-startup-packaging">New Beauty Brand Boxes</Link>
+              <Link href="/others">Others</Link>
             </li>
             <li>
-              <Link href="/small-order-cosmetic-boxes">Small Order Boxes</Link>
+              <Link href="/about">About Box Studio</Link>
             </li>
             <li>
-              <Link href="/wholesale-cosmetic-boxes">Wholesale Packaging</Link>
-            </li>
-            <li>
-              <Link href="/beauty-subscription-boxes">Subscription Boxes</Link>
+              <Link href="/updates">Blog</Link>
             </li>
             <li>
               <Link href="/quote">Request a Quote</Link>
@@ -82,13 +75,16 @@ export default function Footer() {
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </li>
               ) : null}
-              {contact.phone ? <li>{contact.phone}</li> : null}
+              {contact.phone ? (
+                <li>
+                  <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+                </li>
+              ) : null}
               {contact.address ? <li>{contact.address}</li> : null}
             </ul>
           </div>
         ) : null}
       </div>
-      <p className="footer-note">Custom boxes only. Specifications are confirmed when a quote is reviewed.</p>
     </footer>
   );
 }

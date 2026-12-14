@@ -5,11 +5,11 @@ export const site = {
     ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
     : 'https://www.boxstudio.us'),
   description:
-    'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
+    'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote from Box Studio (MOQ 1,000 pcs).',
   // Factual company summary used for structured data consistency.
   // Keep this aligned with visible site content; do not invent claims.
   summary:
-    'Box Studio designs and manufactures custom printed packaging for brand products. Capabilities include folding cartons, rigid boxes, kraft packaging, sleeves, trays, gift formats, and related print finishing. Brands choose a structure, confirm dimensions and materials, then request a quote for production.',
+    'Box Studio designs and manufactures custom printed packaging boxes for brand products across beauty, food, healthcare, and retail. Capabilities include folding cartons, rigid boxes, kraft packaging, sleeves, trays, gift formats, and finishes such as foil, emboss, matte, and soft-touch. Brands choose a structure, confirm dimensions and materials, then request a quote for production.',
   industriesServed: [
     'cosmetics and makeup',
     'skincare',
@@ -54,6 +54,17 @@ export const site = {
     instagram: 'https://www.instagram.com/boxstudio.us',
     facebook: 'https://www.facebook.com/share/1C7TFxTZs1/',
     linkedin: 'https://www.linkedin.com/company/boxstudio-usa/',
+  },
+  /** Review profile links under product galleries. Placeholder: site URL until profiles are live. */
+  reviews: {
+    google: {
+      label: 'Google reviews',
+      href: 'https://www.boxstudio.us',
+    },
+    trustpilot: {
+      label: 'Trustpilot reviews',
+      href: 'https://www.boxstudio.us',
+    },
   },
 };
 

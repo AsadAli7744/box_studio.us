@@ -1,13 +1,11 @@
+import { buildProductKeywords, coreFromProductName } from './seoContent.js';
+
 function cleanList(items = []) {
   return items.map((item) => String(item || '').trim()).filter(Boolean);
 }
 
 function coreFromName(name = '') {
-  return String(name)
-    .replace(/\s+boxes$/i, '')
-    .replace(/\s+box$/i, '')
-    .replace(/\s+packaging$/i, '')
-    .trim();
+  return coreFromProductName(name);
 }
 
 function faqValue(faqs, matcher) {
@@ -389,17 +387,8 @@ const FEATURED_DESCRIPTIONS = {
   ],
 };
 
-function buildSearchPhrases(name, core) {
-  const lower = name.toLowerCase();
-  const coreLower = core.toLowerCase();
-  return [
-    lower,
-    `${coreLower} packaging`,
-    `${coreLower} packaging box`,
-    `custom ${lower}`,
-    `printed ${lower}`,
-    `wholesale ${lower}`,
-  ];
+function buildSearchPhrases(name, core, industryLabel = '') {
+  return buildProductKeywords(name, industryLabel);
 }
 
 function buildFallbackSections(product, core) {
@@ -420,30 +409,30 @@ function buildFallbackSections(product, core) {
     {
       heading: `${name} for a precise product fit`,
       paragraphs: [
-        short || description || `${name} are custom printed packaging boxes sized to your ${coreLower} component.`,
+        short || description || `${name} are custom printed packaging boxes sized to your ${coreLower} component for retail shelf, wholesale cases, and online unboxing.`,
         description && short && description !== short ? description : null,
         uses.length
           ? `Best suited for: ${uses.join('; ').replace(/\.$/, '')}.`
-          : `Built for brands that need a dedicated ${coreLower} packaging box rather than a generic carton.`,
+          : `Built for brands that need dedicated ${name.toLowerCase()} rather than a generic carton — so shoppers recognize the category at a glance.`,
       ].filter(Boolean),
     },
     {
       heading: structureName ? `${structureName} structure and sizing` : `Structure and sizing for ${name.toLowerCase()}`,
       paragraphs: [
-        product.structure
-          ? String(product.structure)
+        product.structureText
+          ? String(product.structureText)
           : structureName
             ? `This page uses a ${structureName.toLowerCase()} as the reference structure. The final dieline follows your product dimensions.`
             : `The carton structure is selected to match how the ${coreLower} product is packed and presented.`,
         measurement || sizeLine,
-        'Finishes such as matte, gloss, foil, or emboss are chosen after fit is confirmed — structure first, decoration second.',
+        'Finishes such as matte, gloss, foil, soft-touch, or emboss are chosen after fit is confirmed — structure first, decoration second — so print quality supports sales instead of fighting a loose pack.',
       ].filter(Boolean),
     },
     {
-      heading: 'What to include in your quote',
+      heading: `How to order ${name.toLowerCase()}`,
       paragraphs: [
-        `Send closed ${coreLower} dimensions, quantity (MOQ 1,000 pcs), and any finish preferences. A photo of the component helps check fit.`,
-        'Minimum order quantity (MOQ) is 1,000 pcs. Volume pricing tiers, sampling, and lead time are confirmed on the quote for your size and artwork.',
+        `Send closed ${coreLower} dimensions, quantity (MOQ 1,000 pcs), preferred board, and any finish preferences. A photo of the component helps check fit before artwork is locked.`,
+        'Minimum order quantity (MOQ) is 1,000 pcs. Volume pricing, sampling, and lead time are confirmed on the quote for your size and artwork. Production starts only after proof approval.',
       ],
     },
   ];
@@ -494,9 +483,10 @@ export function buildProductSeoGuide(product) {
   const name = product.name || 'Custom Packaging Boxes';
   const core = coreFromName(name) || 'product';
   const featured = FEATURED_DESCRIPTIONS[product.slug];
+  const industryLabel = product.industryLabel || product.industryName || product.industry || '';
 
   return {
-    searchPhrases: buildSearchPhrases(name, core),
+    searchPhrases: buildSearchPhrases(name, core, industryLabel),
     descriptionSections: featured || buildFallbackSections(product, core),
     aeoFaqs: buildAeoFaqs(product, core),
     featured: Boolean(featured),

@@ -1,39 +1,43 @@
 .page {
-  width: min(1180px, calc(100% - 2.5rem));
-  margin: 0 auto;
-  padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(3.5rem, 7vw, 5rem);
+  width: 100%;
+  margin: 0;
+  padding: 0 0 clamp(3.5rem, 7vw, 5rem);
   color: #111111;
 }
 
-.hero {
-  max-width: 42rem;
-  margin: 0 auto clamp(2rem, 4vw, 2.75rem);
-  text-align: center;
+.pageHero :global(h1) {
+  max-width: 14ch;
 }
 
-.eyebrow {
-  margin: 0 0 0.7rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.body {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin: clamp(2.25rem, 4.5vw, 3.25rem) auto 0;
 }
 
-.hero h1 {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-display, Epilogue, sans-serif);
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+.group {
+  margin: 0 0 clamp(2.25rem, 4vw, 3.25rem);
 }
 
-.hero p {
+.groupHead {
+  max-width: 46rem;
+  margin: 0 0 1.15rem;
+}
+
+.groupHead h2 {
+  margin: 0 0 0.45rem;
+  color: #111111;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.groupHead p {
   margin: 0;
-  color: #3a3a3a;
-  font-size: 1.02rem;
+  color: #5a5a5a;
+  font-size: 0.92rem;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .grid {
@@ -111,14 +115,23 @@
   font-weight: 500;
 }
 
-.card h2 {
-  margin: 0 0 1rem;
+.card h2,
+.card h3 {
+  margin: 0 0 0.45rem;
   min-height: 2.7em;
   color: #111111;
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.35;
+}
+
+.definition {
+  margin: 0 0 1rem;
+  color: #666666;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 .cta {
@@ -151,7 +164,7 @@
 }
 
 @media (max-width: 760px) {
-  .page {
+  .body {
     width: min(1180px, calc(100% - 1.5rem));
   }
 
@@ -160,7 +173,8 @@
     gap: 0.85rem;
   }
 
-  .card h2 {
+  .card h2,
+  .card h3 {
     min-height: 0;
   }
 }

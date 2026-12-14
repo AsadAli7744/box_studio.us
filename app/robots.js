@@ -24,19 +24,19 @@ export default async function robots() {
     };
   }
 
-  // Prefer clean industry and category landings over admin/API routes.
-  const disallow = ['/admin', '/api/'];
+  // Prefer public marketing, industry, and product landings over admin/API routes.
+  const disallow = ['/admin', '/admin/', '/api/', '/api/*'];
 
   return {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/llms.txt'],
+        allow: ['/', '/llms.txt', '/sitemap.xml'],
         disallow,
       },
       ...AI_SEARCH_CRAWLERS.map((userAgent) => ({
         userAgent,
-        allow: ['/', '/llms.txt'],
+        allow: ['/', '/llms.txt', '/sitemap.xml'],
         disallow,
       })),
     ],

@@ -1,11 +1,11 @@
 import fs from 'fs';
 import { unstable_cache } from 'next/cache';
+import { buildShopCatalogSeed } from '../data/shopByIndustry';
+import { normalizeIndustries, normalizeProducts } from '../data/catalogContent';
 import { catalogFilePath, readCatalog } from './catalogFile';
 import { dbConfigured } from './db';
 import { getAboutContent } from './aboutCms';
 import { getHomeContent } from './homeCms';
-import { getIndustriesContent } from './industriesCms';
-import { getProductsContent } from './productsCms';
 
 export const PUBLIC_CATALOG_TAG = 'public-catalog';
 
@@ -32,9 +32,25 @@ async function readBaseCatalog() {
   return readCachedCatalog(catalogRevision());
 }
 
+/** Always use the file-based Shop By Industry seed (not DB / catalog.json industries). */
+function withShopByIndustryCatalog(catalog) {
+  const seed = buildShopCatalogSeed();
+  const industries = normalizeIndustries(seed.industries);
+  const products = normalizeProducts(seed.products, industries);
+  return {
+    ...catalog,
+    industries,
+    products,
+    home: {
+      ...catalog.home,
+      // Keep CMS/home copy, but industry page FAQs stay from seed industries when rendered.
+    },
+  };
+}
+
 /** Public catalog with CMS overlays from Postgres when configured. */
 export async function getPublicCatalog() {
-  const catalog = await readBaseCatalog();
+  const catalog = withShopByIndustryCatalog(await readBaseCatalog());
   if (!dbConfigured()) return catalog;
 
   let next = catalog;
@@ -51,33 +67,8 @@ export async function getPublicCatalog() {
     // Fall back to catalog.json home if DB is unreachable.
   }
 
-  try {
-    const industries = await getIndustriesContent();
-    if (industries?.content) {
-      next = {
-        ...next,
-        industries: industries.content.items || next.industries,
-        home: {
-          ...next.home,
-          industriesPage: industries.content.page || next.home?.industriesPage,
-        },
-      };
-    }
-  } catch {
-    // Fall back to catalog.json industries if DB is unreachable.
-  }
-
-  try {
-    const products = await getProductsContent();
-    if (products?.content?.items) {
-      next = {
-        ...next,
-        products: products.content.items,
-      };
-    }
-  } catch {
-    // Fall back to catalog.json products if DB is unreachable.
-  }
+  // Industries + products intentionally stay on the file seed for now
+  // (one source of truth in src/data/shopByIndustry.js).
 
   try {
     const about = await getAboutContent();

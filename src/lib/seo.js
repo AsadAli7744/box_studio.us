@@ -160,14 +160,22 @@ export function buildPageMetadata({
   image,
   host,
   noIndex = false,
+  keywords,
 }) {
   const url = absoluteSeoUrl(path);
   const robots = noIndex ? robotsDirective('staging.invalid') : robotsDirective(host);
   const ogImage = image ? (image.startsWith('http') ? image : absoluteSeoUrl(image)) : absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp');
+  const keywordList = Array.isArray(keywords)
+    ? keywords.filter(Boolean)
+    : String(keywords || '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean);
 
   return {
     title,
     description,
+    ...(keywordList.length ? { keywords: keywordList } : {}),
     metadataBase: new URL(siteOrigin()),
     alternates: { canonical: url },
     robots,

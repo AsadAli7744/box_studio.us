@@ -18,23 +18,25 @@ export async function generateMetadata({ params }) {
   const product = catalog.products.find((item) => item.slug === slug);
   if (product) {
     return buildPageMetadata({
-      title: product.metaTitle || `${product.name} | Custom Packaging | Box Studio`,
+      title: product.metaTitle || `${product.name} | Custom Printed Packaging | Box Studio`,
       description: product.meta || product.short || product.description,
       path: `/${product.slug}`,
       image: product.images?.[0]?.src,
+      keywords: product.keywords,
     });
   }
 
   const industry = getIndustryGroup(slug, catalog.industries);
   if (industry) {
     return buildPageMetadata({
-      title: industry.metaTitle || `${industry.title} | Box Studio`,
+      title: industry.metaTitle || `${industry.title} | Custom Boxes | Box Studio`,
       description:
         industry.metaDescription ||
         industry.intro ||
         `Explore custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures, finishes, and request a production quote.`,
       path: `/${industry.pathSlug}`,
       image: industry.image,
+      keywords: industry.keywords,
     });
   }
 

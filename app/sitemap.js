@@ -108,11 +108,22 @@ export default async function sitemap() {
   const launchProducts = getLaunchProductsByIndustry(catalog.products, 2, industryDefs);
   const launchProductSlugs = new Set(launchProducts.map((item) => item.product.slug));
 
-  // Crawl order: home → about → industries → industry SEO pages → 2 products/industry → rest.
+  const stylesModified =
+    fileMtime('src/views/BoxByStylePage.js', 'src/data/boxStyles.js', 'app/box-by-style/page.js') || catalogModified;
+  const materialsModified =
+    fileMtime('src/views/ShopByMaterialPage.js', 'src/data/shopByMaterial.js', 'app/shop-by-material/page.js')
+    || catalogModified;
+  const othersModified =
+    fileMtime('src/views/OthersPage.js', 'src/data/shopOthers.js', 'app/others/page.js') || catalogModified;
+
+  // Crawl order: home → hubs → industries → industry landings → priority products → rest → quote/legal.
   const ordered = [
     entry('/', 1, 'weekly', homeModified),
     entry('/about', 0.95, 'monthly', aboutModified),
-    entry('/industries', 0.9, 'weekly', industriesModified),
+    entry('/industries', 0.95, 'weekly', industriesModified),
+    entry('/box-by-style', 0.88, 'weekly', stylesModified),
+    entry('/shop-by-material', 0.86, 'weekly', materialsModified),
+    entry('/others', 0.82, 'weekly', othersModified),
   ];
 
   industryPathSlugs.forEach((slug) => {
@@ -125,16 +136,16 @@ export default async function sitemap() {
 
   catalog.products.forEach((item) => {
     if (launchProductSlugs.has(item.slug)) return;
-    ordered.push(entry(`/${item.slug}`, 0.65, 'weekly', catalogItemStamp(item, catalogModified)));
+    ordered.push(entry(`/${item.slug}`, 0.7, 'weekly', catalogItemStamp(item, catalogModified)));
   });
 
   ordered.push(
-    entry('/quote', 0.68, 'monthly', quoteModified),
-    entry('/privacy', 0.4, 'yearly', privacyModified),
-    entry('/refund-shipping-policy', 0.4, 'yearly', refundShippingModified),
-    entry('/trends', 0.6, 'weekly', trendsModified),
-    entry('/beautiful-future', 0.55, 'monthly', beautifulFutureModified),
-    entry('/updates', 0.55, 'weekly', updatesModified),
+    entry('/quote', 0.8, 'monthly', quoteModified),
+    entry('/privacy', 0.35, 'yearly', privacyModified),
+    entry('/refund-shipping-policy', 0.35, 'yearly', refundShippingModified),
+    entry('/trends', 0.55, 'weekly', trendsModified),
+    entry('/beautiful-future', 0.5, 'monthly', beautifulFutureModified),
+    entry('/updates', 0.5, 'weekly', updatesModified),
   );
 
   highlightCards.forEach((card) => {

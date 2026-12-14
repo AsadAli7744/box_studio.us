@@ -5,21 +5,26 @@ import Link from 'next/link';
 import CatalogImage from './CatalogImage';
 import Logo from './Logo';
 import { useCatalog } from '../context/CatalogContext';
-import { BOX_STYLES } from '../data/boxStyles';
+import { STYLE_MENU_ITEMS } from '../data/boxStyles';
+import { MATERIAL_MENU_ITEMS } from '../data/shopByMaterial';
 import { listedIndustries } from '../data/industries';
 import { site } from '../data/site';
 import styles from './HcpHomeChrome.module.css';
 
 const navLinks = [
-  { label: 'Christmas', href: '/christmas-boxes' },
+  { label: 'Others', href: '/others' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/updates' },
 ];
 
-const STYLE_MENU_ITEMS = BOX_STYLES.slice(0, 11);
-
 function styleMenuLabel(title) {
   return String(title || '').replace(/^Custom\s+/i, '');
+}
+
+function materialMenuLabel(title) {
+  return String(title || '')
+    .replace(/\s+Packaging$/i, '')
+    .replace(/\s*\/\s*/g, ' / ');
 }
 
 function SearchIcon() {
@@ -27,6 +32,14 @@ function SearchIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="m15.5 15.5 5 5" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" />
     </svg>
   );
 }
@@ -58,21 +71,30 @@ function InstagramGlyph() {
 export function HcpHomeHeader() {
   const [open, setOpen] = useState(false);
   const [openMega, setOpenMega] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const [mobileStylesOpen, setMobileStylesOpen] = useState(false);
+  const [mobileMaterialsOpen, setMobileMaterialsOpen] = useState(false);
   const industryRef = useRef(null);
   const stylesRef = useRef(null);
+  const materialsRef = useRef(null);
   const industryButtonRef = useRef(null);
   const stylesButtonRef = useRef(null);
+  const materialsButtonRef = useRef(null);
+  const searchWrapRef = useRef(null);
+  const searchInputRef = useRef(null);
   const megaCloseTimer = useRef(null);
   const industryId = useId();
   const stylesId = useId();
+  const materialsId = useId();
   const mobileCategoriesId = useId();
   const mobileStylesId = useId();
+  const mobileMaterialsId = useId();
   const { industries: industryDefs } = useCatalog();
   const industries = listedIndustries(industryDefs);
   const industryOpen = openMega === 'industry';
   const stylesOpen = openMega === 'styles';
+  const materialsOpen = openMega === 'materials';
 
   function clearMegaCloseTimer() {
     if (megaCloseTimer.current) {
@@ -97,12 +119,42 @@ export function HcpHomeHeader() {
   useEffect(() => () => clearMegaCloseTimer(), []);
 
   useEffect(() => {
+    if (!searchOpen) return undefined;
+    const timer = window.setTimeout(() => searchInputRef.current?.focus(), 40);
+    return () => window.clearTimeout(timer);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) return undefined;
+
+    function closeOnOutsideClick(event) {
+      if (!searchWrapRef.current?.contains(event.target)) {
+        setSearchOpen(false);
+      }
+    }
+
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [searchOpen]);
+
+  useEffect(() => {
     if (!openMega) return undefined;
 
     function closeOnOutsideClick(event) {
       const inIndustry = industryRef.current?.contains(event.target);
       const inStyles = stylesRef.current?.contains(event.target);
-      if (!inIndustry && !inStyles) {
+      const inMaterials = materialsRef.current?.contains(event.target);
+      if (!inIndustry && !inStyles && !inMaterials) {
         clearMegaCloseTimer();
         setOpenMega(null);
       }
@@ -111,7 +163,12 @@ export function HcpHomeHeader() {
     function closeOnEscape(event) {
       if (event.key === 'Escape') {
         clearMegaCloseTimer();
-        const focusTarget = openMega === 'styles' ? stylesButtonRef.current : industryButtonRef.current;
+        const focusTarget =
+          openMega === 'styles'
+            ? stylesButtonRef.current
+            : openMega === 'materials'
+              ? materialsButtonRef.current
+              : industryButtonRef.current;
         setOpenMega(null);
         focusTarget?.focus();
       }
@@ -167,7 +224,11 @@ export function HcpHomeHeader() {
             <Logo />
           </Link>
 
-          <nav className={styles.navLinks} aria-label="Primary navigation">
+          <nav
+            className={styles.navLinks}
+            aria-label="Primary navigation"
+            data-search-open={searchOpen ? 'true' : undefined}
+          >
             <div
               className={styles.categoryDropdown}
               ref={industryRef}
@@ -332,18 +393,146 @@ export function HcpHomeHeader() {
               </div>
             </div>
 
-            {navLinks.map((item) => (
-              <Link key={item.href} href={item.href}>{item.label}</Link>
-            ))}
+            <div
+              className={styles.categoryDropdown}
+              ref={materialsRef}
+              data-open={materialsOpen ? 'true' : undefined}
+            >
+              <button
+                type="button"
+                ref={materialsButtonRef}
+                className={styles.categoryTrigger}
+                aria-expanded={materialsOpen}
+                aria-controls={materialsId}
+                onMouseEnter={() => {
+                  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    openMegaMenu('materials');
+                  }
+                }}
+                onFocus={() => openMegaMenu('materials')}
+                onClick={() => {
+                  clearMegaCloseTimer();
+                  setOpenMega((current) => (current === 'materials' ? null : 'materials'));
+                }}
+              >
+                Shop By Material
+                <span className={styles.caret} aria-hidden="true" />
+              </button>
+              {materialsOpen ? (
+                <div
+                  className={styles.categoryBridge}
+                  aria-hidden="true"
+                  onMouseEnter={() => openMegaMenu('materials')}
+                />
+              ) : null}
+              <div
+                id={materialsId}
+                className={styles.categoryPanel}
+                hidden={!materialsOpen}
+                onMouseEnter={() => openMegaMenu('materials')}
+              >
+                <div className={styles.megaBody}>
+                  <div className={styles.categoryGrid}>
+                    {MATERIAL_MENU_ITEMS.map((material) => (
+                      <Link
+                        key={material.slug}
+                        href={`/shop-by-material#${material.slug}`}
+                        onClick={() => setOpenMega(null)}
+                      >
+                        <CatalogImage
+                          src={material.image}
+                          alt=""
+                          width={96}
+                          height={96}
+                          sizes="40px"
+                        />
+                        <span>{materialMenuLabel(material.title)}</span>
+                      </Link>
+                    ))}
+                    <Link
+                      href="/shop-by-material"
+                      className={styles.megaExploreCell}
+                      onClick={() => setOpenMega(null)}
+                    >
+                      Explore all materials
+                    </Link>
+                  </div>
+                  <div className={styles.megaPromo}>
+                    <div className={styles.megaPromoMedia}>
+                      <img
+                        src="/images/box-styles/briefcase-gift-box.png"
+                        alt="Custom packaging materials"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className={styles.megaPromoBody}>
+                      <h3>Choose the Right Material</h3>
+                      <p>
+                        Rigid board, paperboard, corrugated, kraft, and specialty papers — match the stock to your product and print goals.
+                      </p>
+                      <Link href="/quote" className={styles.megaPromoCta} onClick={() => setOpenMega(null)}>
+                        Get a Quote
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {navLinks.map((item) => {
+              const isBlog = item.href === '/updates' || item.label === 'Blog';
+              if (searchOpen && isBlog) return null;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={isBlog ? styles.navBlogLink : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <form className={styles.searchForm} action="/industries">
-            <label className="sr-only" htmlFor="home-header-search">Search boxes</label>
-            <input id="home-header-search" name="q" type="search" placeholder="Search custom packaging boxes..." />
-            <button type="submit" aria-label="Search boxes">
-              <SearchIcon />
-            </button>
-          </form>
+          <div
+            className={searchOpen ? `${styles.searchWrap} ${styles.searchOpen}` : styles.searchWrap}
+            ref={searchWrapRef}
+            data-open={searchOpen ? 'true' : undefined}
+          >
+            {searchOpen ? (
+              <form className={styles.searchForm} action="/industries">
+                <label className="sr-only" htmlFor="home-header-search">Search boxes</label>
+                <input
+                  id="home-header-search"
+                  ref={searchInputRef}
+                  name="q"
+                  type="search"
+                  placeholder="Search custom packaging boxes..."
+                />
+                <button type="submit" className={styles.searchSubmit} aria-label="Search boxes">
+                  <SearchIcon />
+                </button>
+                <button
+                  type="button"
+                  className={styles.searchClose}
+                  aria-label="Close search"
+                  onClick={() => setSearchOpen(false)}
+                >
+                  <CloseIcon />
+                </button>
+              </form>
+            ) : (
+              <button
+                type="button"
+                className={styles.searchToggle}
+                aria-expanded={false}
+                aria-label="Open search"
+                onClick={() => setSearchOpen(true)}
+              >
+                <SearchIcon />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -451,6 +640,37 @@ export function HcpHomeHeader() {
             ))}
           </div>
 
+          <button
+            type="button"
+            className={styles.mobileCategoryTrigger}
+            aria-expanded={mobileMaterialsOpen}
+            aria-controls={mobileMaterialsId}
+            onClick={() => setMobileMaterialsOpen((current) => !current)}
+          >
+            <span>Shop By Material</span>
+            <i className={styles.caret} aria-hidden="true" />
+          </button>
+          <div
+            id={mobileMaterialsId}
+            className={
+              mobileMaterialsOpen
+                ? `${styles.mobileCategoryList} ${styles.isOpen}`
+                : styles.mobileCategoryList
+            }
+            aria-hidden={!mobileMaterialsOpen}
+          >
+            <Link href="/shop-by-material" onClick={() => setOpen(false)}>All Materials</Link>
+            {MATERIAL_MENU_ITEMS.map((material) => (
+              <Link
+                key={material.slug}
+                href={`/shop-by-material#${material.slug}`}
+                onClick={() => setOpen(false)}
+              >
+                {materialMenuLabel(material.title)}
+              </Link>
+            ))}
+          </div>
+
           {navLinks.map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
@@ -528,13 +748,15 @@ const FOOTER_INFO = [
 
 const FOOTER_PRODUCTS = [
   { label: 'Shop By Industry', href: '/industries' },
-  { label: 'Cosmetics & Makeup', href: '/cosmetics-and-makeup-boxes' },
-  { label: 'Skincare', href: '/skincare-packaging-boxes' },
-  { label: 'Perfume & Fragrance', href: '/perfume-and-fragrance-boxes' },
-  { label: 'Healthcare', href: '/healthcare-and-pharmaceuticals-boxes' },
-  { label: 'Food & Bakery', href: '/food-and-bakery-boxes' },
-  { label: 'Jewelry', href: '/jewelry-and-accessories-boxes' },
-  { label: 'Box Styles', href: '/box-styles' },
+  { label: 'Cosmetics & Skincare', href: '/custom-cosmetics-and-skincare-packaging-boxes' },
+  { label: 'Makeup & Color Cosmetics', href: '/custom-makeup-and-color-cosmetics-packaging-boxes' },
+  { label: 'Perfume & Fragrance', href: '/custom-fragrance-and-essential-oils-packaging-boxes' },
+  { label: 'Healthcare', href: '/custom-pharmaceutical-and-healthcare-packaging-boxes' },
+  { label: 'Food & Bakery', href: '/custom-bakery-and-desserts-packaging-boxes' },
+  { label: 'Jewelry', href: '/custom-jewelry-watches-and-accessories-packaging-boxes' },
+  { label: 'Box Styles', href: '/box-by-style' },
+  { label: 'Shop By Material', href: '/shop-by-material' },
+  { label: 'Others', href: '/others' },
 ];
 
 export function HcpHomeFooter() {

@@ -17,18 +17,11 @@ const closingImages = [
   '/images/industries/closing/pastel-creams-folding-cartons.jpg',
 ];
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M3 15 15 3M7 3h8v8" />    </svg>
-  );
-}
-
 function TextLink({ href, children }) {
   return (
     <Link href={href} className={styles.textLink}>
       <span>{children}</span>
-      <Arrow />
+      <CtaArrow />
     </Link>
   );
 }
@@ -81,12 +74,19 @@ export default function IndustriesPage() {
   const industriesPage = home?.industriesPage || {};
 
   usePageMeta({
-    title: 'Shop By Industry | Custom Packaging | Box Studio',
+    title: 'Shop By Industry | Custom Packaging Boxes by Market | Box Studio',
     description:
       industriesPage.copy ||
-      'Shop custom packaging by industry for cosmetics, skincare, fragrance, food, healthcare, jewelry, apparel, and more. Choose a path and request a production quote.',
+      'Shop custom packaging by industry — cosmetics & skincare, makeup, hair care, fragrance, foodservice, bakery, chocolate, healthcare, and more. Open a path and request a quote.',
     path: '/industries',
     image: absoluteUrl(industriesPage.image || '/images/Premium products in six elegant arches.png'),
+    keywords: [
+      'shop by industry packaging',
+      'custom packaging by industry',
+      'cosmetic packaging',
+      'food packaging boxes',
+      'healthcare packaging boxes',
+    ],
   });
 
   return (
@@ -134,14 +134,6 @@ export default function IndustriesPage() {
       </section>
 
       <section className={`${styles.section} ${styles.beige}`}>
-        <div className={`${styles.sectionInner} ${styles.intro}`}>
-          <h2>Choose your industry</h2>
-          <div>
-            <p>
-            Find custom printed packaging for cosmetics and makeup, skincare, perfume, candles, bath and personal care, supplements, food and bakery, coffee and tea, jewelry, healthcare, apparel, electronics, pet products, toys, subscription brands, spirits, CBD, and cigars. Choose an industry path, then refine structure, finish, and quote details.
-            </p>
-          </div>
-        </div>
         <div className={styles.sectionInner}>
           <div className={styles.grid}>
             {industries.map((industry) => (

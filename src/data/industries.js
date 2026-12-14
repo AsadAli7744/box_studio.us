@@ -1,3 +1,10 @@
+import {
+  SHOP_BY_INDUSTRY,
+  buildIndustrySeoCopy,
+  getShopIndustryDefinitions,
+  industryPathSlugFromName,
+} from './shopByIndustry';
+
 function slugifySegment(value) {
   return String(value || '')
     .toLowerCase()
@@ -74,145 +81,18 @@ export function getIndustryDetailFaqs(industryOrName = 'this industry') {
 
 /** Public SEO path: custom-{industry}-packaging-boxes */
 export function industryPathSlug(name) {
-  const core = slugifySegment(name);
-  return core ? `custom-${core}-packaging-boxes` : '';
+  return industryPathSlugFromName(name) || (() => {
+    const core = slugifySegment(name);
+    return core ? `custom-${core}-packaging-boxes` : '';
+  })();
 }
 
-const INDUSTRY_DESCRIPTIONS = {
-  'cosmetics-makeup': {
-    heading: 'Custom cosmetics and makeup packaging',
-    paragraphs: [
-      'Makeup packaging has to protect fragile formulas, present shade systems clearly, and still feel premium in hand. Box Studio builds folding cartons, sleeves, and gift formats for lipsticks, palettes, mascaras, foundations, and kits — sized to the component you actually ship.',
-      'Choose board, print, foil, embossing, soft-touch, or window details that match your brand story, then lock structure and artwork through proof approval before production.',
-    ],
-  },
-  skincare: {
-    heading: 'Custom skincare packaging boxes',
-    paragraphs: [
-      'Skincare cartons need clean panels for claims, stable fits for bottles and jars, and finishes that read as calm or clinical on shelf. We produce boxes for serums, creams, cleansers, masks, and sets with structures that travel well and photograph cleanly.',
-      'Share dimensions and finish preferences on your quote. We confirm dieline, mockup, and quantity before the press run so your packaging stays consistent across SKUs.',
-    ],
-  },
-  'perfume-fragrance': {
-    heading: 'Custom perfume and fragrance packaging',
-    paragraphs: [
-      'Fragrance packaging should frame the bottle, protect glass in transit, and leave room for brand storytelling. Box Studio creates perfume cartons, drawer-style gifts, and secondary packaging with foil, embossing, and soft-touch options when the structure allows.',
-      'Start from a fragrance-ready format on this page, then refine size, material, and decoration for your bottle footprint and launch quantity.',
-    ],
-  },
-  'candles-home-fragrance': {
-    heading: 'Custom candle and home fragrance packaging',
-    paragraphs: [
-      'Candle and home-fragrance boxes must hold weight, resist heat scuffs, and still look gift-ready. We build sleeves, rigid options, and folding cartons for jars, diffusers, and sets with print finishes that suit lifestyle brands.',
-      'Tell us jar size, pack-out, and finish goals. We align structure and proof details so retail and DTC shipments stay consistent.',
-    ],
-  },
-  'soap-bath-personal-care': {
-    heading: 'Custom soap, bath, and personal care packaging',
-    paragraphs: [
-      'Bath and personal-care lines need packaging that handles moisture cues, multipacks, and clear product naming. Box Studio supports soap sleeves, carton wraps, kits, and personal-care sets with practical structures for retail and subscription drops.',
-      'Pick a format here, then quote with size, board, and finishing so your line stays cohesive from single SKUs to gift sets.',
-    ],
-  },
-  'supplements-wellness': {
-    heading: 'Custom supplement and wellness packaging',
-    paragraphs: [
-      'Supplement packaging needs trustworthy panels, secure fits for bottles or pouches, and space for required information. We produce cartons and secondary packaging for vitamins, powders, and wellness kits with clean, readable print.',
-      'Confirm bottle size, insert needs, and quantity on the quote form. Proof approval keeps claims layout and structure locked before production.',
-    ],
-  },
-  'chocolate-confectionery': {
-    heading: 'Custom chocolate and confectionery packaging',
-    paragraphs: [
-      'Confectionery boxes should protect delicate pieces, support seasonal designs, and feel special at gift moments. Box Studio creates chocolate cartons, sleeves, trays, and assortment formats sized for bars, truffles, and sets.',
-      'Share piece count, tray needs, and finish direction. We refine structure and artwork through proofing for retail or gifting runs.',
-    ],
-  },
-  'food-bakery': {
-    heading: 'Custom food and bakery packaging',
-    paragraphs: [
-      'Food and bakery packaging has to balance presentation, protection, and practical pack-out for fresh or shelf-stable goods. We build cartons, sleeves, and bakery boxes that keep branding sharp while handling real shipping and shelf conditions.',
-      'Use this industry path to choose a starting format, then quote with dimensions, material, and volume for your product line.',
-    ],
-  },
-  'coffee-tea': {
-    heading: 'Custom coffee and tea packaging',
-    paragraphs: [
-      'Coffee and tea brands need packaging that protects aroma cues, stacks cleanly, and carries origin or blend stories. Box Studio produces cartons and gift formats for bags, tins, sachets, and sampler sets.',
-      'Select a structure that fits your fill, then confirm print and finishing details before production so seasonal and core lines stay aligned.',
-    ],
-  },
-  'jewelry-accessories': {
-    heading: 'Custom jewelry and accessories packaging',
-    paragraphs: [
-      'Jewelry packaging should feel intentional in unboxing while protecting delicate pieces. We create rigid and folding formats for rings, necklaces, earrings, and accessory sets with refined print and texture options.',
-      'Start with a jewelry-ready box here, then quote insert needs, size, and finish so presentation matches your brand tier.',
-    ],
-  },
-  'healthcare-pharmaceuticals': {
-    heading: 'Custom healthcare and pharmaceutical packaging',
-    paragraphs: [
-      'Healthcare cartons prioritize clarity, secure fit, and reliable production repeats. Box Studio supports pharmaceutical and OTC-style secondary packaging with clean panels for required information and consistent structure across SKUs.',
-      'Provide component size, insert requirements, and quantity. We confirm dieline and proof before manufacturing.',
-    ],
-  },
-  'apparel-fashion': {
-    heading: 'Custom apparel and fashion packaging',
-    paragraphs: [
-      'Fashion packaging carries brand presence from tissue wrap to outer carton. We produce apparel boxes, mailers, and accessory formats that keep garments and soft goods protected while staying on-brand for retail and e-commerce.',
-      'Choose a format, then specify size, material, and print finishes for launches, wholesale packs, or DTC shipments.',
-    ],
-  },
-  'electronics-tech-accessories': {
-    heading: 'Custom electronics and tech accessory packaging',
-    paragraphs: [
-      'Tech packaging needs precise fit, cable-friendly interiors, and durable transit performance. Box Studio builds cartons and accessory boxes for chargers, cases, earbuds, and kits with clean product storytelling on the outer panels.',
-      'Share device dimensions and pack contents on your quote. We align structure, inserts, and proof details before production.',
-    ],
-  },
-  'pet-products': {
-    heading: 'Custom pet product packaging',
-    paragraphs: [
-      'Pet brands need packaging that stands out in crowded aisles and holds treats, grooming goods, or accessories securely. We create cartons and sets tailored to jars, pouches, and multipacks with bold, readable branding.',
-      'Browse formats on this page, then quote size, finish, and quantity for retail or subscription releases.',
-    ],
-  },
-  'toys-games-collectibles': {
-    heading: 'Custom toy, game, and collectible packaging',
-    paragraphs: [
-      'Toys and collectibles need durable cartons, clear windows when useful, and strong shelf presence. Box Studio produces packaging for games, figures, and collector sets with structures that protect and display.',
-      'Confirm product footprint, window needs, and run size. Proofing locks artwork and structure before manufacturing.',
-    ],
-  },
-  'ecommerce-subscription-brands': {
-    heading: 'Custom e-commerce and subscription packaging',
-    paragraphs: [
-      'Subscription and DTC brands need packaging that survives shipping and still feels curated on arrival. We build mailer-ready cartons, kit boxes, and seasonal set formats designed for repeat unboxing moments.',
-      'Pick a structure for your assortment, then quote dimensions, branding, and monthly or launch quantities.',
-    ],
-  },
-  'wine-beer-spirits': {
-    heading: 'Custom wine, beer, and spirits packaging',
-    paragraphs: [
-      'Beverage packaging should protect bottles, support gift occasions, and carry brand cues with weight and finish. Box Studio creates bottle cartons, sleeves, and set packaging for wine, beer, and spirits lines.',
-      'Share bottle count and size, then refine material and decoration through quote and proof approval.',
-    ],
-  },
-  'cbd-products': {
-    heading: 'Custom CBD product packaging',
-    paragraphs: [
-      'CBD packaging needs clear information panels, secure component fit, and a professional retail presence. We produce cartons for tinctures, topicals, and kits with finishes that stay consistent across SKUs.',
-      'Start from a CBD-ready format, then confirm size, claims layout space, and quantity before production.',
-    ],
-  },
-  cigars: {
-    heading: 'Custom cigar packaging',
-    paragraphs: [
-      'Cigar packaging should feel substantial, protect the product, and present the brand with controlled detail. Box Studio builds rigid and folding cigar formats for singles, samplers, and gift sets.',
-      'Choose a starting structure here, then quote dimensions, material, and finishing for your collection or retail line.',
-    ],
-  },
-};
+const INDUSTRY_DESCRIPTIONS = Object.fromEntries(
+  SHOP_BY_INDUSTRY.map((industry) => {
+    const seo = buildIndustrySeoCopy(industry);
+    return [industry.slug, { heading: seo.heading, paragraphs: seo.paragraphs }];
+  }),
+);
 
 /** Editorial description block for an industry landing page. */
 function asDescriptionParagraph(item) {
@@ -282,202 +162,10 @@ export function getIndustryDescription(industry) {
   };
 }
 
-export const INDUSTRY_DEFINITIONS = [
-  {
-    slug: 'cosmetics-makeup',
-    name: 'Cosmetics & Makeup',
-    title: 'Cosmetics & Makeup Packaging',
-    metaTitle: 'Custom Cosmetic Boxes & Makeup Packaging | Box Studio',
-    categorySlugs: ['cosmetics-and-makeup-boxes'],
-    image: '/images/industries/cosmetic packaging.webp',
-    heroBg: '#f4ebe8',
-  },
-  {
-    slug: 'skincare',
-    name: 'Skincare',
-    title: 'Skincare Packaging',
-    metaTitle: 'Custom Skincare Packaging Boxes | Box Studio',
-    categorySlugs: ['skincare-packaging-boxes'],
-    image: '/images/industries/skincare.webp',
-    heroBg: '#e7f3ef',
-  },
-  {
-    slug: 'perfume-fragrance',
-    name: 'Perfume & Fragrance',
-    title: 'Perfume & Fragrance Packaging',
-    metaTitle: 'Custom Perfume Boxes & Fragrance Packaging | Box Studio',
-    categorySlugs: ['perfume-and-fragrance-boxes'],
-    image: '/images/industries/fragrance perfume packaging.webp',
-    heroBg: '#efeaf6',
-  },
-  {
-    slug: 'candles-home-fragrance',
-    name: 'Candles & Home Fragrance',
-    title: 'Candles & Home Fragrance Packaging',
-    metaTitle: 'Custom Candle Boxes & Home Fragrance Packaging | Box Studio',
-    categorySlugs: ['candles-and-home-fragrance-boxes'],
-    image: '/images/industries/closing/pastel-creams-folding-cartons.jpg',
-    heroBg: '#f5efe6',
-  },
-  {
-    slug: 'soap-bath-personal-care',
-    name: 'Soap, Bath & Personal Care',
-    title: 'Soap, Bath & Personal Care Packaging',
-    metaTitle: 'Custom Soap Boxes & Bath Product Packaging | Box Studio',
-    categorySlugs: ['soap-bath-and-personal-care-boxes'],
-    image: '/images/industries/skincare.webp',
-    heroBg: '#e9f3f7',
-  },
-  {
-    slug: 'supplements-wellness',
-    name: 'Supplements & Wellness',
-    title: 'Supplements & Wellness Packaging',
-    metaTitle: 'Custom Supplement Boxes & Wellness Packaging | Box Studio',
-    categorySlugs: ['supplements-and-wellness-boxes'],
-    image: '/images/industries/health and pharma.webp',
-    heroBg: '#eaf1ea',
-  },
-  {
-    slug: 'chocolate-confectionery',
-    name: 'Chocolate & Confectionery',
-    title: 'Chocolate & Confectionery Packaging',
-    metaTitle: 'Custom Chocolate & Candy Packaging Boxes | Box Studio',
-    categorySlugs: ['chocolate-and-confectionery-boxes'],
-    image: '/images/industries/food-restaurant-packaging.webp',
-    heroBg: '#f3ebe3',
-  },
-  {
-    slug: 'food-bakery',
-    name: 'Food & Bakery',
-    title: 'Food & Bakery Packaging',
-    metaTitle: 'Custom Food & Bakery Packaging Boxes | Box Studio',
-    categorySlugs: ['food-and-bakery-boxes'],
-    image: '/images/industries/food-restaurant-packaging.webp',
-    heroBg: '#f1efe6',
-  },
-  {
-    slug: 'coffee-tea',
-    name: 'Coffee & Tea',
-    title: 'Coffee & Tea Packaging',
-    metaTitle: 'Custom Coffee & Tea Packaging Boxes | Box Studio',
-    categorySlugs: ['coffee-and-tea-boxes'],
-    image: '/images/industries/food-restaurant-packaging.webp',
-    heroBg: '#efe7df',
-  },
-  {
-    slug: 'jewelry-accessories',
-    name: 'Jewelry & Accessories',
-    title: 'Jewelry & Accessories Packaging',
-    metaTitle: 'Custom Jewelry Boxes & Accessory Packaging | Box Studio',
-    categorySlugs: ['jewelry-and-accessories-boxes'],
-    image: '/images/industries/closing/reale-minis-gift-set.jpg',
-    heroBg: '#f2eef6',
-  },
-  {
-    slug: 'healthcare-pharmaceuticals',
-    name: 'Healthcare & Pharmaceuticals',
-    title: 'Healthcare & Pharmaceuticals Packaging',
-    metaTitle: 'Custom Pharmaceutical & Healthcare Boxes | Box Studio',
-    categorySlugs: ['healthcare-and-pharmaceuticals-boxes'],
-    image: '/images/industries/health and pharma.webp',
-    heroBg: '#e8eef6',
-  },
-  {
-    slug: 'apparel-fashion',
-    name: 'Apparel & Fashion',
-    title: 'Apparel & Fashion Packaging',
-    metaTitle: 'Custom Apparel Boxes & Clothing Packaging | Box Studio',
-    categorySlugs: ['apparel-and-fashion-boxes'],
-    image: '/images/industries/luxury makeup.webp',
-    heroBg: '#f1ebe8',
-  },
-  {
-    slug: 'electronics-tech-accessories',
-    name: 'Electronics & Tech Accessories',
-    title: 'Electronics & Tech Accessories Packaging',
-    metaTitle: 'Custom Electronics & Tech Accessory Boxes | Box Studio',
-    categorySlugs: ['electronics-and-tech-accessories-boxes'],
-    image: '/images/cat-all.jpg',
-    heroBg: '#e9eef2',
-  },
-  {
-    slug: 'pet-products',
-    name: 'Pet Products',
-    title: 'Pet Products Packaging',
-    metaTitle: 'Custom Pet Product Packaging Boxes | Box Studio',
-    categorySlugs: ['pet-products-boxes'],
-    image: '/images/cat-all.jpg',
-    heroBg: '#eef3ea',
-  },
-  {
-    slug: 'toys-games-collectibles',
-    name: 'Toys, Games & Collectibles',
-    title: 'Toys, Games & Collectibles Packaging',
-    metaTitle: 'Custom Toy, Game & Collectible Boxes | Box Studio',
-    categorySlugs: ['toys-games-and-collectibles-boxes'],
-    image: '/images/industries/closing/collagen-beauty-gift-set.jpg',
-    heroBg: '#f5efe8',
-  },
-  {
-    slug: 'ecommerce-subscription-brands',
-    name: 'E-commerce & Subscription Brands',
-    title: 'E-commerce & Subscription Packaging',
-    metaTitle: 'Custom Subscription Boxes for E-commerce | Box Studio',
-    categorySlugs: ['ecommerce-and-subscription-boxes'],
-    image: '/images/industries/closing/reale-minis-gift-set.jpg',
-    heroBg: '#eaf1f0',
-  },
-  {
-    slug: 'wine-beer-spirits',
-    name: 'Wine, Beer & Spirits',
-    title: 'Wine, Beer & Spirits Packaging',
-    metaTitle: 'Custom Wine, Beer & Spirits Packaging Boxes | Box Studio',
-    categorySlugs: ['wine-beer-and-spirits-boxes'],
-    image: '/images/industries/food-restaurant-packaging.webp',
-    heroBg: '#f3e9ea',
-  },
-  {
-    slug: 'cbd-products',
-    name: 'CBD Products',
-    title: 'CBD Products Packaging',
-    metaTitle: 'Custom CBD Boxes & Product Packaging | Box Studio',
-    categorySlugs: ['cbd-products-boxes'],
-    image: '/images/industries/health and pharma.webp',
-    heroBg: '#eaf2eb',
-  },
-  {
-    slug: 'cigars',
-    name: 'Cigars',
-    title: 'Cigar Packaging',
-    metaTitle: 'Custom Cigar Boxes & Cigar Packaging | Box Studio',
-    categorySlugs: ['cigar-packaging-boxes'],
-    image: '/images/industries/closing/pastel-creams-folding-cartons.jpg',
-    heroBg: '#f0e9e3',
-  },
-  {
-    slug: 'box-styles',
-    name: 'Box Styles',
-    title: 'Box Styles',
-    metaTitle: 'Custom Box Styles & Packaging Formats | Box Studio',
-    categorySlugs: ['box-styles'],
-    image: '/images/cat-all.jpg',
-    heroBg: '#f2efed',
-    pathSlug: 'box-styles',
-    listed: false,
-  },
-  {
-    slug: 'print-and-inserts',
-    name: 'Print & Inserts',
-    title: 'Print & Inserts',
-    metaTitle: 'Custom Print & Packaging Inserts | Box Studio',
-    categorySlugs: ['print-and-inserts'],
-    image: '/images/cat-all.jpg',
-    heroBg: '#eef2f0',
-    pathSlug: 'print-and-inserts',
-    listed: false,
-  },
-].map((industry) => ({
+/** Active industry list — sourced only from `shopByIndustry.js`. */
+export const INDUSTRY_DEFINITIONS = getShopIndustryDefinitions().map((industry) => ({
   ...industry,
+  categorySlugs: [],
   pathSlug: industry.pathSlug || industryPathSlug(industry.name),
 }));
 
@@ -543,8 +231,12 @@ export function buildIndustryGroups(industryDefs = INDUSTRY_DEFINITIONS) {
       ...industry,
       title,
       pathSlug,
-      metaTitle: industry.metaTitle || `${title} | Box Studio`,
-      metaDescription: industry.metaDescription || '',
+      metaTitle: industry.metaTitle || `${title} | Custom Boxes | Box Studio`,
+      metaDescription:
+        industry.metaDescription
+        || industry.intro
+        || `Custom ${String(industry.name || '').toLowerCase()} packaging boxes from Box Studio. Browse formats, confirm structure and finishes, then request a production quote (MOQ 1,000 pcs).`,
+      keywords: industry.keywords || '',
       heroBg: industry.heroBg || '#f2efed',
       intro: industry.intro || '',
       descriptionHeading: industry.descriptionHeading || '',
@@ -594,10 +286,10 @@ const SKIP_LAUNCH_PRODUCT_SLUGS = new Set([
 ]);
 
 const LAUNCH_FALLBACK_INDUSTRIES = {
-  'cosmetics-makeup': ['skincare'],
-  skincare: ['soap-bath-personal-care'],
-  'supplements-wellness': ['healthcare-pharmaceuticals'],
-  'healthcare-pharmaceuticals': ['supplements-wellness'],
+  'cosmetics-skincare': ['makeup-color-cosmetics'],
+  'makeup-color-cosmetics': ['cosmetics-skincare'],
+  'health-wellness-supplements': ['pharmaceutical-healthcare'],
+  'pharmaceutical-healthcare': ['health-wellness-supplements'],
 };
 
 function pickProductsFromIndustries(products, industrySlugs, used, limit) {

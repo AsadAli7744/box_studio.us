@@ -2,11 +2,17 @@ import QuotePage from '../../src/views/QuotePage';
 import { absoluteSeoUrl, buildPageMetadata } from '../../src/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Request a Custom Packaging Quote | Box Studio',
+  title: 'Request a Custom Packaging Quote | MOQ 1,000 pcs | Box Studio',
   description:
-    'Request a custom packaging quote from Box Studio. Share product type, size, board, finish, quantity (MOQ 1,000 pcs), and artwork. Typical timing is confirmed after proof approval.',
+    'Request a custom packaging quote. Share product type, size, material, finish, quantity (MOQ 1,000 pcs), and artwork. Box Studio confirms structure, proof, and production timing.',
   path: '/quote',
   image: absoluteSeoUrl('/images/hero-smooth.png'),
+  keywords: [
+    'custom packaging quote',
+    'order custom boxes',
+    'packaging MOQ',
+    'request packaging quote',
+  ],
 });
 
 export default async function Page({ searchParams }) {

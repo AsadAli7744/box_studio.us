@@ -152,25 +152,76 @@
   text-decoration: none;
 }
 
-.searchForm {
+.searchWrap {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   justify-self: end;
-  width: min(100%, 320px);
+  min-width: 44px;
+}
+
+.searchOpen {
+  z-index: 4;
+}
+
+.searchToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border: 1px solid var(--theme-search-border);
   border-radius: var(--theme-radius-sm);
   background: var(--theme-search-bg);
-  padding: 0 0.45rem 0 1.2rem;
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  color: var(--theme-ink-muted);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
-.searchForm:focus-within {
+.searchToggle:hover {
+  color: #111111;
   border-color: var(--theme-primary);
   background: #ffffff;
-  box-shadow: 0 0 0 2px rgba(110, 196, 184, 0.4);
+}
+
+.searchToggle svg,
+.searchSubmit svg,
+.searchClose svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  width: min(42vw, 280px);
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--theme-search-border);
+  border-radius: var(--theme-radius-sm);
+  background: #ffffff;
+  padding: 0 0.35rem 0 1rem;
+  box-shadow: 0 0 0 2px rgba(110, 196, 184, 0.28);
+  animation: searchExpand 0.22s ease;
+}
+
+@keyframes searchExpand {
+  from {
+    width: 44px;
+    opacity: 0.65;
+  }
+  to {
+    width: min(42vw, 280px);
+    opacity: 1;
+  }
 }
 
 .searchForm input {
@@ -187,33 +238,32 @@
   color: var(--theme-ink-subtle);
 }
 
-.searchForm button {
+.searchSubmit,
+.searchClose {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 0.35rem;
   background: transparent;
   color: var(--theme-ink-muted);
   cursor: pointer;
 }
 
-.searchForm button:hover {
+.searchSubmit:hover {
   color: #111111;
   background: #8ed8cf;
 }
 
-.searchForm svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.searchClose {
+  color: #12241f;
+}
+
+.searchClose:hover {
+  background: rgba(18, 36, 31, 0.08);
 }
 
 .navLinks {
@@ -224,9 +274,13 @@
   justify-content: center;
   justify-self: center;
   flex-wrap: nowrap;
-  gap: clamp(0.85rem, 1.5vw, 1.5rem);
+  gap: clamp(1.35rem, 2.4vw, 2.35rem);
   width: max-content;
   max-width: 100%;
+}
+
+.navLinks[data-search-open='true'] .navBlogLink {
+  display: none;
 }
 
 .navLinks > a,
@@ -672,7 +726,7 @@
   }
 
   .navLinks {
-    gap: 0.7rem;
+    gap: 1.15rem;
   }
 
   .navLinks > a,
@@ -681,7 +735,18 @@
   }
 
   .searchForm {
-    width: min(100%, 260px);
+    width: min(36vw, 230px);
+  }
+
+  @keyframes searchExpand {
+    from {
+      width: 44px;
+      opacity: 0.65;
+    }
+    to {
+      width: min(36vw, 230px);
+      opacity: 1;
+    }
   }
 }
 

@@ -2,11 +2,18 @@ import BoxByStylePage from '../../src/views/BoxByStylePage';
 import { absoluteSeoUrl, buildPageMetadata } from '../../src/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Box By Style | Custom Packaging Structures | Box Studio',
+  title: 'Shop By Style | Custom Box Structures & Cartons | Box Studio',
   description:
-    'Explore Box Studio carton and tray styles — reverse tuck, straight tuck, seal end, trays, dispensers, and more. Request a custom packaging quote.',
+    'Browse custom packaging by structure — rigid boxes, folding cartons, corrugated mailers, trays, and specialty shapes. Pick a style, then request a production quote.',
   path: '/box-by-style',
   image: absoluteSeoUrl('/images/home hero/premium-packaging-desktop.webp'),
+  keywords: [
+    'box styles',
+    'folding cartons',
+    'rigid boxes',
+    'corrugated packaging',
+    'custom carton structures',
+  ],
 });
 
 export default function Page() {

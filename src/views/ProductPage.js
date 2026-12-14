@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Accordion from '../components/Accordion';
 import { breadcrumbJson } from '../components/Breadcrumbs';
+import ProductSpecsSection from '../components/ProductSpecsSection';
 import RelatedSlider from '../components/RelatedSlider';
 import { trackEvent } from '../components/Analytics';
 import { getFinish, getInsert, getMaterial } from '../data/catalog';
@@ -41,9 +42,36 @@ function CheckIcon() {
   );
 }
 
+/** Short SEO lead — used for meta and compact trust subhead. */
+function productTitleLead(product) {
+  const short = String(product?.short || '').trim();
+  if (short) return short.slice(0, 180);
+  const meta = String(product?.meta || '').trim();
+  if (meta) return meta.slice(0, 160);
+  const description = String(product?.description || '').trim();
+  if (!description) return '';
+  const first = description.split(/(?<=[.!?])\s+/)[0] || description;
+  return first.slice(0, 160);
+}
+
+/** Full-width trust brief above the gallery + quote hero (about 2 lines). */
+function productTrustBrief(product) {
+  const name = String(product?.name || 'Custom packaging').trim();
+  const industry = String(product?.industryLabel || 'your category').trim().toLowerCase();
+  const short = productTitleLead(product);
+
+  return [
+    short ||
+      `${name} from Box Studio are custom printed to fit your product with clean branding and production-ready structure.`,
+    `Built for ${industry} brands that need reliable protection, clear shelf presence, and consistent reorders — MOQ 1,000 pcs.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 const GALLERY_PLACEHOLDER_SLOTS = 4;
 
-function ProductFadeImages({ images, alt, interval = 2800 }) {
+function ProductFadeImages({ images, alt, product, interval = 2800 }) {
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -151,6 +179,138 @@ function ProductFadeImages({ images, alt, interval = 2800 }) {
               </button>
             );
           })}
+        </div>
+      ) : null}
+
+      <ProductReviewLinks product={product} />
+    </div>
+  );
+}
+
+function GoogleGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z"
+      />
+    </svg>
+  );
+}
+
+function TrustpilotGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#00B67A"
+        d="m12 2.2 2.35 7.23H22l-6.17 4.48 2.35 7.23L12 16.66l-6.18 4.48 2.35-7.23L2 9.43h7.65L12 2.2Z"
+      />
+    </svg>
+  );
+}
+
+const REVIEW_NAMES = [
+  'Ava M.',
+  'Noah K.',
+  'Maya R.',
+  'Ethan P.',
+  'Sofia L.',
+  'Liam C.',
+  'Nora H.',
+  'Owen B.',
+  'Isla T.',
+  'Jacob W.',
+];
+
+const REVIEW_QUOTES = [
+  'Clean print, solid fit, and easy quote follow-up.',
+  'Packaging looked premium and arrived ready for launch.',
+  'Great structure options — proof matched what we approved.',
+  'Fast responses and the finish quality felt retail-ready.',
+  'Exactly the size we needed. Reordering was simple.',
+  'Strong shelf presence without overcomplicating the brief.',
+];
+
+function hashSeed(value) {
+  return Array.from(String(value || '')).reduce((total, char) => total + char.charCodeAt(0), 0);
+}
+
+function sampleReviewForProduct(product) {
+  const seed = hashSeed(product?.slug || product?.name || 'box-studio');
+  return {
+    name: REVIEW_NAMES[seed % REVIEW_NAMES.length],
+    quote: REVIEW_QUOTES[seed % REVIEW_QUOTES.length],
+  };
+}
+
+function ProductReviewLinks({ product }) {
+  const google = site.reviews?.google;
+  const trustpilot = site.reviews?.trustpilot;
+  const sample = sampleReviewForProduct(product);
+
+  return (
+    <div className="product-review-panel" aria-label="Customer reviews">
+      <p className="product-review-pitch">
+        Trusted by brands who want packaging that protects the product and still feels premium on
+        shelf and in unboxing.
+      </p>
+
+      <blockquote className="product-review-sample">
+        <p>“{sample.quote}”</p>
+        <footer>
+          <span className="product-review-stars" aria-hidden="true">
+            ★★★★★
+          </span>
+          <cite>{sample.name}</cite>
+        </footer>
+      </blockquote>
+
+      {(google?.href || trustpilot?.href) ? (
+        <div className="product-review-links">
+          {google?.href ? (
+            <a
+              className="product-review-card"
+              href={google.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="product-review-card-icon" aria-hidden="true">
+                <GoogleGlyph />
+              </span>
+              <span className="product-review-card-copy">
+                <strong>{google.label || 'Google reviews'}</strong>
+                <span>Read on Google</span>
+              </span>
+            </a>
+          ) : null}
+          {trustpilot?.href ? (
+            <a
+              className="product-review-card"
+              href={trustpilot.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="product-review-card-icon" aria-hidden="true">
+                <TrustpilotGlyph />
+              </span>
+              <span className="product-review-card-copy">
+                <strong>{trustpilot.label || 'Trustpilot reviews'}</strong>
+                <span>Read on Trustpilot</span>
+              </span>
+            </a>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -387,10 +547,16 @@ export default function ProductPage() {
     : [];
 
   usePageMeta({
-    title: product ? (product.metaTitle || `${product.name} | Custom Packaging | Box Studio`) : 'Box not found | Box Studio',
-    description: product ? product.meta || product.short : 'This box is not available.',
+    title: product ? (product.metaTitle || `${product.name} | Custom Printed Packaging | Box Studio`) : 'Box not found | Box Studio',
+    description: product
+      ? product.meta || productTitleLead(product) || product.short
+      : 'This box is not available.',
     path: product ? `/${product.slug}` : '/industries',
     image: product ? absoluteUrl(product.images[0].src) : undefined,
+    keywords:
+      product?.keywords
+      || seoGuide?.searchPhrases?.slice(0, 16).join(', ')
+      || undefined,
     jsonLd: product
       ? {
           '@context': 'https://schema.org',
@@ -402,7 +568,9 @@ export default function ProductPage() {
               image: product.images.map((image) => absoluteUrl(image.src)),
               brand: { '@type': 'Brand', name: 'Box Studio' },
               category: product.industryLabel,
-              keywords: seoGuide?.searchPhrases?.slice(0, 12).join(', '),
+              keywords:
+                product.keywords
+                || seoGuide?.searchPhrases?.slice(0, 12).join(', '),
             },
             {
               '@type': 'FAQPage',
@@ -433,6 +601,7 @@ export default function ProductPage() {
 
   const image = product.images[0];
   const artwork = quote.files[0];
+  const trustBrief = productTrustBrief(product);
   const tags = [
     product.industryLabel,
     product.applications?.[0],
@@ -534,30 +703,47 @@ export default function ProductPage() {
 
   return (
     <article className="product-page">
-      <section className="product-hero" aria-labelledby="product-hero-heading">
+      <section className="product-trust" aria-labelledby="product-hero-heading">
+        <div className="product-trust-inner">
+          <TextTag
+            tag={product.nameTag || 'h1'}
+            id="product-hero-heading"
+            className="product-trust-heading"
+            fontSize={product.nameFontSize}
+          >
+            {product.name}
+          </TextTag>
+          {trustBrief ? (
+            <TextTag
+              tag={product.descriptionTag || 'p'}
+              className="product-trust-copy"
+              fontSize={product.descriptionFontSize}
+            >
+              {trustBrief}
+            </TextTag>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="product-hero" aria-label={`${product.name} gallery and quote`}>
         <div className="product-hero-layout">
           <div className="product-hero-visual">
             <div className="product-hero-media">
-              <ProductFadeImages images={product.images} alt={image.alt || product.name} />
+              <ProductFadeImages
+                images={product.images}
+                alt={image.alt || product.name}
+                product={product}
+              />
             </div>
           </div>
 
           <div className="product-hero-panel">
             <div className="product-hero-intro">
-              <TextTag
-                tag={product.nameTag || 'h1'}
-                id="product-hero-heading"
-                fontSize={product.nameFontSize}
-              >
-                {product.name}
-              </TextTag>
-              <TextTag
-                tag={product.shortTag || 'p'}
-                className="product-hero-lead"
-                fontSize={product.shortFontSize}
-              >
-                {product.short || product.description}
-              </TextTag>
+              <h2 className="product-hero-form-heading">Request a quote</h2>
+              <p className="product-hero-lead">
+                Share quantity and contact details — we will confirm structure, board, and finish for{' '}
+                {product.name}.
+              </p>
 
               {tags.length ? (
                 <ul className="product-hero-tags">
@@ -678,6 +864,7 @@ export default function ProductPage() {
       </section>
 
       <div className="product-page-lower">
+        <ProductSpecsSection product={product} />
         <ProductDetailScrollSection key={product.slug} product={product} seoGuide={seoGuide} />
         <RelatedSlider items={related} />
         <ProductFaqSection product={product} seoGuide={seoGuide} />

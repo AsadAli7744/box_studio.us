@@ -17,12 +17,16 @@ function ensureMeta(attribute, key, value) {
  * Client-side meta sync for soft navigations.
  * Server generateMetadata remains the primary crawlable source.
  */
-export function usePageMeta({ title, description, path, image, jsonLd, noIndex = false }) {
+export function usePageMeta({ title, description, path, image, jsonLd, noIndex = false, keywords }) {
   const serialized = jsonLd ? JSON.stringify(jsonLd) : '';
+  const keywordValue = Array.isArray(keywords)
+    ? keywords.filter(Boolean).join(', ')
+    : String(keywords || '').trim();
 
   useEffect(() => {
     document.title = title;
     ensureMeta('name', 'description', description);
+    if (keywordValue) ensureMeta('name', 'keywords', keywordValue);
     ensureMeta('property', 'og:title', title);
     ensureMeta('property', 'og:description', description);
     ensureMeta('property', 'og:type', 'website');
@@ -59,5 +63,5 @@ export function usePageMeta({ title, description, path, image, jsonLd, noIndex =
     } else if (script) {
       script.remove();
     }
-  }, [title, description, path, image, serialized, noIndex]);
+  }, [title, description, path, image, serialized, noIndex, keywordValue]);
 }

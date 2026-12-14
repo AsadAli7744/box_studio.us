@@ -6,6 +6,13 @@ import SiteLoader from '../components/SiteLoader';
 
 const LoadingContext = createContext(null);
 
+const ROUTE_LOADER_MAX_MS = 4000;
+
+function currentLocationKey() {
+  if (typeof window === 'undefined') return '';
+  return `${window.location.pathname}${window.location.search}`;
+}
+
 function isInternalNavLink(anchor) {
   if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return false;
   const href = anchor.getAttribute('href');
@@ -24,44 +31,75 @@ function isInternalNavLink(anchor) {
 
 export function LoadingProvider({ children }) {
   const pathname = usePathname();
-  // Skip the blocking boot overlay on home routes so hero can paint immediately.
+
+  // Skip the blocking boot overlay on home so hero can paint immediately.
   const [boot, setBoot] = useState(() => pathname !== '/');
-  const [count, setCount] = useState(0);
-  const hideTimer = useRef(0);
+  const [routePending, setRoutePending] = useState(false);
+  const [taskCount, setTaskCount] = useState(0);
+  const taskHideTimer = useRef(0);
+  const routeSafetyTimer = useRef(0);
+  const pendingFromKey = useRef('');
+
+  const clearRoutePending = useCallback(() => {
+    window.clearTimeout(routeSafetyTimer.current);
+    setRoutePending(false);
+    pendingFromKey.current = '';
+  }, []);
 
   const startLoading = useCallback(() => {
-    window.clearTimeout(hideTimer.current);
-    setCount((current) => current + 1);
+    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+      return;
+    }
+    pendingFromKey.current = currentLocationKey();
+    setRoutePending(true);
+    window.clearTimeout(routeSafetyTimer.current);
+    routeSafetyTimer.current = window.setTimeout(() => {
+      setRoutePending(false);
+      pendingFromKey.current = '';
+    }, ROUTE_LOADER_MAX_MS);
   }, []);
 
   const stopLoading = useCallback(() => {
-    window.clearTimeout(hideTimer.current);
-    hideTimer.current = window.setTimeout(() => {
-      setCount((current) => Math.max(0, current - 1));
-    }, 180);
+    clearRoutePending();
+    window.clearTimeout(taskHideTimer.current);
+    taskHideTimer.current = window.setTimeout(() => {
+      setTaskCount((current) => Math.max(0, current - 1));
+    }, 120);
+  }, [clearRoutePending]);
+
+  const withLoading = useCallback(async (task) => {
+    window.clearTimeout(taskHideTimer.current);
+    setTaskCount((current) => current + 1);
+    try {
+      return await task();
+    } finally {
+      window.clearTimeout(taskHideTimer.current);
+      taskHideTimer.current = window.setTimeout(() => {
+        setTaskCount((current) => Math.max(0, current - 1));
+      }, 120);
+    }
   }, []);
 
-  const withLoading = useCallback(
-    async (task) => {
-      startLoading();
-      try {
-        return await task();
-      } finally {
-        stopLoading();
-      }
-    },
-    [startLoading, stopLoading],
-  );
-
+  // Clear when App Router pathname changes.
   useEffect(() => {
-    if (pathname === '/') {
-      setBoot(false);
-      setCount(0);
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setBoot(false), 280);
-    return () => window.clearTimeout(timer);
-  }, [pathname]);
+    setBoot(false);
+    clearRoutePending();
+  }, [pathname, clearRoutePending]);
+
+  // While a route transition is pending, also watch the real URL (covers search-param-only navigations).
+  useEffect(() => {
+    if (!routePending) return undefined;
+
+    const timer = window.setInterval(() => {
+      const key = currentLocationKey();
+      if (pendingFromKey.current && key !== pendingFromKey.current) {
+        clearRoutePending();
+        setBoot(false);
+      }
+    }, 50);
+
+    return () => window.clearInterval(timer);
+  }, [routePending, clearRoutePending]);
 
   useEffect(() => {
     function onClick(event) {
@@ -72,13 +110,13 @@ export function LoadingProvider({ children }) {
       if (!isInternalNavLink(anchor)) return;
       try {
         const url = new URL(anchor.getAttribute('href'), window.location.origin);
-        // Home routes should paint immediately — don't block with the global overlay.
         if (url.pathname === '/') return;
       } catch {
         return;
       }
       startLoading();
     }
+
     function onSubmit(event) {
       const form = event.target;
       if (!(form instanceof HTMLFormElement) || form.method.toLowerCase() !== 'get') return;
@@ -92,14 +130,15 @@ export function LoadingProvider({ children }) {
       }
       startLoading();
     }
+
     function onPopState() {
-      // Destination is known on the next pathname effect; avoid flashing home.
       if (window.location.pathname === '/') {
-        setCount(0);
+        clearRoutePending();
         return;
       }
       startLoading();
     }
+
     document.addEventListener('click', onClick, true);
     document.addEventListener('submit', onSubmit, true);
     window.addEventListener('popstate', onPopState);
@@ -108,25 +147,25 @@ export function LoadingProvider({ children }) {
       document.removeEventListener('submit', onSubmit, true);
       window.removeEventListener('popstate', onPopState);
     };
-  }, [startLoading]);
+  }, [startLoading, clearRoutePending]);
 
-  useEffect(() => {
-    setBoot(false);
-    window.clearTimeout(hideTimer.current);
-    if (pathname === '/') {
-      setCount(0);
-      return;
-    }
-    hideTimer.current = window.setTimeout(() => setCount(0), 220);
-  }, [pathname]);
+  useEffect(
+    () => () => {
+      window.clearTimeout(taskHideTimer.current);
+      window.clearTimeout(routeSafetyTimer.current);
+    },
+    [],
+  );
 
-  useEffect(() => () => window.clearTimeout(hideTimer.current), []);
-
-  const active = boot || count > 0;
+  const active = boot || routePending || taskCount > 0;
 
   useEffect(() => {
     document.body.setAttribute('aria-busy', active ? 'true' : 'false');
     document.documentElement.classList.toggle('is-loading', active);
+    return () => {
+      document.body.setAttribute('aria-busy', 'false');
+      document.documentElement.classList.remove('is-loading');
+    };
   }, [active]);
 
   const value = useMemo(

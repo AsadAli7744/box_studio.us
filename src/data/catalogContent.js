@@ -15,6 +15,9 @@ export const RESERVED_SLUGS = new Set([
   'custom-boxes',
   'custom-box-for-your-brand',
   'industries',
+  'box-by-style',
+  'shop-by-material',
+  'others',
   'trends',
   'beautiful-future',
   'updates',
@@ -23,7 +26,7 @@ export const RESERVED_SLUGS = new Set([
 ]);
 
 /** Pseudo-products that must never render as catalog pages. */
-export const EXCLUDED_PRODUCT_SLUGS = new Set(['request-a-quote']);
+export const EXCLUDED_PRODUCT_SLUGS = new Set(['request-a-quote', 'christmas-boxes']);
 
 const materialIds = new Set(materials.map((item) => item.id));
 const finishIds = new Set(finishes.map((item) => item.id));
@@ -280,43 +283,43 @@ export function applyIndustrySlugRemapToProducts(products = [], slugMap = {}) {
 
 export const DEFAULT_HOME_FAQS = [
   {
-    q: '1. How do I request a custom box quote?',
-    a: 'Open the quote form, share box style, size, material, finish, and quantity, then attach artwork if you have it. You can also email info@boxstudio.us or message us on Instagram.',
+    q: '1. What types of custom packaging does Box Studio make?',
+    a: "We make a wide range of custom packaging, including rigid boxes, folding cartons, corrugated mailer boxes, kraft boxes, labels, stickers, paper bags, hang tags and other printed packaging. Each order can be developed around the product's dimensions, packaging structure, materials and branding requirements.",
   },
   {
-    q: '2. What is your minimum order quantity?',
-    a: 'Standard production starts at 1,000 pieces. Need a sample or prototype first? Note that on the quote form and we will confirm options with pricing.',
+    q: '2. What is the minimum order quantity for custom packaging?',
+    a: 'Our minimum order quantity depends on the type of packaging. Rigid boxes start at 500 pieces, while folding cartons, mailer boxes and most other packaging products start at 1,000 pieces. Roll labels have a minimum of 5,000 pieces. We also welcome larger-volume and bulk orders. Orders below the applicable minimum quantity are not accepted.',
   },
   {
-    q: '3. Do I approve a proof before production?',
-    a: 'Yes. After specs and pricing are confirmed, we prepare a digital mockup/proof. Production starts only after you approve it — so artwork and structure stay locked before the press runs.',
+    q: '3. Can Box Studio design my packaging from scratch?',
+    a: "Yes. You don't need to arrive with a finished packaging design. You can share your logo, product details, reference images or even just an initial idea. We can develop the packaging design from scratch or work on improving an existing design. Customers with print-ready artwork can also proceed directly with their supplied files.",
   },
   {
-    q: '4. How long does production usually take?',
-    a: 'Many runs move in about 8–12 business days after proof approval, depending on structure, quantity, and finishing. Delivery timing is confirmed with your quote.',
+    q: '4. Do you provide 3D mockups and physical samples?',
+    a: 'After an order is confirmed, we prepare the packaging design and 3D mockup at no additional charge. Physical samples can also be arranged where the product and production process allow. Sampling is generally included, although additional charges may apply when significant manual work is involved or a customer requests substantial changes after a sample has been made. Some products are manufactured directly and cannot be sampled.',
   },
   {
-    q: '5. What packaging styles can you produce?',
-    a: 'Folding cartons, rigid boxes, kraft formats, sleeves and trays, mailers, and gift packaging — with print finishes like foil, embossing, soft-touch, and windows when the structure allows.',
+    q: '5. How long does custom packaging production take?',
+    a: "Production time depends on the product, order quantity and finishing requirements. Some orders take around 5–7 days, while others may require up to 15 days. We'll confirm the expected production timeline based on your order before production begins.",
   },
   {
-    q: '6. Where are boxes manufactured and shipped?',
-    a: 'Manufacturing is based in China, with U.S. service support. Finished orders ship to the confirmed delivery address on your quote.',
+    q: '6. Do you ship custom packaging internationally?',
+    a: 'Box Studio accepts orders worldwide, with the United States as our primary market. All current production takes place in Pakistan. Customers are responsible for arranging and paying for shipping separately. If you need assistance, we can connect you with shipping companies or obtain freight quotations on your behalf once production is complete and the shipment\'s actual weight and volume are available. Payments must be made by wire transfer to our official company bank account for the required banking and export documentation.',
   },
 ];
 
 export const DEFAULT_HOME_PAGE = {
   seo: {
-    metaTitle: 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
+    metaTitle: 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
     metaDescription:
-      'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
+      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
   },
   hero: {
     kicker: '',
-    heading: 'Custom packaging boxes, printed for your brand',
-    copy: 'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.',
-    p1: 'From structure and finish options to proof approval and production, Box Studio makes custom printed boxes straightforward for cosmetics, skincare, fragrance, and more.',
-    p2: 'From structure and artwork to print and finishing, Box Studio helps brands create packaging that fits the product and stands out on the shelf.',
+    heading: 'Custom Packaging Design & Manufacturing for Businesses',
+    copy: 'Box Studio designs and manufactures custom packaging for businesses across industries. Our capabilities span folding cartons, rigid boxes, mailer boxes, labels, stickers, paper bags and hang tags. From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.',
+    p1: 'Box Studio designs and manufactures custom packaging for businesses across industries. Our capabilities span folding cartons, rigid boxes, mailer boxes, labels, stickers, paper bags and hang tags. From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.',
+    p2: 'From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.',
     backgroundColor: '#eef4f2',
     ctaText: 'Get a Quote',
     ctaHref: '/quote',
@@ -928,6 +931,7 @@ export function normalizeIndustries(input) {
       pathSlug,
       metaTitle: cleanText(raw?.metaTitle, 160) || fallback.metaTitle || '',
       metaDescription: cleanText(raw?.metaDescription, 360) || fallback.metaDescription || '',
+      keywords: cleanText(raw?.keywords, 500) || fallback.keywords || '',
       heroBg: normalizeIndustryColor(raw?.heroBg, fallback.heroBg || '#f2efed'),
       image: imagePath(raw?.image) || cleanText(raw?.image, 300) || fallback.image || '/images/cat-all.jpg',
       alt: cleanText(raw?.alt, 240) || fallback.alt || `${title} from Box Studio`,
@@ -1062,6 +1066,7 @@ export function blankProduct(industry, structureSlug) {
     short: '',
     meta: '',
     metaTitle: '',
+    keywords: '',
     moq: '',
     description: 'Custom packaging for this product. Share size, board, finish, and quantity on your quote.',
     images: [{ src: '/images/cat-all.jpg', alt: 'Custom packaging product from Box Studio' }],
@@ -1152,6 +1157,7 @@ export function normalizeProducts(input, industriesInput) {
       short: cleanText(raw?.short, 320),
       meta: cleanText(raw?.meta, 360),
       metaTitle: cleanText(raw?.metaTitle, 160),
+      keywords: cleanText(raw?.keywords, 500),
       moq: cleanText(raw?.moq, 80),
       description,
       images: images.slice(0, 8),
@@ -1211,9 +1217,9 @@ export function normalizeProductsCms(input = {}, industriesInput) {
 
 export const DEFAULT_ABOUT_PAGE = {
   seo: {
-    metaTitle: 'About Box Studio | Custom Packaging',
+    metaTitle: 'About Box Studio | Custom Printed Packaging Manufacturer',
     metaDescription:
-      'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, healthcare, food and retail brands. Production is based in Karachi, with service for United States brands.',
+      'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, food, healthcare, and retail brands — quote-led production for U.S. customers.',
   },
   hero: {
     heading: 'About Box Studio',

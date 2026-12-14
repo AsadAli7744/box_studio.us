@@ -26,16 +26,6 @@ function TextTag({ tag = 'p', children, className, id, fontSize }) {
   );
 }
 
-const INDUSTRY_DESCRIPTION_DUMMY_PARAS = [
-  'Dummy paragraph one. This is placeholder industry copy so we can check how the description block looks with longer content and a capped scroll area.',
-  'Dummy paragraph two. Packaging notes, structure options, finish ideas, and production cues would normally sit here for this industry path.',
-  'Dummy paragraph three. Keep scanning to confirm the thin scrollbar appears once the visible height hits about three paragraphs.',
-  'Dummy paragraph four. More rough placeholder text about cartons, sleeves, trays, kits, board choices, and print finishes for UI review only.',
-  'Dummy paragraph five. Another temporary block so the scroll region has enough content to move through without growing the section height.',
-  'Dummy paragraph six. Still dummy. Quote flow, proofing, MOQ, and shipping details would replace this once real copy is ready.',
-  'Dummy paragraph seven. Final placeholder line for scrollbar testing on industry description sections before real SEO text lands.',
-];
-
 export default function BoxesPage({
   initialQuery = '',
   initialIndustry = '',
@@ -115,6 +105,7 @@ export default function BoxesPage({
     description: metaDescription,
     path,
     image: absoluteUrl(industryImage),
+    keywords: industry?.keywords,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -123,6 +114,7 @@ export default function BoxesPage({
           name: title,
           url: absoluteUrl(path),
           description: metaDescription,
+          keywords: industry?.keywords || undefined,
         },
         ...(faqEntities.length
           ? [
@@ -191,9 +183,6 @@ export default function BoxesPage({
       )}
       <div className="shop-layout">
         <div>
-          <p className="result-count" aria-live="polite">
-            {results.length} {results.length === 1 ? 'box' : 'boxes'}
-          </p>
           {results.length ? (
             <>
               <div className="product-grid shop-grid">
@@ -234,13 +223,11 @@ export default function BoxesPage({
             </TextTag>
             <div className="catalog-industry-description-scroll">
               <div className="catalog-industry-description-copy">
-                {(industryDescription.paragraphs?.length
-                  ? industryDescription.paragraphs
-                  : INDUSTRY_DESCRIPTION_DUMMY_PARAS.map((text) => ({ text, tag: 'p', fontSize: '' }))
-                ).map((paragraph, index) => {
+                {(industryDescription.paragraphs || []).map((paragraph, index) => {
                   const text = typeof paragraph === 'string' ? paragraph : paragraph?.text;
                   const tag = typeof paragraph === 'string' ? 'p' : (paragraph?.tag || 'p');
                   const fontSize = typeof paragraph === 'string' ? '' : paragraph?.fontSize;
+                  if (!text) return null;
                   return (
                     <TextTag key={`industry-desc-${index}`} tag={tag} fontSize={fontSize}>
                       {text}

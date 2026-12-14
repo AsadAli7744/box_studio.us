@@ -15,59 +15,78 @@
 }
 
 .hero {
+  --industry-hero-max-height: min(100vh, 100dvh);
   display: grid;
-  grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  box-sizing: border-box;
   width: 100%;
   max-width: none;
-  min-height: clamp(520px, 68vh, 760px);
+  height: var(--industry-hero-max-height);
+  max-height: var(--industry-hero-max-height);
+  padding: clamp(1.75rem, 4.5vw, 3.75rem) clamp(1.5rem, 5vw, 4.75rem);
+  overflow: hidden;
   background: var(--reference-beige);
+  color: #12241f;
 }
 
 .heroCopy {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 1.05rem;
   min-width: 0;
   min-height: 0;
+  max-width: 34rem;
   overflow: auto;
-  padding: clamp(2.5rem, 5vw, 5rem) clamp(1.35rem, 3.2vw, 3.25rem);
+  padding: 0;
 }
 
 .heroCopy p:first-of-type,
 .heroKicker {
   margin: 0;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
+  color: #12241f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .heroCopy h1,
 .heroHeading {
   margin: 0;
-  max-width: 9ch;
-  font-size: clamp(2.35rem, 4.6vw, 4.4rem);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  max-width: 12ch;
+  color: #12241f;
+  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .heroCopy p:last-of-type,
 .heroLead {
   margin: 0;
-  max-width: none;
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
-  line-height: 1.72;
+  max-width: 34rem;
+  color: #5c5c5c;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 450;
+  line-height: 1.7;
 }
 
 .heroMedia {
   position: relative;
+  justify-self: stretch;
+  align-self: center;
+  width: 100%;
+  max-width: min(100%, 640px);
+  margin-left: auto;
+  aspect-ratio: 1 / 1;
+  max-height: min(72vh, calc(var(--industry-hero-max-height) - 3.5rem));
   min-width: 0;
   min-height: 0;
-  height: 100%;
-  max-height: 100%;
   overflow: hidden;
+  border-radius: clamp(1.15rem, 2.4vw, 1.75rem);
   background: transparent;
 }
 
@@ -76,42 +95,43 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
 .textLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
-  margin-top: 0.35rem;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
   width: fit-content;
-  color: #050505;
+  color: #12241f;
   font-size: 0.98rem;
   font-weight: 650;
   text-decoration: none;
+  background-image: linear-gradient(
+    transparent 68%,
+    var(--reference-mint) 68% 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .textLink span {
-  background-image: linear-gradient(
-    transparent 48%,
-    var(--reference-mint) 48% 100%
-  );
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  background-image: none;
 }
 
 .textLink svg {
-  width: 17px;
-  height: 17px;
+  width: 1.05rem;
+  height: 0.65rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.4;
-  transition: transform 0.25s ease;
+  stroke-width: 1.75;
+  transition: transform 0.22s ease;
 }
 
 .textLink:hover svg {
-  transform: translate(3px, -3px);
+  transform: translateX(4px);
 }
 
 .section {
@@ -332,23 +352,29 @@
   .hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
     min-height: 0;
-    max-height: 100vh;
-    max-height: 100dvh;
+    max-height: none;
+    padding: 1.35rem 1.25rem 2.25rem;
+    gap: 1.35rem;
   }
 
   .heroMedia {
-    min-height: min(72vw, 420px);
-    max-height: min(52vh, 420px);
-    height: auto;
     order: -1;
+    width: 100%;
+    max-width: none;
+    max-height: min(58vw, 420px);
+    margin-left: 0;
+    aspect-ratio: 1 / 1;
   }
 
   .heroCopy {
-    padding: 2.5rem 1.35rem 3rem;
+    max-width: none;
+    padding: 0.25rem 0.15rem 0;
   }
 
-  .heroCopy h1 {
+  .heroCopy h1,
+  .heroHeading {
     max-width: none;
   }
 }
