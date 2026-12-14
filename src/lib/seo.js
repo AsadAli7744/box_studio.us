@@ -106,7 +106,7 @@ export function organizationJsonLd() {
       ? {
           contactPoint: {
             '@type': 'ContactPoint',
-            contactType: 'sales',
+            contactType: 'customer service',
             ...(site.email ? { email: site.email } : {}),
             ...(site.phone ? { telephone: site.phone } : {}),
             areaServed: 'US',

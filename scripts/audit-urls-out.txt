@@ -1,0 +1,789 @@
+﻿{
+  "catalog": {
+    "industries": 22,
+    "products": 162,
+    "highlights": 12
+  },
+  "specialRoutes": {
+    "/home-3": "Registered app route; blocked in robots; alternate/experimental home — not in main nav",
+    "/trends": "Has page content; linked from llms/sitemap; check nav exposure",
+    "/beautiful-future": "Has page content; linked from llms/sitemap; check nav exposure",
+    "/updates": "Blog hub; in footer/nav"
+  },
+  "redirectDestinationsMissing": [],
+  "deadOrStaleHardcodedPaths": [
+    {
+      "path": "/404",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\views\\NotFoundPage.js",
+        "app\\not-found.js"
+      ]
+    },
+    {
+      "path": "/beauty-gift-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/beauty-pr-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/beauty-startup-packaging",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/beauty-subscription-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/blush-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\highlights.js"
+      ]
+    },
+    {
+      "path": "/christmas-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/contact",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/cosmetic-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js",
+        "src\\data\\highlights.js",
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/cosmetic-packaging-design",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/cosmetics-and-makeup-boxes",
+      "redirectTo": "/custom-cosmetics-and-skincare-packaging-boxes",
+      "redirectTargetKnown": true,
+      "refs": [
+        "src\\components\\HcpHomeChrome.js"
+      ]
+    },
+    {
+      "path": "/custom-bottle-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-box-for-your-brand",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/custom-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/custom-candle-gift-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-candle-jar-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-candy-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-chocolate-bar-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-coffee-bag-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-cookie-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-corporate-gift-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-drawer-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js",
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-eyelash-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-face-cream-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-flat-mailer-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-gift-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-gift-boxes-with-lids",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-heavy-shipping-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-holiday-chocolate-gift-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-jewelry-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-kraft-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-lid-and-base-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-lipstick-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-lotion-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-magnetic-closure-rigid-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-mailer-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-makeup-gift-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-mascara-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-packaging-sleeves",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-perfume-bottle-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-perfume-gift-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-printed-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/custom-printed-mailer-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-shipping-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-skincare-jar-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-skincare-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-sleeve-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/custom-snack-multipack-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-soap-bar-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-tea-bag-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-two-piece-folding-cartons",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\SlidingPackColumns.js"
+      ]
+    },
+    {
+      "path": "/custom-window-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js"
+      ]
+    },
+    {
+      "path": "/display-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js"
+      ]
+    },
+    {
+      "path": "/face-powder-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\highlights.js"
+      ]
+    },
+    {
+      "path": "/food-and-bakery-boxes",
+      "redirectTo": "/custom-bakery-and-desserts-packaging-boxes",
+      "redirectTargetKnown": true,
+      "refs": [
+        "src\\components\\HcpHomeChrome.js"
+      ]
+    },
+    {
+      "path": "/food-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js"
+      ]
+    },
+    {
+      "path": "/fragrance-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/gift-boxes",
+      "redirectTo": "/beauty-gift-boxes",
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js"
+      ]
+    },
+    {
+      "path": "/hair-care-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/healthcare-and-pharmaceuticals-boxes",
+      "redirectTo": "/custom-pharmaceutical-and-healthcare-packaging-boxes",
+      "redirectTargetKnown": true,
+      "refs": [
+        "src\\components\\HcpHomeChrome.js"
+      ]
+    },
+    {
+      "path": "/jewelry-and-accessories-boxes",
+      "redirectTo": "/custom-jewelry-watches-and-accessories-packaging-boxes",
+      "redirectTargetKnown": true,
+      "refs": [
+        "src\\components\\HcpHomeChrome.js"
+      ]
+    },
+    {
+      "path": "/lip-gloss-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\highlights.js"
+      ]
+    },
+    {
+      "path": "/lipstick-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\highlights.js",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/llms.txt",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "app\\layout.js",
+        "app\\robots.js"
+      ]
+    },
+    {
+      "path": "/mailer-boxes",
+      "redirectTo": "/travel-beauty-set-boxes",
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js"
+      ]
+    },
+    {
+      "path": "/makeup-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/makeup-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\highlights.js",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/mascara-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/mens-grooming-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/meta.json",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\server\\quotesStore.js"
+      ]
+    },
+    {
+      "path": "/perfume-and-fragrance-boxes",
+      "redirectTo": "/custom-fragrance-and-essential-oils-packaging-boxes",
+      "redirectTargetKnown": true,
+      "refs": [
+        "src\\components\\HcpHomeChrome.js"
+      ]
+    },
+    {
+      "path": "/perfume-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/request-a-quote",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/restaurant-food-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/rigid-boxes",
+      "redirectTo": "/beauty-gift-boxes",
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js"
+      ]
+    },
+    {
+      "path": "/shampoo-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/shipping-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\data\\offerings.js",
+        "src\\data\\uses.js"
+      ]
+    },
+    {
+      "path": "/sitemap.xml",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "app\\robots.js"
+      ]
+    },
+    {
+      "path": "/skincare-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js",
+        "src\\data\\highlights.js"
+      ]
+    },
+    {
+      "path": "/small-order-cosmetic-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/soap-body-care-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/soap-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/sun-care-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    },
+    {
+      "path": "/travel-beauty-set-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "next.config.mjs"
+      ]
+    },
+    {
+      "path": "/uses",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\views\\UsePage.js"
+      ]
+    },
+    {
+      "path": "/wholesale-cosmetic-boxes",
+      "redirectTo": null,
+      "redirectTargetKnown": false,
+      "refs": [
+        "src\\components\\Footer.js"
+      ]
+    }
+  ],
+  "thinProducts": [],
+  "thinProductCount": 0,
+  "productsWithoutIndustry": [],
+  "industryPaths": [
+    "custom-apparel-fashion-and-textiles-packaging-boxes",
+    "custom-automotive-and-industrial-components-packaging-boxes",
+    "custom-bakery-and-desserts-packaging-boxes",
+    "custom-books-stationery-and-creative-products-packaging-boxes",
+    "custom-candles-home-fragrance-and-homeware-packaging-boxes",
+    "custom-cbd-hemp-and-regulated-specialty-products-packaging-boxes",
+    "custom-chocolate-confectionery-and-sweets-packaging-boxes",
+    "custom-cigars-and-tobacco-accessories-packaging-boxes",
+    "custom-coffee-tea-and-packaged-food-packaging-boxes",
+    "custom-cosmetics-and-skincare-packaging-boxes",
+    "custom-e-commerce-and-subscription-brands-packaging-boxes",
+    "custom-electronics-and-tech-accessories-packaging-boxes",
+    "custom-foodservice-and-restaurant-packaging-boxes",
+    "custom-fragrance-and-essential-oils-packaging-boxes",
+    "custom-gifts-corporate-and-promotional-packaging-boxes",
+    "custom-hair-care-packaging-boxes",
+    "custom-health-wellness-and-supplements-packaging-boxes",
+    "custom-jewelry-watches-and-accessories-packaging-boxes",
+    "custom-makeup-and-color-cosmetics-packaging-boxes",
+    "custom-pet-products-packaging-boxes",
+    "custom-pharmaceutical-and-healthcare-packaging-boxes",
+    "custom-toys-games-and-collectibles-packaging-boxes"
+  ],
+  "footerSuspects": [
+    {
+      "path": "/cosmetics-and-makeup-boxes",
+      "known": false,
+      "redirectTo": "/custom-cosmetics-and-skincare-packaging-boxes",
+      "redirectTargetKnown": true
+    },
+    {
+      "path": "/skincare-packaging-boxes",
+      "known": "product",
+      "redirectTo": "/custom-cosmetics-and-skincare-packaging-boxes",
+      "redirectTargetKnown": true
+    },
+    {
+      "path": "/perfume-and-fragrance-boxes",
+      "known": false,
+      "redirectTo": "/custom-fragrance-and-essential-oils-packaging-boxes",
+      "redirectTargetKnown": true
+    },
+    {
+      "path": "/healthcare-and-pharmaceuticals-boxes",
+      "known": false,
+      "redirectTo": "/custom-pharmaceutical-and-healthcare-packaging-boxes",
+      "redirectTargetKnown": true
+    },
+    {
+      "path": "/food-and-bakery-boxes",
+      "known": false,
+      "redirectTo": "/custom-bakery-and-desserts-packaging-boxes",
+      "redirectTargetKnown": true
+    },
+    {
+      "path": "/jewelry-and-accessories-boxes",
+      "known": false,
+      "redirectTo": "/custom-jewelry-watches-and-accessories-packaging-boxes",
+      "redirectTargetKnown": true
+    }
+  ]
+}
+
+Wrote C:\Users\DEV-MTJF\Desktop\projects\mtjfz\boxstudio\scripts\audit-urls-report.json

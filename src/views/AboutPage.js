@@ -57,7 +57,7 @@ export default function AboutPage() {
     title: seo.metaTitle || 'About Box Studio | Custom Printed Packaging Manufacturer',
     description:
       seo.metaDescription
-      || 'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, food, healthcare, and retail brands — quote-led production for U.S. customers.',
+      || 'Box Studio designs and manufactures custom printed packaging in Karachi, Pakistan for U.S.-based companies and brands — quote-led production with client-arranged shipping.',
     path: '/about',
     image: (() => {
       const src = hero.image || '/images/about/beauty-collection.webp';

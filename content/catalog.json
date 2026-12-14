@@ -430,7 +430,23 @@
       },
       {
         "q": "6. Do you ship custom packaging internationally?",
-        "a": "Box Studio accepts orders worldwide, with the United States as our primary market. All current production takes place in Pakistan. Customers are responsible for arranging and paying for shipping separately. If you need assistance, we can connect you with shipping companies or obtain freight quotations on your behalf once production is complete and the shipment's actual weight and volume are available. Payments must be made by wire transfer to our official company bank account for the required banking and export documentation.",
+        "a": "Box Studio primarily works with U.S.-based companies and brands and also accepts orders worldwide. All current production takes place in Karachi, Pakistan. Customers are responsible for arranging and paying for shipping separately. If you need assistance, we can connect you with shipping companies or obtain freight quotations on your behalf once production is complete and the shipment's actual weight and volume are available. Payments must be made by wire transfer to our official company bank account for the required banking and export documentation.",
+        "qTag": "h3",
+        "aTag": "p",
+        "qFontSize": "",
+        "aFontSize": ""
+      },
+      {
+        "q": "7. What is your refund and shipping policy?",
+        "a": "Shipping is arranged and paid by the client and is not included in the production price. Once production begins after proof approval, orders are non-refundable. Finished packaging must be received or shipping arranged within 15 days of the production-complete notice, or the order may be disposed of without further notice. Full details are on our Refund & Shipping Policy page.",
+        "qTag": "h3",
+        "aTag": "p",
+        "qFontSize": "",
+        "aFontSize": ""
+      },
+      {
+        "q": "8. How do I reach Box Studio customer service?",
+        "a": "Contact customer service by email at info@boxstudio.us or by phone at +1 225-483-5392. Our team can help with quote questions, artwork and proof approval, production status, and shipping coordination assistance. We respond in English during ordinary business hours.",
         "qTag": "h3",
         "aTag": "p",
         "qFontSize": "",

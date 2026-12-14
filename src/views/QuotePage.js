@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { absoluteUrl } from '../data/site';
 import { useCatalog } from '../context/CatalogContext';
 import { useLoading } from '../context/LoadingContext';
@@ -312,6 +313,12 @@ export default function QuotePage({ initialProductSlug = '' }) {
               {fileErrors.length ? <small className="is-error">{fileErrors[0]}</small> : null}
             </div>
             {submitError ? <small className="is-error">{submitError}</small> : null}
+            <small>
+              Production is based in Karachi, Pakistan. We primarily serve U.S. companies and brands.
+              Shipping is arranged and paid by the client. Once production begins after proof approval,
+              orders are non-refundable — see our{' '}
+              <Link href="/refund-shipping-policy">Refund &amp; Shipping Policy</Link>.
+            </small>
             <button type="submit" className="quote-submit">Submit Quote Request</button>
           </>
         )}

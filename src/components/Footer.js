@@ -68,7 +68,7 @@ export default function Footer() {
         </div>
         {contact.email || contact.phone || contact.address ? (
           <div>
-            <h2>Contact</h2>
+            <h2>Customer Service</h2>
             <ul>
               {contact.email ? (
                 <li>

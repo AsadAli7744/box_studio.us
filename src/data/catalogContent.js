@@ -304,7 +304,15 @@ export const DEFAULT_HOME_FAQS = [
   },
   {
     q: '6. Do you ship custom packaging internationally?',
-    a: 'Box Studio accepts orders worldwide, with the United States as our primary market. All current production takes place in Pakistan. Customers are responsible for arranging and paying for shipping separately. If you need assistance, we can connect you with shipping companies or obtain freight quotations on your behalf once production is complete and the shipment\'s actual weight and volume are available. Payments must be made by wire transfer to our official company bank account for the required banking and export documentation.',
+    a: 'Box Studio primarily works with U.S.-based companies and brands and also accepts orders worldwide. All current production takes place in Karachi, Pakistan. Customers are responsible for arranging and paying for shipping separately. If you need assistance, we can connect you with shipping companies or obtain freight quotations on your behalf once production is complete and the shipment\'s actual weight and volume are available. Payments must be made by wire transfer to our official company bank account for the required banking and export documentation.',
+  },
+  {
+    q: '7. What is your refund and shipping policy?',
+    a: 'Shipping is arranged and paid by the client and is not included in the production price. Once production begins after proof approval, orders are non-refundable. Finished packaging must be received or shipping arranged within 15 days of the production-complete notice, or the order may be disposed of without further notice. Full details are on our Refund & Shipping Policy page.',
+  },
+  {
+    q: '8. How do I reach Box Studio customer service?',
+    a: 'Contact customer service by email at info@boxstudio.us or by phone at +1 225-483-5392. Our team can help with quote questions, artwork and proof approval, production status, and shipping coordination assistance. We respond in English during ordinary business hours.',
   },
 ];
 
@@ -1219,7 +1227,7 @@ export const DEFAULT_ABOUT_PAGE = {
   seo: {
     metaTitle: 'About Box Studio | Custom Printed Packaging Manufacturer',
     metaDescription:
-      'Box Studio designs and manufactures custom printed packaging for cosmetics, skincare, fragrance, food, healthcare, and retail brands — quote-led production for U.S. customers.',
+      'Box Studio designs and manufactures custom printed packaging in Karachi, Pakistan for U.S.-based companies and brands — quote-led production with client-arranged shipping.',
   },
   hero: {
     heading: 'About Box Studio',
@@ -1230,11 +1238,11 @@ export const DEFAULT_ABOUT_PAGE = {
     subheadingTag: 'h2',
     subheadingFontSize: '',
     p1:
-      'From first concept through production, Box Studio works with beauty, skincare, fragrance, healthcare, food and retail brands to design and supply packaging shaped around the product it holds. We focus on clear structures, print-ready finishes and a quote-led path from sample brief to finished run.',
+      'From first concept through production, Box Studio works with beauty, skincare, fragrance, healthcare, food and retail brands — primarily U.S.-based companies — to design and supply packaging shaped around the product it holds. We focus on clear structures, print-ready finishes and a quote-led path from sample brief to finished run.',
     p1Tag: 'p',
     p1FontSize: '',
     p2:
-      'Folding cartons, rigid boxes, kraft formats, sleeves, trays, gift sets and related print finishing are developed around your dimensions, materials and brand presentation — then quoted for manufacture and shipping to your delivery address.',
+      'Folding cartons, rigid boxes, kraft formats, sleeves, trays, gift sets and related print finishing are developed around your dimensions, materials and brand presentation — then quoted for manufacture at our Karachi production facilities. Shipping is arranged and paid by the client once the order is ready.',
     p2Tag: 'p',
     p2FontSize: '',
     backdropImage: '/images/about/beauty-collection.webp',
@@ -1248,11 +1256,11 @@ export const DEFAULT_ABOUT_PAGE = {
     { value: '1,000', label: 'pcs MOQ' },
   ],
   contactSection: {
-    heading: 'Company details & contact',
+    heading: 'Company details & customer service',
     headingTag: 'h2',
     headingFontSize: '',
     intro:
-      'Box Studio is a custom packaging company serving brands across our markets. Manufacturing and production operations are based in our production location, with United States market presence where listed. Country-of-origin details for each order are confirmed on production documents and shipping paperwork.',
+      'Box Studio manufactures custom packaging in Karachi, Pakistan, and primarily serves U.S.-based companies and brands. Use the contacts below for quotes, proof approval, production updates, and shipping coordination help. Country-of-origin details for each order are confirmed on production documents and export paperwork.',
     introTag: 'p',
     introFontSize: '',
     followText: 'Follow Box Studio on',
@@ -1266,7 +1274,7 @@ export const DEFAULT_ABOUT_PAGE = {
       headingTag: 'h2',
       headingFontSize: '',
       copy:
-        'With a clear focus on structure, materials and finishing detail, Box Studio supports brands from early packaging direction through artwork guidance and production quoting — so teams get direct feedback and a practical path to finished packaging.',
+        'With a clear focus on structure, materials and finishing detail, Box Studio supports brands from early packaging direction through artwork guidance and production quoting — so teams get direct customer-service feedback and a practical path to finished packaging.',
       copyTag: 'p',
       copyFontSize: '',
       linkText: 'Discover packaging by industry',
@@ -1280,7 +1288,7 @@ export const DEFAULT_ABOUT_PAGE = {
       headingTag: 'h2',
       headingFontSize: '',
       copy:
-        'Custom packaging is manufactured at our production location. Finished orders are packed and shipped to the delivery address confirmed on your quote. Lead times, freight method, and country-of-origin marking are confirmed before production starts — including any sample or proof step you request.',
+        'Custom packaging is manufactured in Karachi, Pakistan. We primarily work with U.S.-based companies and brands. Finished orders are packed and made ready for client-arranged shipping; customers arrange and pay freight separately. Lead times, country-of-origin marking, and any sample or proof step are confirmed before production starts. Once production begins, orders follow our no-refund policy.',
       copyTag: 'p',
       copyFontSize: '',
       linkText: 'Request a packaging quote',

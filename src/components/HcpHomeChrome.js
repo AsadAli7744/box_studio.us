@@ -826,7 +826,7 @@ export function HcpHomeFooter() {
           </div>
 
           <div className={styles.footerCol}>
-            <h2 className={styles.footerHeading}>Contact Us</h2>
+            <h2 className={styles.footerHeading}>Customer Service</h2>
             <ul className={styles.footerContact}>
               <li>
                 <PhoneGlyph />

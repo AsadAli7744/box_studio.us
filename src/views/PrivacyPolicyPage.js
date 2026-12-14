@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
             {site.domain}, request a packaging quote, or contact our team.
           </p>
           <p className={styles.updated}>
-            <time dateTime="2026-11-25">Last updated: November 25, 2026</time>
+            <time dateTime="2026-12-15">Last updated: December 15, 2026</time>
           </p>
         </div>
       </section>
@@ -46,8 +46,9 @@ export default function PrivacyPolicyPage() {
             <h2>Who we are</h2>
             <p>
               Box Studio designs and manufactures custom printed packaging for cosmetics,
-              skincare, fragrance, healthcare, food, and retail brands. For privacy questions,
-              contact us at{' '}
+              skincare, fragrance, healthcare, food, and retail brands. Production is based in{' '}
+              Karachi, Pakistan, and we primarily work with U.S.-based companies and brands. For
+              privacy or customer-service questions, contact us at{' '}
               {contact.email ? (
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               ) : (
@@ -74,9 +75,10 @@ export default function PrivacyPolicyPage() {
               <li>Messages you send by email, phone, or other contact channels listed on this site</li>
             </ul>
             <p>
-              When you browse the site, we may also receive standard technical data such as browser
-              type, device information, approximate location derived from IP address, pages viewed,
-              and referring URLs.
+              When you browse the site, we also collect traffic and usage data needed to operate and
+              improve the website. That can include browser type, device information, approximate
+              location derived from IP address, pages viewed, referring URLs, session timing, and
+              similar technical logs.
             </p>
           </section>
 
@@ -84,10 +86,13 @@ export default function PrivacyPolicyPage() {
             <h2>How we use information</h2>
             <p>We use the information we collect to:</p>
             <ul>
-              <li>Respond to quote requests and packaging questions</li>
+              <li>Respond to quote requests, packaging questions, and customer-service follow-ups</li>
               <li>Prepare dielines, samples, and production discussions related to your project</li>
               <li>Operate, secure, and improve the website experience</li>
-              <li>Understand site traffic and content performance through analytics tools</li>
+              <li>
+                Measure and understand site traffic, popular pages, and content performance through
+                analytics tools
+              </li>
               <li>Communicate about projects you have opened with Box Studio</li>
             </ul>
             <p>
@@ -97,15 +102,22 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className={styles.section}>
-            <h2>Cookies and analytics</h2>
+            <h2>Traffic data, cookies, and analytics</h2>
             <p>
-              Box Studio may use cookies and similar technologies, including Google Tag Manager, to
-              measure site usage and improve page performance. These tools can collect information
-              about how visitors move through the site.
+              Box Studio uses traffic and analytics tools — including Google Tag Manager and related
+              measurement tags — to understand how visitors use this website. These tools may set
+              cookies or similar technologies and collect traffic-use data such as page views, click
+              paths, device/browser details, approximate location, and referral sources.
+            </p>
+            <p>
+              We use that traffic data to keep the site reliable, improve content and navigation, and
+              see which packaging pages and quote paths perform well. Analytics providers process this
+              information on our behalf so we can review aggregated usage reports.
             </p>
             <p>
               You can control cookies through your browser settings. Blocking some cookies may limit
-              parts of the browsing experience, but quote and contact options remain available.
+              parts of the browsing experience, but quote and customer-service contact options remain
+              available.
             </p>
           </section>
 
@@ -137,15 +149,23 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className={styles.section}>
-            <h2>Your choices</h2>
+            <h2>Your choices and customer service</h2>
             <p>
-              You may ask us to update or delete contact details we hold about you, or to clarify
-              how a quote request is being handled, by emailing{' '}
+              You may ask us to update or delete contact details we hold about you, clarify how a
+              quote request is being handled, or ask about traffic/analytics data practices by
+              emailing customer service at{' '}
               {contact.email ? (
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               ) : (
                 'info@boxstudio.us'
               )}
+              {contact.phone ? (
+                <>
+                  {' '}
+                  or calling{' '}
+                  <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>
+                </>
+              ) : null}
               . We may need enough information to verify the request and locate the relevant record.
             </p>
           </section>
@@ -170,10 +190,10 @@ export default function PrivacyPolicyPage() {
 
       <section className={styles.ctaBand}>
         <div className={styles.ctaInner}>
-          <h2>Questions about privacy?</h2>
+          <h2>Questions about privacy or traffic data?</h2>
           <p>
-            Reach the Box Studio team and we will help with privacy requests related to this website
-            or a packaging quote.
+            Reach Box Studio customer service and we will help with privacy or analytics requests
+            related to this website or a packaging quote.
           </p>
           <Link href="/quote" className={styles.textLink}>
             <span>Request a quote</span>

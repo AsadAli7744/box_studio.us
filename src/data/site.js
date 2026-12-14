@@ -9,7 +9,7 @@ export const site = {
   // Factual company summary used for structured data consistency.
   // Keep this aligned with visible site content; do not invent claims.
   summary:
-    'Box Studio designs and manufactures custom printed packaging boxes for brand products across beauty, food, healthcare, and retail. Capabilities include folding cartons, rigid boxes, kraft packaging, sleeves, trays, gift formats, and finishes such as foil, emboss, matte, and soft-touch. Brands choose a structure, confirm dimensions and materials, then request a quote for production.',
+    'Box Studio designs and manufactures custom printed packaging boxes in Karachi, Pakistan, primarily for U.S.-based companies and brands across beauty, food, healthcare, and retail. Capabilities include folding cartons, rigid boxes, kraft packaging, sleeves, trays, gift formats, and finishes such as foil, emboss, matte, and soft-touch. Brands choose a structure, confirm dimensions and materials, then request a quote for production; shipping is arranged by the client.',
   industriesServed: [
     'cosmetics and makeup',
     'skincare',
