@@ -67,7 +67,7 @@ export default function ShopByMaterialPage() {
             </p>
           </div>
           <ul className={styles.grid}>
-            {BOX_MATERIALS.map(({ slug, title, code, image, definition }) => (
+            {BOX_MATERIALS.map(({ slug, href, title, code, image, definition }) => (
               <li key={slug} id={slug} className={styles.card}>
                 <div className={styles.cardTop}>
                   <span className={styles.brand}>{site.name}</span>
@@ -81,7 +81,7 @@ export default function ShopByMaterialPage() {
                 <h3>{title}</h3>
                 {definition ? <p className={styles.definition}>{definition}</p> : null}
 
-                <Link href="/quote" className={styles.cta}>
+                <Link href={href} className={styles.cta}>
                   Explore more
                 </Link>
               </li>

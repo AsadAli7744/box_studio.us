@@ -63,7 +63,7 @@ export default function OthersPage() {
             <p>Browse formats by typical industries and uses — then request a quote for your specs.</p>
           </div>
           <ul className={styles.grid}>
-            {OTHER_PRODUCTS.map(({ slug, title, code, image, definition }) => (
+            {OTHER_PRODUCTS.map(({ slug, href, title, code, image, definition }) => (
               <li key={slug} id={slug} className={styles.card}>
                 <div className={styles.cardTop}>
                   <span className={styles.brand}>{site.name}</span>
@@ -77,7 +77,7 @@ export default function OthersPage() {
                 <h3>{title}</h3>
                 {definition ? <p className={styles.definition}>{definition}</p> : null}
 
-                <Link href="/quote" className={styles.cta}>
+                <Link href={href} className={styles.cta}>
                   Explore more
                 </Link>
               </li>

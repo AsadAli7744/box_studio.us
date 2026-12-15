@@ -3,6 +3,8 @@
  * Nav and /others read from here — labels, bags, sleeves, inserts, mailers, and related formats.
  */
 
+import { SHOP_CATEGORY_PRODUCT_SLUGS } from './shopCategoryProductSlugs.js';
+
 const IMAGE_FALLBACK = '/images/box-styles/style-diagram.jpg';
 
 const IMAGES = {
@@ -134,14 +136,20 @@ export const SHOP_OTHERS_PRODUCTS = [
 ];
 
 /** Flat product list for nav + page cards. */
-export const OTHER_PRODUCTS = SHOP_OTHERS_PRODUCTS.map((product, index) => ({
-  slug: slugify(product.name),
-  title: product.name,
-  definition: product.uses,
-  code: `Other - ${String(index + 1).padStart(2, '0')}`,
-  image: product.image || IMAGE_FALLBACK,
-  featured: Boolean(product.featured),
-}));
+export const OTHER_PRODUCTS = SHOP_OTHERS_PRODUCTS.map((product, index) => {
+  const slug = slugify(product.name);
+  const productSlug = SHOP_CATEGORY_PRODUCT_SLUGS.others?.[slug] || slug;
+  return {
+    slug,
+    productSlug,
+    href: `/${productSlug}`,
+    title: product.name,
+    definition: product.uses,
+    code: `Other - ${String(index + 1).padStart(2, '0')}`,
+    image: product.image || IMAGE_FALLBACK,
+    featured: Boolean(product.featured),
+  };
+});
 
 export const FEATURED_OTHER_PRODUCTS = OTHER_PRODUCTS.filter((item) => item.featured);
 

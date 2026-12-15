@@ -68,7 +68,7 @@ export default function BoxByStylePage() {
                 <p>{group.intro}</p>
               </div>
               <ul className={styles.grid}>
-                {items.map(({ slug, title, code, image, definition }) => (
+                {items.map(({ slug, href, title, code, image, definition }) => (
                   <li key={slug} id={slug} className={styles.card}>
                     <div className={styles.cardTop}>
                       <span className={styles.brand}>{site.name}</span>
@@ -82,7 +82,7 @@ export default function BoxByStylePage() {
                     <h3>{title}</h3>
                     {definition ? <p className={styles.definition}>{definition}</p> : null}
 
-                    <Link href="/quote" className={styles.cta}>
+                    <Link href={href} className={styles.cta}>
                       Explore more
                     </Link>
                   </li>

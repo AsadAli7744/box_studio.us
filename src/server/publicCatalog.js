@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { unstable_cache } from 'next/cache';
 import { buildShopCatalogSeed } from '../data/shopByIndustry';
+import { buildShopCategoryCatalogSeed } from '../data/shopCategoryProducts';
 import { normalizeIndustries, normalizeProducts } from '../data/catalogContent';
 import { catalogFilePath, readCatalog } from './catalogFile';
 import { dbConfigured } from './db';
@@ -32,11 +33,31 @@ async function readBaseCatalog() {
   return readCachedCatalog(catalogRevision());
 }
 
-/** Always use the file-based Shop By Industry seed (not DB / catalog.json industries). */
+/**
+ * Public industries/products come from code seeds (not DB / catalog.json product rows):
+ * - Shop By Industry seed
+ * - Shop By Material / Style / Others PDP seed
+ */
 function withShopByIndustryCatalog(catalog) {
-  const seed = buildShopCatalogSeed();
-  const industries = normalizeIndustries(seed.industries);
-  const products = normalizeProducts(seed.products, industries);
+  const industrySeed = buildShopCatalogSeed();
+  const categorySeed = buildShopCategoryCatalogSeed();
+  const usedSlugs = new Set(industrySeed.products.map((item) => item.slug));
+  const categoryProducts = categorySeed.products.filter((item) => {
+    if (usedSlugs.has(item.slug)) return false;
+    usedSlugs.add(item.slug);
+    return true;
+  });
+  const industrySlugs = new Set(industrySeed.industries.map((item) => item.slug));
+  const categoryIndustries = categorySeed.industries.filter((item) => !industrySlugs.has(item.slug));
+
+  const industries = normalizeIndustries([
+    ...industrySeed.industries,
+    ...categoryIndustries,
+  ]);
+  const products = normalizeProducts(
+    [...industrySeed.products, ...categoryProducts],
+    industries,
+  );
   return {
     ...catalog,
     industries,
@@ -67,8 +88,7 @@ export async function getPublicCatalog() {
     // Fall back to catalog.json home if DB is unreachable.
   }
 
-  // Industries + products intentionally stay on the file seed for now
-  // (one source of truth in src/data/shopByIndustry.js).
+  // Industries + products stay on code seeds (shop-by-industry + material/style/others).
 
   try {
     const about = await getAboutContent();

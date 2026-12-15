@@ -354,7 +354,7 @@ export function HcpHomeHeader() {
                     {STYLE_MENU_ITEMS.map((style) => (
                       <Link
                         key={style.slug}
-                        href={`/box-by-style#${style.slug}`}
+                        href={style.href}
                         onClick={() => setOpenMega(null)}
                       >
                         <CatalogImage
@@ -436,7 +436,7 @@ export function HcpHomeHeader() {
                     {MATERIAL_MENU_ITEMS.map((material) => (
                       <Link
                         key={material.slug}
-                        href={`/shop-by-material#${material.slug}`}
+                        href={material.href}
                         onClick={() => setOpenMega(null)}
                       >
                         <CatalogImage
@@ -632,7 +632,7 @@ export function HcpHomeHeader() {
             {STYLE_MENU_ITEMS.map((style) => (
               <Link
                 key={style.slug}
-                href={`/box-by-style#${style.slug}`}
+                href={style.href}
                 onClick={() => setOpen(false)}
               >
                 {styleMenuLabel(style.title)}
@@ -663,7 +663,7 @@ export function HcpHomeHeader() {
             {MATERIAL_MENU_ITEMS.map((material) => (
               <Link
                 key={material.slug}
-                href={`/shop-by-material#${material.slug}`}
+                href={material.href}
                 onClick={() => setOpen(false)}
               >
                 {materialMenuLabel(material.title)}

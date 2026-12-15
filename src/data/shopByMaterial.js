@@ -4,6 +4,8 @@
  * Materials describe what packaging is made from.
  */
 
+import { SHOP_CATEGORY_PRODUCT_SLUGS } from './shopCategoryProductSlugs.js';
+
 const IMAGE_FALLBACK = '/images/box-styles/style-diagram.jpg';
 
 const IMAGES = {
@@ -102,14 +104,20 @@ export const SHOP_BY_MATERIALS = [
 ];
 
 /** Flat material list for nav + page cards. */
-export const BOX_MATERIALS = SHOP_BY_MATERIALS.map((material, index) => ({
-  slug: slugify(material.name),
-  title: material.name,
-  definition: material.covers,
-  code: `Material - ${String(index + 1).padStart(2, '0')}`,
-  image: material.image || IMAGE_FALLBACK,
-  featured: Boolean(material.featured),
-}));
+export const BOX_MATERIALS = SHOP_BY_MATERIALS.map((material, index) => {
+  const slug = slugify(material.name);
+  const productSlug = SHOP_CATEGORY_PRODUCT_SLUGS.materials?.[slug] || `custom-${slug}`;
+  return {
+    slug,
+    productSlug,
+    href: `/${productSlug}`,
+    title: material.name,
+    definition: material.covers,
+    code: `Material - ${String(index + 1).padStart(2, '0')}`,
+    image: material.image || IMAGE_FALLBACK,
+    featured: Boolean(material.featured),
+  };
+});
 
 export const FEATURED_BOX_MATERIALS = BOX_MATERIALS.filter((item) => item.featured);
 

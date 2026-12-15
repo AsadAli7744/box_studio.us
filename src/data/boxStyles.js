@@ -4,6 +4,8 @@
  * This list is about physical construction, shape, opening method, and closure — not industries.
  */
 
+import { SHOP_CATEGORY_PRODUCT_SLUGS } from './shopCategoryProductSlugs.js';
+
 const STYLE_FALLBACK = '/images/box-styles/style-diagram.jpg';
 
 const IMAGES = {
@@ -347,8 +349,11 @@ export const SHOP_BY_STYLE_GROUPS = [
 export const BOX_STYLES = SHOP_BY_STYLE_GROUPS.flatMap((group) =>
   group.styles.map((style, index) => {
     const slug = slugify(style.name);
+    const productSlug = SHOP_CATEGORY_PRODUCT_SLUGS.styles?.[slug] || `custom-${slug}`;
     return {
       slug,
+      productSlug,
+      href: `/${productSlug}`,
       title: style.name,
       definition: style.definition,
       code: `${group.codePrefix} - ${String(index + 1).padStart(2, '0')}`,
