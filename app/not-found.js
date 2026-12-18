@@ -20,7 +20,10 @@ export const metadata = {
       noimageindex: true,
     },
   },
-  alternates: {},
+  // Unset layout canonical — error pages must not advertise one.
+  alternates: {
+    canonical: null,
+  },
 };
 
 export default function NotFound() {

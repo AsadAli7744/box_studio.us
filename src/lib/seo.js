@@ -190,7 +190,7 @@ export function buildPageMetadata({
     description,
     ...(keywordList.length ? { keywords: keywordList } : {}),
     metadataBase: new URL(siteOrigin()),
-    ...(skipCanonical ? { alternates: {} } : { alternates: { canonical: url } }),
+    alternates: skipCanonical ? { canonical: null } : { canonical: url },
     robots,
     openGraph: {
       title,
