@@ -159,7 +159,7 @@ const legacyDeadPages = {
   'lip-gloss-boxes': P.lipstick,
   'mascara-boxes': P.mascara,
   'perfume-boxes': P.perfume,
-  'perfume-gift-set-boxes': P.perfumeGift,
+  // Do NOT redirect perfume-gift-set-boxes → itself (infinite 308). Live PDP stays at that slug.
   'shampoo-boxes': P.shampoo,
   'makeup-set-boxes': P.makeupKit,
   'blush-boxes': P.blush,
@@ -189,7 +189,7 @@ const legacyDeadPages = {
   'custom-candle-gift-set-boxes': P.candleGift,
   'custom-eyelash-boxes': P.lashes,
   'custom-makeup-gift-set-boxes': P.makeupKit,
-  'custom-packaging-sleeves': P.sleeves,
+  // custom-packaging-sleeves / custom-sleeve-boxes are live PDPs (Others / Box by Style).
   'custom-bottle-boxes': P.cosmetic,
   'custom-corporate-gift-boxes': '/corporate-gift-boxes',
   'custom-flat-mailer-boxes': P.mailer,
@@ -200,16 +200,22 @@ const legacyDeadPages = {
   'custom-shipping-boxes': I.ecommerce,
   'custom-skincare-jar-boxes': P.faceCream,
   'custom-skincare-set-boxes': '/facial-kit-and-skincare-set-boxes',
-  'custom-sleeve-boxes': P.sleeves,
   'custom-window-boxes': '/box-by-style',
 };
 
 function mapped(source, table) {
-  return Object.entries(table).map(([slug, destination]) => ({
-    source: source.replace(':slug', slug),
-    destination,
-    permanent: true,
-  }));
+  return Object.entries(table)
+    .map(([slug, destination]) => ({
+      source: source.replace(':slug', slug),
+      destination,
+      permanent: true,
+    }))
+    // Never emit source→same-path redirects (breaks crawlers with 308 loops).
+    .filter((rule) => {
+      const from = String(rule.source || '').replace(/\/$/, '') || '/';
+      const to = String(rule.destination || '').replace(/\/$/, '') || '/';
+      return from !== to;
+    });
 }
 
 /** @type {import('next').NextConfig} */
