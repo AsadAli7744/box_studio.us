@@ -2,6 +2,7 @@ import '../src/index.css';
 import Layout from '../src/components/Layout';
 import LoadingProviderGate from '../src/components/LoadingProviderGate';
 import AnalyticsGate from '../src/components/AnalyticsGate';
+import ClientErrorBoundary from '../src/components/ClientErrorBoundary';
 import { CatalogProvider } from '../src/context/CatalogContext';
 import { RequestProvider } from '../src/context/RequestContext';
 import { getPublicCatalog } from '../src/server/publicCatalog';
@@ -72,13 +73,15 @@ export default async function RootLayout({ children }) {
       </head>
       <body suppressHydrationWarning>
         <noscript>Some interactive features on Box Studio need JavaScript.</noscript>
-        <CatalogProvider initialCatalog={catalog}>
-          <RequestProvider>
-            <LoadingProviderGate>
-              <Layout>{children}</Layout>
-            </LoadingProviderGate>
-          </RequestProvider>
-        </CatalogProvider>
+        <ClientErrorBoundary>
+          <CatalogProvider initialCatalog={catalog}>
+            <RequestProvider>
+              <LoadingProviderGate>
+                <Layout>{children}</Layout>
+              </LoadingProviderGate>
+            </RequestProvider>
+          </CatalogProvider>
+        </ClientErrorBoundary>
         <AnalyticsGate />
       </body>
     </html>

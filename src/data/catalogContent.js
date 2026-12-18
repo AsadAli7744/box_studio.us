@@ -88,14 +88,18 @@ function imagePath(value) {
   return '';
 }
 
-function cleanFaqs(list) {
+function cleanFaqs(list, { strict = false } = {}) {
   if (!Array.isArray(list)) return [];
   const faqs = [];
   for (const item of list) {
     const q = cleanText(item?.q, 300);
     const a = cleanText(item?.a, 2000);
     if (!q && !a) continue;
-    if (!q || !a) throw new Error('Finish each question and answer.');
+    if (!q || !a) {
+      // Incomplete CMS rows must not crash the public site.
+      if (strict) throw new Error('Finish each question and answer.');
+      continue;
+    }
     faqs.push({
       q,
       a,
@@ -105,7 +109,10 @@ function cleanFaqs(list) {
       aFontSize: normalizeFontSizePx(item?.aFontSize),
     });
   }
-  if (faqs.length > 24) throw new Error('Use 24 questions or fewer.');
+  if (faqs.length > 24) {
+    if (strict) throw new Error('Use 24 questions or fewer.');
+    return faqs.slice(0, 24);
+  }
   return faqs;
 }
 
@@ -1005,9 +1012,8 @@ export function blankHeroSlide() {
 function pagePath(value, fallback) {
   const src = String(value || '').trim();
   if (!src) return fallback;
-  if (!/^\/[a-zA-Z0-9/_-]*$/.test(src)) {
-    throw new Error('Hero button links must start with / and use a site path.');
-  }
+  // Invalid CMS links must fall back — never crash homepage hydration.
+  if (!/^\/[a-zA-Z0-9/_-]*$/.test(src)) return fallback;
   return src;
 }
 
@@ -1415,26 +1421,83 @@ export function normalizeCatalog(input) {
   return { home, about, heroSlides, products, industries };
 }
 
+function safeNormalizeIndustries(input) {
+  try {
+    return normalizeIndustries(input);
+  } catch (error) {
+    console.error('normalizeIndustries failed in presentCatalog', error);
+    const list = Array.isArray(input) ? input : [];
+    return list
+      .map((raw, index) => ({
+        slug: slugify(raw?.slug || raw?.name) || `industry-${index + 1}`,
+        name: cleanText(raw?.name, 120) || `Industry ${index + 1}`,
+        title: cleanText(raw?.title, 160) || cleanText(raw?.name, 120) || `Industry ${index + 1}`,
+        pathSlug: slugify(raw?.pathSlug || raw?.slug || raw?.name) || `industry-${index + 1}`,
+        metaTitle: cleanText(raw?.metaTitle, 160),
+        metaDescription: cleanText(raw?.metaDescription, 360),
+        keywords: cleanText(raw?.keywords, 500),
+        heroBg: normalizeIndustryColor(raw?.heroBg, '#f2efed'),
+        image: imagePath(raw?.image) || cleanText(raw?.image, 300) || '/images/cat-all.jpg',
+        alt: cleanText(raw?.alt, 240) || 'Packaging from Box Studio',
+        intro: cleanText(raw?.intro, 1200),
+        descriptionHeading: cleanText(raw?.descriptionHeading, 200),
+        descriptionParagraphs: Array.isArray(raw?.descriptionParagraphs) ? raw.descriptionParagraphs : [],
+        titleTag: 'h1',
+        introTag: 'p',
+        descriptionHeadingTag: 'h2',
+        titleFontSize: '',
+        introFontSize: '',
+        descriptionHeadingFontSize: '',
+        faqs: cleanFaqs(raw?.faqs),
+        listed: raw?.listed !== false,
+      }))
+      .filter((item) => item.slug && item.name);
+  }
+}
+
+function safeNormalizeHomePage(input) {
+  try {
+    return input ? normalizeHomePage(input) : DEFAULT_HOME_PAGE;
+  } catch (error) {
+    console.error('normalizeHomePage failed in presentCatalog', error);
+    return DEFAULT_HOME_PAGE;
+  }
+}
+
+function safeNormalizeAboutPage(input) {
+  try {
+    return input ? normalizeAboutPage(input) : DEFAULT_ABOUT_PAGE;
+  } catch (error) {
+    console.error('normalizeAboutPage failed in presentCatalog', error);
+    return DEFAULT_ABOUT_PAGE;
+  }
+}
+
 export function presentCatalog(doc) {
-  const industries = normalizeIndustries(doc.industries).map((industry) => ({
+  const source = doc && typeof doc === 'object' ? doc : {};
+  const industries = safeNormalizeIndustries(source.industries).map((industry) => ({
     ...industry,
-    descriptionParagraphs: industry.descriptionParagraphs.map((item) => (
+    descriptionParagraphs: (Array.isArray(industry.descriptionParagraphs) ? industry.descriptionParagraphs : []).map((item) => (
       typeof item === 'string' ? item : { ...item }
     )),
-    faqs: industry.faqs.map((item) => ({ ...item })),
+    faqs: (Array.isArray(industry.faqs) ? industry.faqs : []).map((item) => ({ ...item })),
   }));
   const byIndustry = new Map(industries.map((industry) => [industry.slug, industry]));
 
-  const products = doc.products
-    .filter((record) => !EXCLUDED_PRODUCT_SLUGS.has(slugify(record?.slug)))
+  const products = (Array.isArray(source.products) ? source.products : [])
+    .filter((record) => record && !EXCLUDED_PRODUCT_SLUGS.has(slugify(record?.slug)))
     .map((record) => {
       const structure = getProduct(record.structure);
       const industrySlug = record.industry
         || industrySlugFromCategory(record.category)
         || '';
       const industry = byIndustry.get(industrySlug);
+      const images = Array.isArray(record.images) ? record.images : [];
+      const sections = Array.isArray(record.sections) ? record.sections : [];
+      const faqs = Array.isArray(record.faqs) ? record.faqs : [];
+      const related = Array.isArray(record.related) ? record.related : [];
       return {
-        ...structure,
+        ...(structure || {}),
         slug: record.slug,
         name: record.name,
         industry: industrySlug,
@@ -1447,13 +1510,14 @@ export function presentCatalog(doc) {
         description: record.description,
         meta: record.meta,
         metaTitle: record.metaTitle || '',
+        keywords: record.keywords || '',
         moq: record.moq || '',
-        images: record.images.map((image) => ({ ...image })),
-        sections: record.sections.map((section) => ({ ...section })),
-        faqs: record.faqs.map((item) => ({ ...item })),
-        related: record.related
+        images: images.map((image) => ({ ...image })),
+        sections: sections.map((section) => ({ ...section })),
+        faqs: faqs.map((item) => ({ ...item })),
+        related: related
           .map((link) => ({ ...link }))
-          .filter((link) => !EXCLUDED_PRODUCT_SLUGS.has(link.slug)),
+          .filter((link) => link?.slug && !EXCLUDED_PRODUCT_SLUGS.has(link.slug)),
         showOnHome: Boolean(record.showOnHome),
         syncReciprocal: Boolean(record.syncReciprocal),
         showInProducts: Array.isArray(record.showInProducts) ? [...record.showInProducts] : [],
@@ -1471,22 +1535,26 @@ export function presentCatalog(doc) {
         shortFontSize: record.shortFontSize || '',
         descriptionFontSize: record.descriptionFontSize || '',
       };
-    });
+    })
+    .filter((item) => item.slug && item.name);
 
   return {
-    home: doc.home ? normalizeHomePage(doc.home) : DEFAULT_HOME_PAGE,
-    about: doc.about ? normalizeAboutPage(doc.about) : DEFAULT_ABOUT_PAGE,
-    heroSlides: (doc.heroSlides || []).map((slide) => ({ ...slide })),
+    home: safeNormalizeHomePage(source.home),
+    about: safeNormalizeAboutPage(source.about),
+    heroSlides: (Array.isArray(source.heroSlides) ? source.heroSlides : []).map((slide) => ({ ...slide })),
     products,
     industries,
     getProduct(slug) {
-      return products.find((item) => item.slug === slug);
+      const needle = String(slug || '').trim().toLowerCase();
+      if (!needle) return null;
+      return products.find((item) => item.slug === needle) || null;
     },
     getIndustry(slug) {
       const needle = String(slug || '').trim().toLowerCase();
+      if (!needle) return null;
       return industries.find(
         (item) => item.slug === needle || item.pathSlug === needle,
-      );
+      ) || null;
     },
   };
 }

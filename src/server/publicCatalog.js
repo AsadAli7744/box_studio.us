@@ -39,34 +39,39 @@ async function readBaseCatalog() {
  * - Shop By Material / Style / Others PDP seed
  */
 function withShopByIndustryCatalog(catalog) {
-  const industrySeed = buildShopCatalogSeed();
-  const categorySeed = buildShopCategoryCatalogSeed();
-  const usedSlugs = new Set(industrySeed.products.map((item) => item.slug));
-  const categoryProducts = categorySeed.products.filter((item) => {
-    if (usedSlugs.has(item.slug)) return false;
-    usedSlugs.add(item.slug);
-    return true;
-  });
-  const industrySlugs = new Set(industrySeed.industries.map((item) => item.slug));
-  const categoryIndustries = categorySeed.industries.filter((item) => !industrySlugs.has(item.slug));
+  try {
+    const industrySeed = buildShopCatalogSeed();
+    const categorySeed = buildShopCategoryCatalogSeed();
+    const usedSlugs = new Set(industrySeed.products.map((item) => item.slug));
+    const categoryProducts = categorySeed.products.filter((item) => {
+      if (usedSlugs.has(item.slug)) return false;
+      usedSlugs.add(item.slug);
+      return true;
+    });
+    const industrySlugs = new Set(industrySeed.industries.map((item) => item.slug));
+    const categoryIndustries = categorySeed.industries.filter((item) => !industrySlugs.has(item.slug));
 
-  const industries = normalizeIndustries([
-    ...industrySeed.industries,
-    ...categoryIndustries,
-  ]);
-  const products = normalizeProducts(
-    [...industrySeed.products, ...categoryProducts],
-    industries,
-  );
-  return {
-    ...catalog,
-    industries,
-    products,
-    home: {
-      ...catalog.home,
-      // Keep CMS/home copy, but industry page FAQs stay from seed industries when rendered.
-    },
-  };
+    const industries = normalizeIndustries([
+      ...industrySeed.industries,
+      ...categoryIndustries,
+    ]);
+    const products = normalizeProducts(
+      [...industrySeed.products, ...categoryProducts],
+      industries,
+    );
+    return {
+      ...catalog,
+      industries,
+      products,
+      home: {
+        ...catalog.home,
+        // Keep CMS/home copy, but industry page FAQs stay from seed industries when rendered.
+      },
+    };
+  } catch (error) {
+    console.error('withShopByIndustryCatalog failed; keeping base catalog', error);
+    return catalog;
+  }
 }
 
 /** Public catalog with CMS overlays from Postgres when configured. */

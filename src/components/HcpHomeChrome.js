@@ -91,7 +91,9 @@ export function HcpHomeHeader() {
   const mobileStylesId = useId();
   const mobileMaterialsId = useId();
   const { industries: industryDefs } = useCatalog();
-  const industries = listedIndustries(industryDefs);
+  const industries = listedIndustries(Array.isArray(industryDefs) ? industryDefs : []);
+  const styleMenuItems = Array.isArray(STYLE_MENU_ITEMS) ? STYLE_MENU_ITEMS : [];
+  const materialMenuItems = Array.isArray(MATERIAL_MENU_ITEMS) ? MATERIAL_MENU_ITEMS : [];
   const industryOpen = openMega === 'industry';
   const stylesOpen = openMega === 'styles';
   const materialsOpen = openMega === 'materials';
@@ -351,10 +353,10 @@ export function HcpHomeHeader() {
               >
                 <div className={styles.megaBody}>
                   <div className={styles.categoryGrid}>
-                    {STYLE_MENU_ITEMS.map((style) => (
+                    {styleMenuItems.map((style) => (
                       <Link
                         key={style.slug}
-                        href={style.href}
+                        href={style.href || `/box-by-style#${style.slug}`}
                         onClick={() => setOpenMega(null)}
                       >
                         <CatalogImage
@@ -433,10 +435,10 @@ export function HcpHomeHeader() {
               >
                 <div className={styles.megaBody}>
                   <div className={styles.categoryGrid}>
-                    {MATERIAL_MENU_ITEMS.map((material) => (
+                    {materialMenuItems.map((material) => (
                       <Link
                         key={material.slug}
-                        href={material.href}
+                        href={material.href || `/shop-by-material#${material.slug}`}
                         onClick={() => setOpenMega(null)}
                       >
                         <CatalogImage
@@ -629,10 +631,10 @@ export function HcpHomeHeader() {
             aria-hidden={!mobileStylesOpen}
           >
             <Link href="/box-by-style" onClick={() => setOpen(false)}>All Styles</Link>
-            {STYLE_MENU_ITEMS.map((style) => (
+            {styleMenuItems.map((style) => (
               <Link
                 key={style.slug}
-                href={style.href}
+                href={style.href || `/box-by-style#${style.slug}`}
                 onClick={() => setOpen(false)}
               >
                 {styleMenuLabel(style.title)}
@@ -660,10 +662,10 @@ export function HcpHomeHeader() {
             aria-hidden={!mobileMaterialsOpen}
           >
             <Link href="/shop-by-material" onClick={() => setOpen(false)}>All Materials</Link>
-            {MATERIAL_MENU_ITEMS.map((material) => (
+            {materialMenuItems.map((material) => (
               <Link
                 key={material.slug}
-                href={material.href}
+                href={material.href || `/shop-by-material#${material.slug}`}
                 onClick={() => setOpen(false)}
               >
                 {materialMenuLabel(material.title)}
