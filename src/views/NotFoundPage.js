@@ -11,6 +11,8 @@ export default function NotFoundPage() {
     path: '/404',
     image: absoluteUrl('/images/hero-boxes.jpg'),
     jsonLd: null,
+    noIndex: true,
+    omitCanonical: true,
   });
 
   return (

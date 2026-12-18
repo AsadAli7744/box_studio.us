@@ -160,6 +160,7 @@ export function buildPageMetadata({
   image,
   host,
   noIndex = false,
+  omitCanonical = false,
   keywords,
 }) {
   const url = absoluteSeoUrl(path);
@@ -181,13 +182,15 @@ export function buildPageMetadata({
         .split(',')
         .map((item) => item.trim())
         .filter(Boolean);
+  // Error / noindex pages should not advertise a canonical URL.
+  const skipCanonical = omitCanonical || noIndex;
 
   return {
     title,
     description,
     ...(keywordList.length ? { keywords: keywordList } : {}),
     metadataBase: new URL(siteOrigin()),
-    alternates: { canonical: url },
+    ...(skipCanonical ? { alternates: {} } : { alternates: { canonical: url } }),
     robots,
     openGraph: {
       title,

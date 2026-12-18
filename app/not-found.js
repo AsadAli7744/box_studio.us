@@ -7,15 +7,20 @@ export const metadata = {
     description: 'This Box Studio page is not available.',
     path: '/404',
     noIndex: true,
+    omitCanonical: true,
   }),
+  // Explicit for crawlers — do not inherit layout index/follow.
   robots: {
     index: false,
     follow: false,
+    nocache: true,
     googleBot: {
       index: false,
       follow: false,
+      noimageindex: true,
     },
   },
+  alternates: {},
 };
 
 export default function NotFound() {

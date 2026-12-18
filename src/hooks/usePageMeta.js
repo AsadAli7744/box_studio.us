@@ -17,7 +17,16 @@ function ensureMeta(attribute, key, value) {
  * Client-side meta sync for soft navigations.
  * Server generateMetadata remains the primary crawlable source.
  */
-export function usePageMeta({ title, description, path, image, jsonLd, noIndex = false, keywords }) {
+export function usePageMeta({
+  title,
+  description,
+  path,
+  image,
+  jsonLd,
+  noIndex = false,
+  omitCanonical = false,
+  keywords,
+}) {
   const serialized = jsonLd ? JSON.stringify(jsonLd) : '';
   const keywordValue = Array.isArray(keywords)
     ? keywords.filter(Boolean).join(', ')
@@ -32,7 +41,7 @@ export function usePageMeta({ title, description, path, image, jsonLd, noIndex =
     ensureMeta('property', 'og:type', 'website');
     ensureMeta('property', 'og:site_name', 'Box Studio');
     ensureMeta('property', 'og:locale', 'en_US');
-    ensureMeta('property', 'og:url', absoluteSeoUrl(path));
+    if (path) ensureMeta('property', 'og:url', absoluteSeoUrl(path));
     if (image) ensureMeta('property', 'og:image', image.startsWith('http') ? image : absoluteSeoUrl(image));
     ensureMeta('name', 'twitter:card', 'summary_large_image');
     ensureMeta('name', 'twitter:title', title);
@@ -43,13 +52,19 @@ export function usePageMeta({ title, description, path, image, jsonLd, noIndex =
     const block = noIndex || !indexingAllowed(host);
     ensureMeta('name', 'robots', block ? 'noindex, nofollow, noimageindex' : 'index, follow');
 
-    let canonical = document.head.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    const existingCanonical = document.head.querySelector('link[rel="canonical"]');
+    const skipCanonical = omitCanonical || noIndex;
+    if (skipCanonical) {
+      if (existingCanonical) existingCanonical.remove();
+    } else if (path) {
+      let canonical = existingCanonical;
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', absoluteSeoUrl(path));
     }
-    canonical.setAttribute('href', absoluteSeoUrl(path));
 
     let script = document.getElementById('page-jsonld');
     if (serialized) {
@@ -63,5 +78,5 @@ export function usePageMeta({ title, description, path, image, jsonLd, noIndex =
     } else if (script) {
       script.remove();
     }
-  }, [title, description, path, image, serialized, noIndex, keywordValue]);
+  }, [title, description, path, image, serialized, noIndex, omitCanonical, keywordValue]);
 }
