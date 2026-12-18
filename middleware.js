@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 
 const APEX_HOST = 'boxstudio.us';
-const WWW_ORIGIN = 'https://www.boxstudio.us';
+const WWW_HOST = 'www.boxstudio.us';
+const WWW_ORIGIN = `https://${WWW_HOST}`;
 
 function hostnameOf(host = '') {
   return String(host).split(':')[0].toLowerCase();
@@ -21,17 +22,36 @@ function isStagingHost(host = '') {
   );
 }
 
+function canonicalPath(pathname = '/') {
+  if (!pathname || pathname === '/') return '/';
+  // Keep Next.js default: no trailing slash on content routes.
+  return pathname.length > 1 && pathname.endsWith('/')
+    ? pathname.slice(0, -1)
+    : pathname;
+}
+
+function buildWwwUrl(request) {
+  const path = canonicalPath(request.nextUrl.pathname);
+  const search = request.nextUrl.search || '';
+  return new URL(`${path}${search}`, WWW_ORIGIN);
+}
+
 export function middleware(request) {
   const host = request.headers.get('host') || '';
   const hostname = hostnameOf(host);
+  const proto = (request.headers.get('x-forwarded-proto') || request.nextUrl.protocol || 'https')
+    .replace(':', '')
+    .toLowerCase();
 
-  // Permanent apex → www for every path (not only /).
+  // Apex must permanently redirect to https://www while preserving the full path + query.
+  // This only works when DNS for boxstudio.us points at Railway (not GoDaddy/AWS forwarding).
   if (hostname === APEX_HOST) {
-    const destination = new URL(
-      `${request.nextUrl.pathname}${request.nextUrl.search}`,
-      WWW_ORIGIN,
-    );
-    return NextResponse.redirect(destination, 301);
+    return NextResponse.redirect(buildWwwUrl(request), 301);
+  }
+
+  // Force HTTPS on www when a proxy still delivers plain HTTP.
+  if (hostname === WWW_HOST && proto === 'http') {
+    return NextResponse.redirect(buildWwwUrl(request), 301);
   }
 
   const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING;
