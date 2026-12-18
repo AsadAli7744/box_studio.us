@@ -3,6 +3,9 @@ import HighlightArticlePage from '../../../src/views/HighlightArticlePage';
 import { getHighlight, highlightCards } from '../../../src/data/highlights';
 import { absoluteSeoUrl, buildPageMetadata } from '../../../src/lib/seo';
 
+/** Unknown update slugs must hard-404 (no soft 200 not-found prerenders). */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return highlightCards.map((item) => ({ slug: item.slug }));
 }

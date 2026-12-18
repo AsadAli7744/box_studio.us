@@ -163,7 +163,17 @@ export function buildPageMetadata({
   keywords,
 }) {
   const url = absoluteSeoUrl(path);
-  const robots = noIndex ? robotsDirective('staging.invalid') : robotsDirective(host);
+  // noIndex must win even when NEXT_PUBLIC_ALLOW_INDEXING=true on production.
+  const robots = noIndex
+    ? {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      }
+    : robotsDirective(host);
   const ogImage = image ? (image.startsWith('http') ? image : absoluteSeoUrl(image)) : absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp');
   const keywordList = Array.isArray(keywords)
     ? keywords.filter(Boolean)

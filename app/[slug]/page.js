@@ -4,6 +4,13 @@ import { getPublicCatalog } from '../../src/server/publicCatalog';
 import { buildPageMetadata } from '../../src/lib/seo';
 import EntryPage from './entry';
 
+/**
+ * Only paths from generateStaticParams are valid.
+ * Unknown slugs must 404 at the routing layer — otherwise Next can stream a soft 200
+ * (x-nextjs-prerender) with the not-found UI, which Google treats as a soft 404.
+ */
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const catalog = await getPublicCatalog();
   return [
