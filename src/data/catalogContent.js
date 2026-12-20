@@ -135,6 +135,7 @@ export function blankIndustry() {
     metaDescription: '',
     heroBg: '#f2efed',
     image: '/images/cat-all.jpg',
+    heroImage: '/images/cat-all.jpg',
     alt: '',
     intro: '',
     descriptionHeading: '',
@@ -949,6 +950,14 @@ export function normalizeIndustries(input) {
       keywords: cleanText(raw?.keywords, 500) || fallback.keywords || '',
       heroBg: normalizeIndustryColor(raw?.heroBg, fallback.heroBg || '#f2efed'),
       image: imagePath(raw?.image) || cleanText(raw?.image, 300) || fallback.image || '/images/cat-all.jpg',
+      heroImage:
+        imagePath(raw?.heroImage)
+        || cleanText(raw?.heroImage, 300)
+        || fallback.heroImage
+        || imagePath(raw?.image)
+        || cleanText(raw?.image, 300)
+        || fallback.image
+        || '/images/cat-all.jpg',
       alt: cleanText(raw?.alt, 240) || fallback.alt || `${title} from Box Studio`,
       intro: cleanText(raw?.intro, 1200) || fallback.intro || '',
       descriptionHeading: cleanText(raw?.descriptionHeading, 200) || fallback.descriptionHeading || '',
@@ -1438,6 +1447,12 @@ function safeNormalizeIndustries(input) {
         keywords: cleanText(raw?.keywords, 500),
         heroBg: normalizeIndustryColor(raw?.heroBg, '#f2efed'),
         image: imagePath(raw?.image) || cleanText(raw?.image, 300) || '/images/cat-all.jpg',
+        heroImage:
+          imagePath(raw?.heroImage)
+          || cleanText(raw?.heroImage, 300)
+          || imagePath(raw?.image)
+          || cleanText(raw?.image, 300)
+          || '/images/cat-all.jpg',
         alt: cleanText(raw?.alt, 240) || 'Packaging from Box Studio',
         intro: cleanText(raw?.intro, 1200),
         descriptionHeading: cleanText(raw?.descriptionHeading, 200),

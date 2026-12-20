@@ -57,7 +57,7 @@ export default function BoxesPage({
   const industryIntro = industry
     ? (industry.intro || `Browse custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.`)
     : '';
-  const industryImage = industry?.image || '/images/Premium products in six elegant arches.png';
+  const industryImage = industry?.heroImage || industry?.image || '/images/Premium products in six elegant arches.png';
   const industryAlt = industry?.alt || `${title} from Box Studio`;
   const industryHeroBg = industry?.heroBg || '#f2efed';
 

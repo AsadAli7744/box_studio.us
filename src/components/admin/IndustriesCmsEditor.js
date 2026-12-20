@@ -897,17 +897,17 @@ export default function IndustriesCmsEditor() {
                   </div>
                   <EditableImage
                     className={`catalog-industry-hero-media ${styles.detailHeroImage}`}
-                    src={industry.image || ''}
+                    src={industry.heroImage || industry.image || ''}
                     alt={industry.alt || ''}
                     busy={uploadingKey === `detail-${selectedIndex}`}
                     onReplace={async (file) => {
                       try {
-                        patchIndustry(selectedIndex, { image: await uploadImage(file, `detail-${selectedIndex}`) });
+                        patchIndustry(selectedIndex, { heroImage: await uploadImage(file, `detail-${selectedIndex}`) });
                       } catch (uploadError) {
                         setError(uploadError.message);
                       }
                     }}
-                    onRemove={() => patchIndustry(selectedIndex, { image: '' })}
+                    onRemove={() => patchIndustry(selectedIndex, { heroImage: '' })}
                   />
                 </section>
 

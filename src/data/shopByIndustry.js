@@ -31,6 +31,7 @@ function slugify(value) {
  *   title: string,
  *   blurb: string,
  *   image: string,
+ *   heroImage?: string,
  *   heroBg: string,
  *   products: ShopProductSeed[],
  * }} ShopIndustrySeed */
@@ -43,7 +44,8 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Cosmetics & Skincare Packaging',
     blurb:
       'Core market for premium folding cartons, rigid boxes, labels, bags and coordinated packaging sets.',
-    image: '/images/industries/cosmetic packaging.webp',
+    image: '/images/industries/cosmetic packaging.jpg',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/cosmetic-packaging-8x7.webp',
     heroBg: '#f4ebe8',
     products: [
       { name: 'Cosmetic Packaging Boxes', note: 'Main industry landing page for cosmetic brands.' },
@@ -64,6 +66,7 @@ export const SHOP_BY_INDUSTRY = [
     blurb:
       'Dedicated applications for color cosmetics where product dimensions and presentation differ from general skincare.',
     image: '/images/industries/luxury makeup.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/luxury-makeup-8x7.webp',
     heroBg: '#f1ebe8',
     products: [
       { name: 'Makeup Packaging Boxes', note: 'Main makeup packaging page.' },
@@ -83,6 +86,7 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Hair Care Packaging',
     blurb: 'Packaging for hair-care brands, salon ranges and treatment collections.',
     image: '/images/industries/haircare packaging.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/haircare-packaging-8x7.webp',
     heroBg: '#e9f3f7',
     products: [
       { name: 'Hair Care Packaging Boxes', note: 'Main category.' },
@@ -102,6 +106,7 @@ export const SHOP_BY_INDUSTRY = [
     blurb:
       'Perfume, fragrance and essential-oil applications kept together at industry level when separate landing pages are not required.',
     image: '/images/industries/fragrance perfume packaging.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/fragrance-perfume-packaging-8x7.webp',
     heroBg: '#efeaf6',
     products: [
       { name: 'Perfume Packaging Boxes', note: 'Main fragrance page.' },
@@ -121,6 +126,7 @@ export const SHOP_BY_INDUSTRY = [
     blurb:
       'Paper-based takeaway and delivery packaging. Food-contact suitability must be verified for each construction.',
     image: '/images/industries/food-restaurant-packaging.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/food-restaurant-packaging-8x7.webp',
     heroBg: '#f1efe6',
     products: [
       { name: 'Pizza Boxes', note: 'Standard and custom printed pizza cartons.' },
@@ -142,7 +148,8 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Bakery & Desserts Packaging',
     blurb:
       'Separate from general restaurant packaging because cake, pastry and bakery formats have distinct structures and buyer intent.',
-    image: '/images/industries/food-restaurant-packaging.webp',
+    image: '/images/industries/Bakery & Desserts.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/bakery-desserts-8x7.webp',
     heroBg: '#f5efe6',
     products: [
       { name: 'Cake Boxes', note: 'Whole cake and celebration cake cartons.' },
@@ -164,7 +171,7 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Chocolate, Confectionery & Sweets',
     title: 'Chocolate, Confectionery & Sweets Packaging',
     blurb: 'Premium gifting and retail packaging for chocolate and confectionery brands.',
-    image: '/images/industries/food-restaurant-packaging.webp',
+    image: '/images/industries/chocolate-confectionery-sweets.webp',
     heroBg: '#f3ebe3',
     products: [
       { name: 'Chocolate Packaging Boxes', note: 'Main chocolate packaging page.' },
@@ -182,7 +189,8 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Coffee, Tea & Packaged Food Packaging',
     blurb:
       'Secondary paper packaging for packaged food brands. Do not imply direct food-contact performance without confirmation.',
-    image: '/images/industries/food-restaurant-packaging.webp',
+    image: '/images/industries/coffee-tea-packaged-food.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/coffee-tea-packaged-food-8x7.webp',
     heroBg: '#efe7df',
     products: [
       { name: 'Coffee Packaging Boxes', note: 'Secondary cartons and gift packaging.' },
@@ -203,7 +211,8 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Health, Wellness & Supplements',
     title: 'Health, Wellness & Supplements Packaging',
     blurb: 'Secondary packaging for wellness and nutrition brands.',
-    image: '/images/industries/health and pharma.webp',
+    image: '/images/industries/health-wellness-supplements.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/health-wellness-supplements-8x7.webp',
     heroBg: '#eaf1ea',
     products: [
       { name: 'Health Supplement Packaging Boxes', note: 'Main category.' },
@@ -225,7 +234,8 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Pharmaceutical & Healthcare Packaging',
     blurb:
       'Focus on secondary cartons, labels and inserts. Avoid unsupported claims of medical-grade certification or regulatory compliance.',
-    image: '/images/industries/health and pharma.webp',
+    image: '/images/industries/pharmaceutical-healthcare.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/pharmaceutical-healthcare-8x7.webp',
     heroBg: '#e8eef6',
     products: [
       { name: 'Pharmaceutical Folding Cartons', note: 'Main category.' },
@@ -249,7 +259,8 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Apparel, Fashion & Textiles',
     title: 'Apparel, Fashion & Textiles Packaging',
     blurb: 'Cross-sell boxes with bags, tags, labels and tissue.',
-    image: '/images/industries/luxury makeup.webp',
+    image: '/images/industries/apparel-fashion-textiles.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/apparel-fashion-textiles-8x7.webp',
     heroBg: '#f1ebe8',
     products: [
       { name: 'Apparel Packaging Boxes', note: 'Main category.' },
@@ -272,7 +283,8 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Jewelry, Watches & Accessories',
     title: 'Jewelry, Watches & Accessories Packaging',
     blurb: 'Premium presentation packaging and printed accessories.',
-    image: '/images/industries/closing/reale-minis-gift-set.jpg',
+    image: '/images/industries/jewelry-watches-accessories.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/jewelry-watches-accessories-8x7.webp',
     heroBg: '#f2eef6',
     products: [
       { name: 'Jewelry Packaging Boxes', note: 'Main category.' },
@@ -290,7 +302,8 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Gifts, Corporate & Promotional',
     title: 'Gifts, Corporate & Promotional Packaging',
     blurb: 'Cross-industry gift packaging for brands, events and campaigns.',
-    image: '/images/industries/closing/collagen-beauty-gift-set.jpg',
+    image: '/images/industries/gifts-corporate-promotional.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/gifts-corporate-promotional-8x7.webp',
     heroBg: '#f5efe8',
     products: [
       { name: 'Luxury Gift Boxes', note: 'Main category.' },
@@ -309,7 +322,8 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Candles, Home Fragrance & Homeware',
     title: 'Candles, Home Fragrance & Homeware Packaging',
     blurb: 'A strong packaging market with rigid boxes, cartons, inserts and labels.',
-    image: '/images/industries/closing/pastel-creams-folding-cartons.jpg',
+    image: '/images/industries/candles-home-fragrance-homeware.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/candles-home-fragrance-homeware-8x7.webp',
     heroBg: '#f5efe6',
     products: [
       { name: 'Candle Packaging Boxes', note: 'Main category.' },
@@ -330,7 +344,8 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Electronics & Tech Accessories Packaging',
     blurb:
       'Protective secondary packaging and presentation cartons. Do not imply electronics cushioning testing unless available.',
-    image: '/images/cat-all.jpg',
+    image: '/images/industries/electronics-tech-accessories.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/electronics-tech-accessories-8x7.webp',
     heroBg: '#e9eef2',
     products: [
       { name: 'Electronics Packaging Boxes', note: 'Main category.' },
@@ -349,7 +364,8 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Toys, Games & Collectibles',
     title: 'Toys, Games & Collectibles Packaging',
     blurb: 'Retail cartons and presentation packaging.',
-    image: '/images/industries/closing/collagen-beauty-gift-set.jpg',
+    image: '/images/industries/toys-games-collectibles.webp',
+    heroImage: '/images/industries/box-studio-industry-heroes-8x7/toys-games-collectibles-8x7.webp',
     heroBg: '#f5efe8',
     products: [
       { name: 'Toy Packaging Boxes', note: 'Main category.' },
@@ -534,6 +550,7 @@ export function getShopIndustryDefinitions() {
       metaDescription: buildIndustryMetaDescription(industry.name, industry.blurb, productNames),
       keywords: buildIndustryKeywords(industry.name, productNames).join(', '),
       image: industry.image,
+      heroImage: industry.heroImage || industry.image,
       heroBg: industry.heroBg,
       pathSlug: industryPathSlugFromName(industry.name),
       listed: true,
@@ -580,6 +597,7 @@ export function buildShopCatalogSeed() {
       keywords: (seo.keywords || buildIndustryKeywords(industry.name, productNames)).join(', '),
       heroBg: industry.heroBg,
       image: industry.image,
+      heroImage: industry.heroImage || industry.image,
       alt: `${industry.title} from Box Studio`,
       listed: true,
       intro: clipSeoText(

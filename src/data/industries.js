@@ -207,6 +207,7 @@ export function getDefaultIndustryRecords() {
       metaDescription: '',
       heroBg: industry.heroBg || '#f2efed',
       image: industry.image || '/images/cat-all.jpg',
+      heroImage: industry.heroImage || industry.image || '/images/cat-all.jpg',
       alt: `${industry.title || industry.name} from Box Studio`,
       listed: industry.listed !== false,
       intro: `Browse custom ${String(industry.name || '').toLowerCase()} packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.`,
@@ -247,6 +248,7 @@ export function buildIndustryGroups(industryDefs = INDUSTRY_DEFINITIONS) {
       href: `/${pathSlug}`,
       filterHref: `/${pathSlug}`,
       image: industry.image || '/images/cat-all.jpg',
+      heroImage: industry.heroImage || industry.image || '/images/cat-all.jpg',
       alt: industry.alt || `${title} from Box Studio`,
       listed: industry.listed !== false,
     };
