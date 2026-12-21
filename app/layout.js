@@ -1,3 +1,4 @@
+import { GoogleTagManager } from '@next/third-parties/google';
 import '../src/index.css';
 import Layout from '../src/components/Layout';
 import LoadingProviderGate from '../src/components/LoadingProviderGate';
@@ -57,6 +58,7 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="en" suppressHydrationWarning>
+      <GoogleTagManager gtmId="GTM-N8STDSL9" />
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -72,6 +74,15 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-N8STDSL9"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <noscript>Some interactive features on Box Studio need JavaScript.</noscript>
         <ClientErrorBoundary>
           <CatalogProvider initialCatalog={catalog}>
