@@ -7,7 +7,7 @@ import { breadcrumbJson } from '../components/Breadcrumbs';
 import ProductSpecsSection from '../components/ProductSpecsSection';
 import RelatedSlider from '../components/RelatedSlider';
 import { trackEvent } from '../components/Analytics';
-import { getFinish, getInsert, getMaterial } from '../data/catalog';
+import { finishes, getFinish, getInsert, getMaterial, materials } from '../data/catalog';
 import { buildProductSeoGuide, getProductCommerceNotes } from '../data/productSeoGuide';
 import { absoluteUrl, site } from '../data/site';
 import { useCatalog } from '../context/CatalogContext';
@@ -552,11 +552,8 @@ export default function ProductPage() {
       ? product.meta || productTitleLead(product) || product.short
       : 'This box is not available.',
     path: product ? `/${product.slug}` : '/industries',
-    image: product ? absoluteUrl(product.images[0].src) : undefined,
-    keywords:
-      product?.keywords
-      || seoGuide?.searchPhrases?.slice(0, 16).join(', ')
-      || undefined,
+    image: product ? absoluteUrl(product.ogImage || product.images[0].src) : undefined,
+    ogType: product ? 'product' : 'website',
     jsonLd: product
       ? {
           '@context': 'https://schema.org',
@@ -607,11 +604,27 @@ export default function ProductPage() {
     product.applications?.[0],
     site.name,
   ].filter(Boolean);
+  const materialOptions = (product.materialIds || [])
+    .map((id) => getMaterial(id))
+    .filter(Boolean);
+  const finishOptions = (product.finishIds || [])
+    .map((id) => getFinish(id))
+    .filter(Boolean);
+  const visibleMaterials = materialOptions.length ? materialOptions : materials;
+  const visibleFinishes = finishOptions.length ? finishOptions : finishes;
+  const selectedFinishIds = Array.isArray(quote.finishIds) ? quote.finishIds : [];
 
   function setField(key, value) {
     updateQuote({ [key]: value, prepared: false });
     setSubmitError('');
     setSubmitted(false);
+  }
+
+  function toggleFinish(id) {
+    const next = selectedFinishIds.includes(id)
+      ? selectedFinishIds.filter((item) => item !== id)
+      : [...selectedFinishIds.filter((item) => item !== 'advice'), id];
+    setField('finishIds', next);
   }
 
   function onArtwork(list) {
@@ -638,10 +651,18 @@ export default function ProductPage() {
     else if (!Number.isInteger(quantityNumber) || quantityNumber < 1000) {
       next.quantity = 'Minimum order quantity is 1,000 pcs.';
     }
+    const materialChoice = String(quote.materialId || '').trim();
+    if (!materialChoice) next.material = 'Select a board or material.';
+    if (!selectedFinishIds.length) next.finish = 'Select at least one finish.';
     setErrors(next);
     setSubmitError('');
     if (Object.keys(next).length || fileErrors.length) return;
 
+    const material = getMaterial(materialChoice);
+    const materialName = materialChoice === 'advice' ? 'I need advice' : material?.name || '';
+    const finishNames = selectedFinishIds.includes('advice')
+      ? 'I need advice'
+      : selectedFinishIds.map((id) => getFinish(id)?.name).filter(Boolean).join(', ');
     const notesWithBrief = [
       quote.notes.trim(),
       `Product: ${product.name}`,
@@ -653,8 +674,8 @@ export default function ProductPage() {
     const draftForSummary = {
       ...quote,
       notes: notesWithBrief,
-      finishIds: [],
-      materialId: '',
+      finishIds: selectedFinishIds.filter((id) => id !== 'advice'),
+      materialId: materialChoice === 'advice' ? '' : materialChoice,
       length: '',
       width: '',
       height: '',
@@ -676,10 +697,10 @@ export default function ProductPage() {
         formData.append('height', '');
         formData.append('unit', quote.unit || 'mm');
         formData.append('dimensionsUnsure', '1');
-        formData.append('materialId', '');
-        formData.append('materialName', '');
-        formData.append('finishIds', '');
-        formData.append('finishNames', '');
+        formData.append('materialId', materialChoice === 'advice' ? '' : materialChoice);
+        formData.append('materialName', materialName);
+        formData.append('finishIds', selectedFinishIds.filter((id) => id !== 'advice').join(','));
+        formData.append('finishNames', finishNames);
         formData.append('sampleRequest', '0');
         formData.append('notes', notesWithBrief);
         formData.append('productSlug', product.slug);
@@ -840,6 +861,54 @@ export default function ProductPage() {
                     {fileErrors.length ? <small className="is-error">{fileErrors[0]}</small> : null}
                   </div>
                 </div>
+
+                <label className="product-hero-notes">
+                  Board or material *
+                  <select
+                    name="materialId"
+                    value={quote.materialId || ''}
+                    onChange={(event) => setField('materialId', event.target.value)}
+                  >
+                    <option value="">Select a board or material</option>
+                    {visibleMaterials.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name}
+                      </option>
+                    ))}
+                    <option value="advice">I need advice</option>
+                  </select>
+                  {errors.material ? <small>{errors.material}</small> : null}
+                </label>
+
+                <fieldset className="product-hero-finishes">
+                  <legend>Finish *</legend>
+                  <div className="product-hero-finish-grid">
+                    {visibleFinishes.map((item) => (
+                      <label key={item.id} className="product-hero-check">
+                        <input
+                          type="checkbox"
+                          checked={selectedFinishIds.includes(item.id)}
+                          onChange={() => toggleFinish(item.id)}
+                        />
+                        <span>{item.name}</span>
+                      </label>
+                    ))}
+                    <label className="product-hero-check">
+                      <input
+                        type="checkbox"
+                        checked={selectedFinishIds.includes('advice')}
+                        onChange={() =>
+                          setField(
+                            'finishIds',
+                            selectedFinishIds.includes('advice') ? [] : ['advice'],
+                          )
+                        }
+                      />
+                      <span>I need advice</span>
+                    </label>
+                  </div>
+                  {errors.finish ? <small>{errors.finish}</small> : null}
+                </fieldset>
 
                 <label className="product-hero-notes">
                   Additional information

@@ -19,6 +19,10 @@ export default function HighlightArticlePage({ article }) {
     description: article.subtitle,
     path: `/updates/${article.slug}`,
     image: absoluteUrl(article.heroImage),
+    ogType: 'article',
+    publishedTime: article.publishedAt,
+    modifiedTime: article.modifiedAt || article.publishedAt,
+    author: article.author,
   });
 
   return (

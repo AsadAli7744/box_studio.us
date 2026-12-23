@@ -14,6 +14,7 @@ import {
   buildProductSeoShort,
   clipSeoText,
 } from './seoContent.js';
+import { productOgImagePath, resolveProductImage } from './productImages.js';
 
 export const CATEGORY_PLACEHOLDER_IMAGE = '/images/box-styles/style-diagram.jpg';
 
@@ -157,8 +158,16 @@ function buildProduct({
   materialIds = ['paperboard', 'kraft-board'],
   finishIds = ['matte', 'gloss', 'foil', 'emboss', 'spot-uv'],
   insertIds = ['none', 'cradle', 'dividers', 'tissue', 'advice'],
+  image,
 }) {
   const detail = String(note || '').trim();
+  const mainImage = resolveProductImage({
+    name,
+    slug,
+    structure,
+    preferred: image,
+    fallback: CATEGORY_PLACEHOLDER_IMAGE,
+  });
   return {
     slug,
     name,
@@ -172,10 +181,11 @@ function buildProduct({
     description: buildProductSeoDescription(name, industryName, detail),
     images: [
       {
-        src: CATEGORY_PLACEHOLDER_IMAGE,
+        src: mainImage,
         alt: `${name} — custom printed packaging from Box Studio`,
       },
     ],
+    ogImage: productOgImagePath(slug),
     sections: [
       {
         heading: 'When this packaging fits',
@@ -324,6 +334,7 @@ function buildMaterialProducts() {
         'Print-ready surfaces where coated stocks apply',
         'Optional wraps, windows, and inserts',
       ],
+      image: item.image,
     });
   });
 }
@@ -351,6 +362,7 @@ function buildStyleProducts() {
         'Optional windows, hang tabs, or inserts where the style allows',
         'Print and finishing options confirmed on proof',
       ],
+      image: item.image,
     });
   });
 }
@@ -383,6 +395,7 @@ function buildOtherProducts() {
       materialIds: ['paperboard', 'kraft-board'],
       finishIds: ['matte', 'gloss', 'foil', 'spot-uv'],
       insertIds: ['none', 'advice'],
+      image: item.image,
     });
   });
 }

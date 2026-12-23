@@ -6,14 +6,7 @@ export const metadata = buildPageMetadata({
   description:
     'Shop custom packaging by industry — cosmetics & skincare, makeup, hair care, fragrance, foodservice, bakery, chocolate, healthcare, and more. Open a path and request a quote.',
   path: '/industries',
-  image: absoluteSeoUrl('/images/Premium products in six elegant arches.png'),
-  keywords: [
-    'shop by industry packaging',
-    'custom packaging by industry',
-    'cosmetic packaging',
-    'food packaging boxes',
-    'healthcare packaging boxes',
-  ],
+  image: absoluteSeoUrl('/images/premium-products-in-six-elegant-arches.png'),
 });
 
 export default function Page() {

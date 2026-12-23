@@ -74,8 +74,8 @@ export function normalizeFontSizePx(value) {
 function imagePath(value) {
   const src = String(value || '').trim();
   if (!src || src.includes('..')) return '';
-  // Allow nested public image paths, including spaces used by existing assets.
-  if (/^\/(images|assets)\/[a-zA-Z0-9._\-/ ]+$/.test(src)) return src;
+  // Nested public image paths use lowercase-hyphen filenames.
+  if (/^\/(images|assets)\/[a-zA-Z0-9._\-/]+$/.test(src)) return src;
   // Allow absolute HTTPS URLs (S3 / CloudFront CMS uploads).
   if (/^https:\/\//i.test(src) && src.length <= 500) {
     try {
@@ -151,7 +151,7 @@ export const DEFAULT_INDUSTRIES_PAGE = {
   copy: 'Packaging shaped around the product it holds. Browse by industry, then open the formats that fit your brand and production needs.',
   ctaLabel: 'Start a project',
   ctaHref: '/quote',
-  image: '/images/Premium products in six elegant arches.png',
+  image: '/images/premium-products-in-six-elegant-arches.png',
   imageAlt: 'Custom packaging across cosmetics, skincare, fragrance, healthcare and food.',
   faqs: INDUSTRY_PAGE_FAQS,
 };
@@ -361,7 +361,7 @@ export const DEFAULT_HOME_PAGE = {
     bannerLinkText: 'View all industries',
     bannerLinkHref: '/industries',
     mobileHeadline: 'Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.',
-    mobileImage: '/images/Premium products in six elegant arches.png',
+    mobileImage: '/images/premium-products-in-six-elegant-arches.png',
     mobileImageAlt: 'Custom packaging across beauty, food, healthcare, and retail industries.',
   },
   showcaseSection: {
@@ -425,28 +425,28 @@ export const DEFAULT_HOME_PAGE = {
       {
         title: 'Design Comes Free',
         text: 'Custom, brand-focused packaging design at no extra cost.',
-        image: '/images/why us/design.png',
+        image: '/images/why-us/design.png',
         imageAlt: 'Custom packaging design with dieline and foil-stamped box',
         icon: 'pen',
       },
       {
         title: 'In-House Production',
         text: 'Complete control for consistent quality and faster turnaround.',
-        image: '/images/why us/manufacturing.png',
+        image: '/images/why-us/manufacturing.png',
         imageAlt: 'In-house packaging manufacturing equipment',
         icon: 'layers',
       },
       {
         title: 'Premium Packaging, Better Value',
         text: 'Global quality with competitive manufacturing costs.',
-        image: '/images/why us/production_design.png',
+        image: '/images/why-us/production-design.png',
         imageAlt: 'BoxStudio branded custom packaging',
         icon: '',
       },
       {
         title: 'Global Order Support',
         text: 'Reliable shipping and export assistance to the US and worldwide.',
-        image: '/images/why us/global.png',
+        image: '/images/why-us/global.png',
         imageAlt: 'Global shipping and order support',
         icon: 'globe',
       },
@@ -525,9 +525,9 @@ export const DEFAULT_HOME_PAGE = {
     linkHref: '/about',
     gallery: [],
     images: [
-      '/images/what we do/Brow Obsession premium carton flatlay-4.webp',
-      '/images/what we do/Aqua Skincare Carton Quartet-1.webp',
-      '/images/what we do/Honey-Gold Art Deco Cosmetic Packaging-3.webp',
+      '/images/what-we-do/brow-obsession-premium-carton-flatlay-4.webp',
+      '/images/what-we-do/aqua-skincare-carton-quartet-1.webp',
+      '/images/what-we-do/honey-gold-art-deco-cosmetic-packaging-3.webp',
     ],
     imagesAlt: 'A collection of premium custom cosmetic and skincare packaging.',
   },
@@ -542,9 +542,9 @@ export const DEFAULT_HOME_PAGE = {
     linkText: 'Find out more',
     linkHref: '/beautiful-future',
     images: [
-      '/images/beautiful future/mmckewtrojgeinzxiw4j.webp',
-      '/images/beautiful future/Drift beauty cartons on ivory stone-6.webp',
-      '/images/beautiful future/ioxxesfonf8hzb05og3z.webp',
+      '/images/beautiful-future/mmckewtrojgeinzxiw4j.webp',
+      '/images/beautiful-future/drift-beauty-cartons-on-ivory-stone-6.webp',
+      '/images/beautiful-future/ioxxesfonf8hzb05og3z.webp',
     ],
     alt: 'A refined collection of modern beauty packaging.',
   },
@@ -559,11 +559,11 @@ export const DEFAULT_HOME_PAGE = {
     linkText: 'Explore Packaging Design Trends',
     linkHref: '/trends',
     images: [
-      '/images/trends/Paradiso Botanical Folding Carton Collection-3.webp',
-      '/images/trends/Caresse rose-peach embossed carton collection-4.webp',
-      '/images/trends/Pastel Creams Folding Carton Showcase-5.webp',
-      '/images/trends/Turquoise luxury folding carton showcase-2.webp',
-      '/images/trends/Dreamy starlight skincare carton collection-1.webp',
+      '/images/trends/paradiso-botanical-folding-carton-collection-3.webp',
+      '/images/trends/caresse-rose-peach-embossed-carton-collection-4.webp',
+      '/images/trends/pastel-creams-folding-carton-showcase-5.webp',
+      '/images/trends/turquoise-luxury-folding-carton-showcase-2.webp',
+      '/images/trends/dreamy-starlight-skincare-carton-collection-1.webp',
     ],
     alt: 'A collection of contemporary packaging box trends.',
   },
@@ -1184,6 +1184,10 @@ export function normalizeProducts(input, industriesInput) {
       moq: cleanText(raw?.moq, 80),
       description,
       images: images.slice(0, 8),
+      ogImage:
+        imagePath(raw?.ogImage)
+        || cleanText(raw?.ogImage, 300)
+        || `/images/products/${slug}-1200x630.webp`,
       sections: sections.slice(0, 16),
       uses: (Array.isArray(raw?.uses) ? raw.uses : [])
         .map((item) => cleanText(item, 140))
@@ -1528,6 +1532,9 @@ export function presentCatalog(doc) {
         keywords: record.keywords || '',
         moq: record.moq || '',
         images: images.map((image) => ({ ...image })),
+        ogImage:
+          imagePath(record?.ogImage)
+          || `/images/products/${record.slug}-1200x630.webp`,
         sections: sections.map((section) => ({ ...section })),
         faqs: faqs.map((item) => ({ ...item })),
         related: related

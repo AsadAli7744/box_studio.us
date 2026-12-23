@@ -63,12 +63,6 @@ export default function AboutPage() {
       const src = hero.image || '/images/about/beauty-collection.webp';
       return /^https?:\/\//i.test(src) ? src : absoluteUrl(src);
     })(),
-    keywords: [
-      'about Box Studio',
-      'custom packaging manufacturer',
-      'printed packaging company',
-      'cosmetic box manufacturer',
-    ],
   });
 
   return (

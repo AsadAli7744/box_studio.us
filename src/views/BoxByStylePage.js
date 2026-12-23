@@ -17,13 +17,6 @@ export default function BoxByStylePage() {
       'Browse custom packaging by structure — rigid boxes, folding cartons, corrugated mailers, trays, and specialty shapes. Pick a style, then request a production quote.',
     path: '/box-by-style',
     image: absoluteUrl(OG_IMAGE),
-    keywords: [
-      'box styles',
-      'folding cartons',
-      'rigid boxes',
-      'corrugated packaging',
-      'custom carton structures',
-    ],
   });
 
   return (

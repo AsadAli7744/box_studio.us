@@ -28,8 +28,8 @@ export async function generateMetadata({ params }) {
       title: product.metaTitle || `${product.name} | Custom Printed Packaging | Box Studio`,
       description: product.meta || product.short || product.description,
       path: `/${product.slug}`,
-      image: product.images?.[0]?.src,
-      keywords: product.keywords,
+      image: product.ogImage || product.images?.[0]?.src,
+      ogType: 'product',
     });
   }
 
@@ -42,8 +42,7 @@ export async function generateMetadata({ params }) {
         industry.intro ||
         `Explore custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures, finishes, and request a production quote.`,
       path: `/${industry.pathSlug}`,
-      image: industry.image,
-      keywords: industry.keywords,
+      image: industry.heroImage || industry.image,
     });
   }
 
@@ -58,9 +57,13 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params;
   const catalog = await getPublicCatalog();
-  const known =
-    catalog.products.some((item) => item.slug === slug) ||
-    Boolean(getIndustryGroup(slug, catalog.industries));
+  const product = catalog.products.find((item) => item.slug === slug);
+  const known = Boolean(product) || Boolean(getIndustryGroup(slug, catalog.industries));
   if (!known) notFound();
-  return <EntryPage />;
+  return (
+    <>
+      {product ? <meta property="og:type" content="product" /> : null}
+      <EntryPage />
+    </>
+  );
 }

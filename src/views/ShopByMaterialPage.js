@@ -17,13 +17,6 @@ export default function ShopByMaterialPage() {
       'Explore packaging materials — SBS/C2S paperboard, kraft, corrugated flute, greyboard, specialty wraps, and more. Match board to your product, then request a quote.',
     path: '/shop-by-material',
     image: absoluteUrl(OG_IMAGE),
-    keywords: [
-      'packaging materials',
-      'kraft packaging',
-      'paperboard boxes',
-      'corrugated boxes',
-      'custom box materials',
-    ],
   });
 
   return (

@@ -7,12 +7,6 @@ export const metadata = buildPageMetadata({
     'Request a custom packaging quote. Share product type, size, material, finish, quantity (MOQ 1,000 pcs), and artwork. Box Studio confirms structure, proof, and production timing.',
   path: '/quote',
   image: absoluteSeoUrl('/images/hero-smooth.png'),
-  keywords: [
-    'custom packaging quote',
-    'order custom boxes',
-    'packaging MOQ',
-    'request packaging quote',
-  ],
 });
 
 export default async function Page({ searchParams }) {

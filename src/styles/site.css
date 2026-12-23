@@ -2176,6 +2176,7 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   font-weight: 650;
 }
 .product-hero-form input,
+.product-hero-form select,
 .product-hero-form textarea {
   width: 100%;
   min-height: 40px;
@@ -2194,10 +2195,45 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   color: rgba(18, 36, 31, 0.4);
 }
 .product-hero-form input:focus,
+.product-hero-form select:focus,
 .product-hero-form textarea:focus {
   outline: none;
   border-color: rgba(18, 36, 31, 0.35);
   box-shadow: 0 0 0 3px rgba(142, 216, 207, 0.5);
+}
+.product-hero-finishes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.product-hero-finishes legend {
+  padding: 0;
+  color: #12241f;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.product-hero-finish-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 0.7rem;
+}
+.product-hero-check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 550 !important;
+}
+.product-hero-check input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
+.product-hero-finishes small {
+  color: #8c3a32;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 .product-hero-form textarea {
   min-height: 92px;
@@ -3524,6 +3560,7 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
 .quote-card input::placeholder,
 .quote-card textarea::placeholder { color: #888; }
 .quote-card label small,
+.quote-fieldset small,
 .quote-upload .is-error {
   color: var(--danger);
   font-size: 0.82rem;

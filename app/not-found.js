@@ -8,18 +8,8 @@ export const metadata = {
     path: '/404',
     noIndex: true,
     omitCanonical: true,
+    omitOgUrl: true,
   }),
-  // Explicit for crawlers — do not inherit layout index/follow.
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
-  },
   // Unset layout canonical — error pages must not advertise one.
   alternates: {
     canonical: null,

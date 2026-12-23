@@ -13,6 +13,7 @@ export default function NotFoundPage() {
     jsonLd: null,
     noIndex: true,
     omitCanonical: true,
+    omitOgUrl: true,
   });
 
   return (

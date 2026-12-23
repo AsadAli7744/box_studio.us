@@ -1,6 +1,6 @@
 import styles from './HomeFeatures.module.css';
 
-const IMG = '/images/why us';
+const IMG = '/images/why-us';
 
 const DEFAULT_EYEBROW = 'Why BoxStudio';
 const DEFAULT_HEADING = 'Why Choose BoxStudio?';

@@ -292,15 +292,6 @@ export default function HcpHomePage() {
       'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
     path: '/',
     image: absoluteUrl(HERO_OG),
-    keywords: [
-      'custom packaging boxes',
-      'custom printed boxes',
-      'cosmetic packaging boxes',
-      'skincare packaging',
-      'makeup boxes',
-      'perfume boxes',
-      'Box Studio',
-    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

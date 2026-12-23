@@ -18,7 +18,7 @@ const STORIES = [
       'For brands refreshing an existing line, start with the structure you already trust, then evolve the print and finishing language. A familiar tuck-end or sleeve can look entirely new when colour, type hierarchy and opening detail are refined together.',
       'Box Studio helps you compare those choices against protection, print quality and production reality — so the trend inspiration still works as a manufacturable packaging box.',
     ],
-    image: '/images/new_page/lilac-tangerine-beauty.webp',
+    image: '/images/new-page/lilac-tangerine-beauty.webp',
     imageAlt: 'Lilac and tangerine beauty packaging boxes.',
     productSlugs: ['blush-boxes', 'highlighter-boxes', 'face-powder-boxes'],
   },
@@ -33,7 +33,7 @@ const STORIES = [
       'Sets and duos are another growing ask: two related SKUs in one presentation packaging box, or a primary product with a mini companion. That is where structure and insert planning matter as much as print.',
       'Browse the lip formats below, then request a quote with your fill size, shade count and finishing preferences so the packaging box is sized to the actual component.',
     ],
-    image: '/images/new_page/chromatic-beauty-ribbon.webp',
+    image: '/images/new-page/chromatic-beauty-ribbon.webp',
     imageAlt: 'Chromatic beauty packaging boxes on a silver ribbon.',
     productSlugs: ['lipstick-boxes', 'lip-gloss-boxes', 'lip-balm-boxes', 'liquid-lipstick-boxes'],
   },
@@ -48,7 +48,7 @@ const STORIES = [
       'Sunscreen and after-sun lines benefit from durable print, clear usage cues and formats that survive travel and retail handling. A strong side panel or back panel can carry SPF language without crowding the hero face.',
       'Use the related packaging boxes as references for proportion, then adapt board, finish and artwork to your brand system.',
     ],
-    image: '/images/new_page/chartreuse-petrol-skincare.webp',
+    image: '/images/new-page/chartreuse-petrol-skincare.webp',
     imageAlt: 'Chartreuse and petrol-blue luxury skincare packaging boxes.',
     productSlugs: ['foundation-boxes', 'primer-boxes', 'sunscreen-boxes', 'concealer-boxes'],
   },
@@ -63,7 +63,7 @@ const STORIES = [
       'Kits are especially useful here — a brow powder with brush, or an eyes essentials pair — because the unboxing moment can explain the routine before the customer opens a single tube.',
       'Explore the formats below when you need slim sleeves, kit packaging boxes or matching secondary packaging across an eye and brow lineup.',
     ],
-    image: '/images/new_page/coral-cobalt-fragrance.webp',
+    image: '/images/new-page/coral-cobalt-fragrance.webp',
     imageAlt: 'Coral and cobalt fragrance packaging boxes on sculptural stairs.',
     productSlugs: ['mascara-boxes', 'eyeliner-boxes', 'eyebrow-product-boxes', 'makeup-set-boxes'],
   },
@@ -150,7 +150,7 @@ export default function TrendsPage() {
     description:
       'Read Box Studio packaging trend notes on colour, finish and structure — then explore matching custom boxes for cosmetics, skincare and beauty brands.',
     path: '/trends',
-    image: absoluteUrl('/images/new_page/chromatic-beauty-ribbon.webp'),
+    image: absoluteUrl('/images/new-page/chromatic-beauty-ribbon.webp'),
   });
 
   return (
@@ -167,7 +167,7 @@ export default function TrendsPage() {
         </div>
         <div className={styles.heroMedia}>
           <img
-            src="/images/new_page/chromatic-beauty-ribbon.webp"
+            src="/images/new-page/chromatic-beauty-ribbon.webp"
             alt="Chromatic beauty packaging boxes on a silver ribbon."
             loading="eager"
             fetchPriority="high"

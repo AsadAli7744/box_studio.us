@@ -3,7 +3,7 @@
  * Layout mirrors common packaging-spec UI; copy is Box Studio oriented.
  */
 
-const IMG = '/images/Custom Ornament Packaging Boxes _ The Custom Boxes';
+const IMG = '/images/custom-ornament-packaging-boxes-the-custom-boxes';
 
 export const PRODUCT_SPEC_TABS = [
   {

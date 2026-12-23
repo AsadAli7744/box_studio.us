@@ -6,14 +6,7 @@ export const metadata = buildPageMetadata({
   description:
     'Complementary packaging from Box Studio — labels, stickers, hang tags, paper bags, sleeves, inserts, mailers, and more. Coordinate with your cartons and request a quote.',
   path: '/others',
-  image: absoluteSeoUrl('/images/home hero/premium-packaging-desktop.webp'),
-  keywords: [
-    'packaging labels',
-    'custom paper bags',
-    'box sleeves',
-    'packaging inserts',
-    'mailer boxes',
-  ],
+  image: absoluteSeoUrl('/images/home-hero/premium-packaging-desktop.webp'),
 });
 
 export default function Page() {

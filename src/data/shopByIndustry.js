@@ -15,6 +15,7 @@ import {
   buildProductSeoShort,
   clipSeoText,
 } from './seoContent.js';
+import { productOgImagePath, resolveProductImage } from './productImages.js';
 
 function slugify(value) {
   return String(value || '')
@@ -44,7 +45,7 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Cosmetics & Skincare Packaging',
     blurb:
       'Core market for premium folding cartons, rigid boxes, labels, bags and coordinated packaging sets.',
-    image: '/images/industries/cosmetic packaging.jpg',
+    image: '/images/industries/cosmetic-packaging.jpg',
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/cosmetic-packaging-8x7.webp',
     heroBg: '#f4ebe8',
     products: [
@@ -65,7 +66,7 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Makeup & Color Cosmetics Packaging',
     blurb:
       'Dedicated applications for color cosmetics where product dimensions and presentation differ from general skincare.',
-    image: '/images/industries/luxury makeup.webp',
+    image: '/images/industries/luxury-makeup.webp',
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/luxury-makeup-8x7.webp',
     heroBg: '#f1ebe8',
     products: [
@@ -85,7 +86,7 @@ export const SHOP_BY_INDUSTRY = [
     name: 'Hair Care',
     title: 'Hair Care Packaging',
     blurb: 'Packaging for hair-care brands, salon ranges and treatment collections.',
-    image: '/images/industries/haircare packaging.webp',
+    image: '/images/industries/haircare-packaging.webp',
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/haircare-packaging-8x7.webp',
     heroBg: '#e9f3f7',
     products: [
@@ -105,7 +106,7 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Fragrance & Essential Oils Packaging',
     blurb:
       'Perfume, fragrance and essential-oil applications kept together at industry level when separate landing pages are not required.',
-    image: '/images/industries/fragrance perfume packaging.webp',
+    image: '/images/industries/fragrance-perfume-packaging.webp',
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/fragrance-perfume-packaging-8x7.webp',
     heroBg: '#efeaf6',
     products: [
@@ -148,7 +149,7 @@ export const SHOP_BY_INDUSTRY = [
     title: 'Bakery & Desserts Packaging',
     blurb:
       'Separate from general restaurant packaging because cake, pastry and bakery formats have distinct structures and buyer intent.',
-    image: '/images/industries/Bakery & Desserts.webp',
+    image: '/images/industries/bakery-and-desserts.webp',
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/bakery-desserts-8x7.webp',
     heroBg: '#f5efe6',
     products: [
@@ -441,7 +442,7 @@ export const SHOP_BY_INDUSTRY = [
     title: 'CBD, Hemp & Regulated Specialty Packaging',
     blurb:
       'Specialist landing page only when Box Studio can serve the market and verify relevant packaging requirements.',
-    image: '/images/industries/health and pharma.webp',
+    image: '/images/industries/health-and-pharma.webp',
     heroBg: '#eaf2eb',
     products: [
       { name: 'CBD Product Packaging Boxes', note: 'Secondary cartons.' },
@@ -634,10 +635,15 @@ export function buildShopCatalogSeed() {
         description,
         images: [
           {
-            src: industry.image,
+            src: resolveProductImage({
+              name: item.name,
+              slug,
+              fallback: industry.image,
+            }),
             alt: `${item.name} — custom ${industry.name} packaging from Box Studio`,
           },
         ],
+        ogImage: productOgImagePath(slug),
         sections: [],
         uses: note ? [note] : [`Custom ${item.name} for ${industry.name} brands`],
         related: [],

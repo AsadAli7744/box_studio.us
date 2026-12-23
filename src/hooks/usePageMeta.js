@@ -1,5 +1,13 @@
 import { useEffect } from 'react';
-import { absoluteSeoUrl, indexingAllowed } from '../lib/seo';
+import {
+  absoluteSeoUrl,
+  INDEXABLE_ROBOTS,
+  indexingAllowed,
+  NOINDEX_FOLLOW_ROBOTS,
+  NOINDEX_NOFOLLOW_ROBOTS,
+  ogImageDescriptor,
+  toIsoDateTime,
+} from '../lib/seo';
 
 function ensureMeta(attribute, key, value) {
   if (!value) return;
@@ -11,6 +19,16 @@ function ensureMeta(attribute, key, value) {
     document.head.appendChild(node);
   }
   node.setAttribute('content', value);
+}
+
+function removeMeta(attribute, key) {
+  document.head.querySelectorAll(`meta[${attribute}="${key}"]`).forEach((node) => node.remove());
+}
+
+function keepSingleRobots(content) {
+  const nodes = [...document.head.querySelectorAll('meta[name="robots"]')];
+  nodes.slice(1).forEach((node) => node.remove());
+  ensureMeta('name', 'robots', content);
 }
 
 /**
@@ -25,32 +43,67 @@ export function usePageMeta({
   jsonLd,
   noIndex = false,
   omitCanonical = false,
-  keywords,
+  omitOgUrl = false,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
 }) {
   const serialized = jsonLd ? JSON.stringify(jsonLd) : '';
-  const keywordValue = Array.isArray(keywords)
-    ? keywords.filter(Boolean).join(', ')
-    : String(keywords || '').trim();
 
   useEffect(() => {
     document.title = title;
     ensureMeta('name', 'description', description);
-    if (keywordValue) ensureMeta('name', 'keywords', keywordValue);
+    removeMeta('name', 'keywords');
+    removeMeta('name', 'googlebot');
+
     ensureMeta('property', 'og:title', title);
     ensureMeta('property', 'og:description', description);
-    ensureMeta('property', 'og:type', 'website');
+    ensureMeta('property', 'og:type', ogType || 'website');
     ensureMeta('property', 'og:site_name', 'Box Studio');
     ensureMeta('property', 'og:locale', 'en_US');
-    if (path) ensureMeta('property', 'og:url', absoluteSeoUrl(path));
-    if (image) ensureMeta('property', 'og:image', image.startsWith('http') ? image : absoluteSeoUrl(image));
+
+    const skipOgUrl = omitOgUrl || noIndex;
+    if (skipOgUrl) {
+      removeMeta('property', 'og:url');
+    } else if (path) {
+      ensureMeta('property', 'og:url', absoluteSeoUrl(path));
+    }
+
+    const ogImage = ogImageDescriptor(image);
+    ensureMeta('property', 'og:image', ogImage.url);
+    ensureMeta('property', 'og:image:width', String(ogImage.width));
+    ensureMeta('property', 'og:image:height', String(ogImage.height));
+    ensureMeta('property', 'og:image:type', ogImage.type);
     ensureMeta('name', 'twitter:card', 'summary_large_image');
     ensureMeta('name', 'twitter:title', title);
     ensureMeta('name', 'twitter:description', description);
-    if (image) ensureMeta('name', 'twitter:image', image.startsWith('http') ? image : absoluteSeoUrl(image));
+    ensureMeta('name', 'twitter:image', ogImage.url);
+
+    if (ogType === 'article') {
+      const publishedIso = toIsoDateTime(publishedTime);
+      const modifiedIso = toIsoDateTime(modifiedTime || publishedTime);
+      const articleAuthor = String(author || '').trim();
+      if (publishedIso) ensureMeta('property', 'article:published_time', publishedIso);
+      if (modifiedIso) ensureMeta('property', 'article:modified_time', modifiedIso);
+      if (articleAuthor) {
+        ensureMeta('name', 'author', articleAuthor);
+        ensureMeta('property', 'article:author', articleAuthor);
+      }
+    } else {
+      removeMeta('property', 'article:published_time');
+      removeMeta('property', 'article:modified_time');
+      removeMeta('property', 'article:author');
+      removeMeta('name', 'author');
+    }
 
     const host = window.location.hostname;
-    const block = noIndex || !indexingAllowed(host);
-    ensureMeta('name', 'robots', block ? 'noindex, nofollow, noimageindex' : 'index, follow');
+    const robots = noIndex
+      ? NOINDEX_FOLLOW_ROBOTS
+      : indexingAllowed(host)
+        ? INDEXABLE_ROBOTS
+        : NOINDEX_NOFOLLOW_ROBOTS;
+    keepSingleRobots(robots);
 
     const existingCanonical = document.head.querySelector('link[rel="canonical"]');
     const skipCanonical = omitCanonical || noIndex;
@@ -78,5 +131,18 @@ export function usePageMeta({
     } else if (script) {
       script.remove();
     }
-  }, [title, description, path, image, serialized, noIndex, omitCanonical, keywordValue]);
+  }, [
+    title,
+    description,
+    path,
+    image,
+    serialized,
+    noIndex,
+    omitCanonical,
+    omitOgUrl,
+    ogType,
+    publishedTime,
+    modifiedTime,
+    author,
+  ]);
 }

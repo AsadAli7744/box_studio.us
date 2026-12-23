@@ -21,15 +21,6 @@ export const metadata = {
       'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
     path: '/',
     image: absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp'),
-    keywords: [
-      'custom packaging boxes',
-      'custom printed boxes',
-      'cosmetic packaging boxes',
-      'skincare packaging',
-      'makeup boxes',
-      'perfume boxes',
-      'Box Studio',
-    ],
   }),
   icons: {
     icon: [
@@ -57,7 +48,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-US" suppressHydrationWarning>
       <GoogleTagManager gtmId="GTM-N8STDSL9" />
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -181,7 +181,7 @@ function LatestUpdates({ industries, config }) {
           </p>
           <Link href={bannerLinkHref} aria-label="View all packaging industries">
             <img
-              src="/images/Premium products in six elegant arches.png"
+              src="/images/premium-products-in-six-elegant-arches.png"
               alt="Cosmetics, skincare, makeup, fragrance, healthcare, and food products displayed in arches."
               loading="eager"
               fetchPriority="high"
@@ -203,9 +203,9 @@ function Discover({ config }) {
   const galleryImages = (config?.gallery && config.gallery.length > 0)
     ? config.gallery.map((g) => g.src)
     : [
-        '/images/what we do/Brow Obsession premium carton flatlay-4.webp',
-        '/images/what we do/Aqua Skincare Carton Quartet-1.webp',
-        '/images/what we do/Honey-Gold Art Deco Cosmetic Packaging-3.webp',
+        '/images/what-we-do/brow-obsession-premium-carton-flatlay-4.webp',
+        '/images/what-we-do/aqua-skincare-carton-quartet-1.webp',
+        '/images/what-we-do/honey-gold-art-deco-cosmetic-packaging-3.webp',
       ];
 
   return (
@@ -373,9 +373,9 @@ export default function HcpHomePage() {
           title={futureSection?.heading || 'A beautiful future'}
           paragraphs={futureParagraphs}
           images={[
-            '/images/beautiful future/mmckewtrojgeinzxiw4j.webp',
-            '/images/beautiful future/Drift beauty cartons on ivory stone-6.webp',
-            '/images/beautiful future/ioxxesfonf8hzb05og3z.webp',
+            '/images/beautiful-future/mmckewtrojgeinzxiw4j.webp',
+            '/images/beautiful-future/drift-beauty-cartons-on-ivory-stone-6.webp',
+            '/images/beautiful-future/ioxxesfonf8hzb05og3z.webp',
           ]}
           alt={futureSection?.alt || 'A refined collection of modern beauty packaging.'}
           href={futureSection?.ctaHref || '/beautiful-future'}
@@ -385,11 +385,11 @@ export default function HcpHomePage() {
           title={trendsSection?.heading || 'Be inspired by packaging trends'}
           paragraphs={trendsParagraphs}
           images={[
-            '/images/trends/Paradiso Botanical Folding Carton Collection-3.webp',
-            '/images/trends/Caresse rose-peach embossed carton collection-4.webp',
-            '/images/trends/Pastel Creams Folding Carton Showcase-5.webp',
-            '/images/trends/Turquoise luxury folding carton showcase-2.webp',
-            '/images/trends/Dreamy starlight skincare carton collection-1.webp',
+            '/images/trends/paradiso-botanical-folding-carton-collection-3.webp',
+            '/images/trends/caresse-rose-peach-embossed-carton-collection-4.webp',
+            '/images/trends/pastel-creams-folding-carton-showcase-5.webp',
+            '/images/trends/turquoise-luxury-folding-carton-showcase-2.webp',
+            '/images/trends/dreamy-starlight-skincare-carton-collection-1.webp',
           ]}
           alt={trendsSection?.alt || 'A collection of contemporary packaging box trends.'}
           href={trendsSection?.highlightHref || '/trends'}

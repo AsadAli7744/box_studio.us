@@ -79,14 +79,7 @@ export default function IndustriesPage() {
       industriesPage.copy ||
       'Shop custom packaging by industry — cosmetics & skincare, makeup, hair care, fragrance, foodservice, bakery, chocolate, healthcare, and more. Open a path and request a quote.',
     path: '/industries',
-    image: absoluteUrl(industriesPage.image || '/images/Premium products in six elegant arches.png'),
-    keywords: [
-      'shop by industry packaging',
-      'custom packaging by industry',
-      'cosmetic packaging',
-      'food packaging boxes',
-      'healthcare packaging boxes',
-    ],
+    image: absoluteUrl(industriesPage.image || '/images/premium-products-in-six-elegant-arches.png'),
   });
 
   return (
@@ -124,7 +117,7 @@ export default function IndustriesPage() {
         </div>
         <div className={styles.heroMedia}>
           <img
-            src={industriesPage.image || '/images/Premium products in six elegant arches.png'}
+            src={industriesPage.image || '/images/premium-products-in-six-elegant-arches.png'}
             alt={industriesPage.imageAlt || 'Custom packaging across cosmetics, skincare, fragrance, healthcare and food.'}
             loading="eager"
             fetchPriority="high"

@@ -1,6 +1,15 @@
 import { site } from '../data/site';
+import ogImageMap from '../data/ogImageMap.json';
 
 const CANONICAL_ORIGIN = 'https://www.boxstudio.us';
+
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_TYPE = 'image/webp';
+export const INDEXABLE_ROBOTS =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+export const NOINDEX_FOLLOW_ROBOTS = 'noindex, follow';
+export const NOINDEX_NOFOLLOW_ROBOTS = 'noindex, nofollow';
 
 export function siteOrigin() {
   const configured = (process.env.NEXT_PUBLIC_SITE_URL || site.url || '').replace(/\/$/, '');
@@ -58,25 +67,57 @@ export function indexingAllowed(host) {
 }
 
 export function robotsDirective(host) {
-  if (indexingAllowed(host)) {
-    return {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-      },
-    };
+  return indexingAllowed(host) ? INDEXABLE_ROBOTS : NOINDEX_NOFOLLOW_ROBOTS;
+}
+
+export function toIsoDateTime(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return `${raw}T09:00:00Z`;
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+function imagePathname(image) {
+  const raw = String(image || '').trim();
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      return new URL(raw).pathname;
+    } catch {
+      return '';
+    }
   }
+  return raw.startsWith('/') ? raw : `/${raw}`;
+}
+
+export function resolveOgImagePath(image) {
+  const pathname = imagePathname(image);
+  if (!pathname) return ogImageMap['/images/hcp-home/hero-fantasy-eyes.webp'] || '/images/hcp-home/hero-fantasy-eyes.webp';
+  if (pathname.includes('-1200x630.webp')) return pathname;
+  return ogImageMap[pathname] || pathname;
+}
+
+export function ogImageDescriptor(image) {
+  const pathname = resolveOgImagePath(image);
+  const url = pathname.startsWith('http') ? pathname : absoluteSeoUrl(pathname);
+  const isGenerated = pathname.includes('-1200x630.webp');
   return {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
+    url,
+    width: OG_IMAGE_WIDTH,
+    height: OG_IMAGE_HEIGHT,
+    type: isGenerated ? OG_IMAGE_TYPE : mimeFromPath(pathname),
   };
+}
+
+function mimeFromPath(pathname) {
+  const lower = String(pathname || '').toLowerCase();
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.gif')) return 'image/gif';
+  return OG_IMAGE_TYPE;
 }
 
 export function organizationJsonLd() {
@@ -88,7 +129,7 @@ export function organizationJsonLd() {
     name: site.name,
     legalName: site.name,
     url: absoluteSeoUrl('/'),
-    logo: absoluteSeoUrl('/images/Sleek Box Studio Packaging Logo.webp'),
+    logo: absoluteSeoUrl('/images/sleek-box-studio-packaging-logo.webp'),
     description: site.summary || site.description,
     areaServed: site.areaServed || 'United States',
     knowsAbout: [...(site.packagingCapabilities || []), ...(site.industriesServed || [])],
@@ -161,51 +202,50 @@ export function buildPageMetadata({
   host,
   noIndex = false,
   omitCanonical = false,
-  keywords,
+  omitOgUrl = false,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
 }) {
   const url = absoluteSeoUrl(path);
   // noIndex must win even when NEXT_PUBLIC_ALLOW_INDEXING=true on production.
-  const robots = noIndex
-    ? {
-        index: false,
-        follow: false,
-        googleBot: {
-          index: false,
-          follow: false,
-        },
-      }
-    : robotsDirective(host);
-  const ogImage = image ? (image.startsWith('http') ? image : absoluteSeoUrl(image)) : absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp');
-  const keywordList = Array.isArray(keywords)
-    ? keywords.filter(Boolean)
-    : String(keywords || '')
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean);
+  const robots = noIndex ? NOINDEX_FOLLOW_ROBOTS : robotsDirective(host);
+  const ogImage = ogImageDescriptor(image || '/images/hcp-home/hero-fantasy-eyes.webp');
   // Error / noindex pages should not advertise a canonical URL.
   const skipCanonical = omitCanonical || noIndex;
+  const skipOgUrl = omitOgUrl || noIndex;
+  const articleAuthor = String(author || '').trim();
+  const publishedIso = toIsoDateTime(publishedTime);
+  const modifiedIso = toIsoDateTime(modifiedTime || publishedTime);
+  const isArticle = ogType === 'article';
+  // Next.js metadata rejects og:type=product, so product pages emit that tag separately.
+  const nextOgType = ogType === 'product' ? null : ogType;
 
   return {
     title,
     description,
-    ...(keywordList.length ? { keywords: keywordList } : {}),
     metadataBase: new URL(siteOrigin()),
     alternates: skipCanonical ? { canonical: null } : { canonical: url },
     robots,
+    ...(isArticle && articleAuthor ? { authors: [{ name: articleAuthor }] } : {}),
     openGraph: {
       title,
       description,
-      url,
+      ...(skipOgUrl ? { url: null } : { url }),
       siteName: site.name,
-      type: 'website',
+      ...(nextOgType ? { type: nextOgType } : {}),
       locale: 'en_US',
-      images: [{ url: ogImage }],
+      images: [ogImage],
+      ...(isArticle && publishedIso ? { publishedTime: publishedIso } : {}),
+      ...(isArticle && modifiedIso ? { modifiedTime: modifiedIso } : {}),
+      ...(isArticle && articleAuthor ? { authors: [articleAuthor] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [ogImage],
+      images: [ogImage.url],
     },
   };
 }

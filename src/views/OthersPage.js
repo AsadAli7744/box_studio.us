@@ -17,13 +17,6 @@ export default function OthersPage() {
       'Complementary packaging from Box Studio — labels, stickers, hang tags, paper bags, sleeves, inserts, mailers, and more. Coordinate with your cartons and request a quote.',
     path: '/others',
     image: absoluteUrl(OG_IMAGE),
-    keywords: [
-      'packaging labels',
-      'custom paper bags',
-      'box sleeves',
-      'packaging inserts',
-      'mailer boxes',
-    ],
   });
 
   return (

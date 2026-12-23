@@ -6,11 +6,11 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './BeautifulFuturePage.module.css';
 
 const images = {
-  hero: '/images/new_page/campaign-hero.webp',
-  band: '/images/new_page/frosted-glass.webp',
-  feature1: '/images/new_page/campaign-feature-1.webp',
-  feature2: '/images/new_page/campaign-feature-2.webp',
-  feature3: '/images/new_page/campaign-feature-3.webp',
+  hero: '/images/new-page/campaign-hero.webp',
+  band: '/images/new-page/frosted-glass.webp',
+  feature1: '/images/new-page/campaign-feature-1.webp',
+  feature2: '/images/new-page/campaign-feature-2.webp',
+  feature3: '/images/new-page/campaign-feature-3.webp',
 };
 
 function Arrow() {

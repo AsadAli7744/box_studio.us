@@ -46,7 +46,7 @@
       "bannerLinkText": "View all industries",
       "bannerLinkHref": "/industries",
       "mobileHeadline": "Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.",
-      "mobileImage": "/images/Premium products in six elegant arches.png",
+      "mobileImage": "/images/premium-products-in-six-elegant-arches.png",
       "mobileImageAlt": "Custom packaging across beauty, food, healthcare, and retail industries."
     },
     "industriesPage": {
@@ -55,7 +55,7 @@
       "copy": "Packaging shaped around the product it holds. Browse by industry, then open the formats that fit your brand and production needs.",
       "ctaLabel": "Start a project",
       "ctaHref": "/quote",
-      "image": "/images/Premium products in six elegant arches.png",
+      "image": "/images/premium-products-in-six-elegant-arches.png",
       "imageAlt": "Custom packaging across cosmetics, skincare, fragrance, healthcare and food.",
       "faqs": [
         {
@@ -130,7 +130,7 @@
         {
           "title": "Design Comes Free",
           "text": "Custom, brand-focused packaging design at no extra cost.",
-          "image": "/images/why us/design.png",
+          "image": "/images/why-us/design.png",
           "imageAlt": "Custom packaging design with dieline and foil-stamped box",
           "icon": "pen",
           "titleTag": "h3",
@@ -141,7 +141,7 @@
         {
           "title": "In-House Production",
           "text": "Complete control for consistent quality and faster turnaround.",
-          "image": "/images/why us/manufacturing.png",
+          "image": "/images/why-us/manufacturing.png",
           "imageAlt": "In-house packaging manufacturing equipment",
           "icon": "layers",
           "titleTag": "h3",
@@ -152,7 +152,7 @@
         {
           "title": "Premium Packaging, Better Value",
           "text": "Global quality with competitive manufacturing costs.",
-          "image": "/images/why us/production_design.png",
+          "image": "/images/why-us/production-design.png",
           "imageAlt": "BoxStudio branded custom packaging",
           "icon": "",
           "titleTag": "h3",
@@ -163,7 +163,7 @@
         {
           "title": "Global Order Support",
           "text": "Reliable shipping and export assistance to the US and worldwide.",
-          "image": "/images/why us/global.png",
+          "image": "/images/why-us/global.png",
           "imageAlt": "Global shipping and order support",
           "icon": "globe",
           "titleTag": "h3",
@@ -296,22 +296,22 @@
       "linkHref": "/about",
       "gallery": [
         {
-          "src": "/images/what we do/Brow Obsession premium carton flatlay-4.webp",
+          "src": "/images/what-we-do/brow-obsession-premium-carton-flatlay-4.webp",
           "alt": ""
         },
         {
-          "src": "/images/what we do/Aqua Skincare Carton Quartet-1.webp",
+          "src": "/images/what-we-do/aqua-skincare-carton-quartet-1.webp",
           "alt": ""
         },
         {
-          "src": "/images/what we do/Honey-Gold Art Deco Cosmetic Packaging-3.webp",
+          "src": "/images/what-we-do/honey-gold-art-deco-cosmetic-packaging-3.webp",
           "alt": ""
         }
       ],
       "images": [
-        "/images/what we do/Brow Obsession premium carton flatlay-4.webp",
-        "/images/what we do/Aqua Skincare Carton Quartet-1.webp",
-        "/images/what we do/Honey-Gold Art Deco Cosmetic Packaging-3.webp"
+        "/images/what-we-do/brow-obsession-premium-carton-flatlay-4.webp",
+        "/images/what-we-do/aqua-skincare-carton-quartet-1.webp",
+        "/images/what-we-do/honey-gold-art-deco-cosmetic-packaging-3.webp"
       ],
       "imagesAlt": "A collection of premium custom cosmetic and skincare packaging."
     },
@@ -326,21 +326,21 @@
       "linkText": "Find out more",
       "linkHref": "/beautiful-future",
       "images": [
-        "/images/beautiful future/mmckewtrojgeinzxiw4j.webp",
-        "/images/beautiful future/Drift beauty cartons on ivory stone-6.webp",
-        "/images/beautiful future/ioxxesfonf8hzb05og3z.webp"
+        "/images/beautiful-future/mmckewtrojgeinzxiw4j.webp",
+        "/images/beautiful-future/drift-beauty-cartons-on-ivory-stone-6.webp",
+        "/images/beautiful-future/ioxxesfonf8hzb05og3z.webp"
       ],
       "gallery": [
         {
-          "src": "/images/beautiful future/mmckewtrojgeinzxiw4j.webp",
+          "src": "/images/beautiful-future/mmckewtrojgeinzxiw4j.webp",
           "alt": ""
         },
         {
-          "src": "/images/beautiful future/Drift beauty cartons on ivory stone-6.webp",
+          "src": "/images/beautiful-future/drift-beauty-cartons-on-ivory-stone-6.webp",
           "alt": ""
         },
         {
-          "src": "/images/beautiful future/ioxxesfonf8hzb05og3z.webp",
+          "src": "/images/beautiful-future/ioxxesfonf8hzb05og3z.webp",
           "alt": ""
         }
       ],
@@ -357,31 +357,31 @@
       "linkText": "Explore Packaging Design Trends",
       "linkHref": "/trends",
       "images": [
-        "/images/trends/Paradiso Botanical Folding Carton Collection-3.webp",
-        "/images/trends/Caresse rose-peach embossed carton collection-4.webp",
-        "/images/trends/Pastel Creams Folding Carton Showcase-5.webp",
-        "/images/trends/Turquoise luxury folding carton showcase-2.webp",
-        "/images/trends/Dreamy starlight skincare carton collection-1.webp"
+        "/images/trends/paradiso-botanical-folding-carton-collection-3.webp",
+        "/images/trends/caresse-rose-peach-embossed-carton-collection-4.webp",
+        "/images/trends/pastel-creams-folding-carton-showcase-5.webp",
+        "/images/trends/turquoise-luxury-folding-carton-showcase-2.webp",
+        "/images/trends/dreamy-starlight-skincare-carton-collection-1.webp"
       ],
       "gallery": [
         {
-          "src": "/images/trends/Paradiso Botanical Folding Carton Collection-3.webp",
+          "src": "/images/trends/paradiso-botanical-folding-carton-collection-3.webp",
           "alt": ""
         },
         {
-          "src": "/images/trends/Caresse rose-peach embossed carton collection-4.webp",
+          "src": "/images/trends/caresse-rose-peach-embossed-carton-collection-4.webp",
           "alt": ""
         },
         {
-          "src": "/images/trends/Pastel Creams Folding Carton Showcase-5.webp",
+          "src": "/images/trends/pastel-creams-folding-carton-showcase-5.webp",
           "alt": ""
         },
         {
-          "src": "/images/trends/Turquoise luxury folding carton showcase-2.webp",
+          "src": "/images/trends/turquoise-luxury-folding-carton-showcase-2.webp",
           "alt": ""
         },
         {
-          "src": "/images/trends/Dreamy starlight skincare carton collection-1.webp",
+          "src": "/images/trends/dreamy-starlight-skincare-carton-collection-1.webp",
           "alt": ""
         }
       ],
@@ -493,7 +493,7 @@
       "description": "Create printed boxes sized for lipstick tubes and caps, with room on the packaging for shade names and finishes. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Lipstick Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -607,7 +607,7 @@
       "description": "Package liquid lipstick tubes in a branded carton. Plan the artwork around shade codes and applicator details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Liquid Lipstick Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -721,7 +721,7 @@
       "description": "Get custom printed packaging for wand tubes and squeeze tubes. Include colors and gloss finishes when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Lip Gloss Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -835,7 +835,7 @@
       "description": "Request branded packaging for lip oil tubes. Use the printed panels to show tint names and applicator details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Lip Oil Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -949,7 +949,7 @@
       "description": "Create printed boxes sized for slim lip liner pencils, with room on the packaging for shade codes and matching lipstick references. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Lip Liner Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1063,7 +1063,7 @@
       "description": "Package lip stain bottles and tubes in a branded carton. Plan the artwork around tint names and wear details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Lip Stain Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1177,7 +1177,7 @@
       "description": "Get custom printed packaging for paired lip products. Include the shade combination and set contents when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Lip Duo Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1291,7 +1291,7 @@
       "description": "Request branded packaging for mascara tubes. Use the printed panels to show brush shape and formula details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Mascara Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1405,7 +1405,7 @@
       "description": "Create printed boxes sized for liquid liners and eyeliner pencils, with room on the packaging for tip styles and colors. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Eyeliner Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1519,7 +1519,7 @@
       "description": "Package brow pencils and caps in a branded carton. Plan the artwork around shade names and tip details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Eyebrow Pencil Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1633,7 +1633,7 @@
       "description": "Get custom printed packaging for brow gel tubes. Include tinted and clear formulas when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Brow Gel Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1747,7 +1747,7 @@
       "description": "Request branded packaging for lash trays. Use the printed panels to show lash length and style names. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Eyelash Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1861,7 +1861,7 @@
       "description": "Create printed boxes sized for single eyeshadow pans or compacts, with room on the packaging for shade names and finish details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Eyeshadow Single Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -1975,7 +1975,7 @@
       "description": "Package eyeshadow palettes in a branded carton. Plan the artwork around shade layouts and color stories. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Eyeshadow Palette Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2089,7 +2089,7 @@
       "description": "Get custom printed packaging for foundation bottles and tubes. Include undertone, shade, and coverage when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Foundation Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2203,7 +2203,7 @@
       "description": "Request branded packaging for concealer tubes or pots. Use the printed panels to show shade and coverage details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Concealer Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2317,7 +2317,7 @@
       "description": "Create printed boxes sized for primer bottles and tubes, with room on the packaging for skin prep and finish information. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Primer Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2431,7 +2431,7 @@
       "description": "Package setting powder jars in a branded carton. Plan the artwork around shade and finish details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Setting Powder Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2545,7 +2545,7 @@
       "description": "Get custom printed packaging for pressed powder compacts. Include shade and compact size when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Compact Powder Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2659,7 +2659,7 @@
       "description": "Request branded packaging for blush compacts and sticks. Use the printed panels to show shade names and finishes. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Blush Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2773,7 +2773,7 @@
       "description": "Create printed boxes sized for bronzer compacts, with room on the packaging for undertones and depth options. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Bronzer Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -2887,7 +2887,7 @@
       "description": "Package powder or stick highlighters in a branded carton. Plan the artwork around shade and finish details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Highlighter Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -3001,7 +3001,7 @@
       "description": "Get custom printed packaging for setting spray bottles. Include spray volume and finish information when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Setting Spray Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -3115,7 +3115,7 @@
       "description": "Request branded packaging for single brushes or brush sets. Use the printed panels to show brush shape and intended use. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Makeup Brush Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -3229,7 +3229,7 @@
       "description": "Create printed boxes sized for makeup sponges, with room on the packaging for sponge shape and pack count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Makeup Sponge Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -3343,7 +3343,7 @@
       "description": "Package coordinated makeup products in a branded carton. Plan the artwork around the shades and items included. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/cosmetic packaging.webp",
+          "src": "/images/industries/cosmetic-packaging.jpg",
           "alt": "Custom Makeup Gift Set Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6307,7 +6307,7 @@
       "description": "Get custom printed packaging for fragrance bottles and caps. Include scent notes and bottle volume when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Perfume Bottle Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6421,7 +6421,7 @@
       "description": "Request branded packaging for cologne bottles. Use the printed panels to show fragrance concentration and size. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Cologne Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6535,7 +6535,7 @@
       "description": "Create printed boxes sized for slim travel atomizers, with room on the packaging for scent names and carry-on sizes. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Travel Spray Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6649,7 +6649,7 @@
       "description": "Package roll-on fragrance bottles in a branded carton. Plan the artwork around blend names and bottle volume. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Roll-On Perfume Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6763,7 +6763,7 @@
       "description": "Get custom printed packaging for perfume oil bottles. Include oil blend and scent profile when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Perfume Oil Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6877,7 +6877,7 @@
       "description": "Request branded packaging for solid fragrance tins and compacts. Use the printed panels to show scent notes and application details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Solid Perfume Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -6991,7 +6991,7 @@
       "description": "Create printed boxes sized for sealed perfume refills, with room on the packaging for compatible bottle sizes and refill directions. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Perfume Refill Bottle Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -7105,7 +7105,7 @@
       "description": "Package individual fragrance vials in a branded carton. Plan the artwork around sample volume and scent names. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Perfume Sample Vial Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -7219,7 +7219,7 @@
       "description": "Get custom printed packaging for a selection of perfume vials. Include the scent lineup and sample order when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Fragrance Discovery Set Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -7333,7 +7333,7 @@
       "description": "Request branded packaging for full-size fragrance bottles and matching minis. Use the printed panels to show the products in each gift set. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/fragrance perfume packaging.webp",
+          "src": "/images/industries/fragrance-perfume-packaging.webp",
           "alt": "Custom Perfume Gift Set Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -10525,7 +10525,7 @@
       "description": "Package sealed vitamin bottles in a branded carton. Plan the artwork around vitamin type and pack count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Vitamin Bottle Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -10639,7 +10639,7 @@
       "description": "Get custom printed packaging for sealed probiotic bottles or blisters. Include serving count and approved artwork when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Probiotic Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -10753,7 +10753,7 @@
       "description": "Request branded packaging for sealed supplement gummy jars. Use the printed panels to show flavors and gummy count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Supplement Gummy Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -10867,7 +10867,7 @@
       "description": "Create printed boxes sized for sealed protein sachets, with room on the packaging for flavor and serving count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Protein Powder Sachet Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -10981,7 +10981,7 @@
       "description": "Package electrolyte stick packs in a branded carton. Plan the artwork around flavors and stick count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Electrolyte Stick Pack Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -11095,7 +11095,7 @@
       "description": "Get custom printed packaging for sealed collagen sachets. Include the carton count and serving format when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Collagen Sachet Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -11209,7 +11209,7 @@
       "description": "Request branded packaging for sealed greens powder packs. Use the printed panels to show blend and serving count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Greens Powder Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -11323,7 +11323,7 @@
       "description": "Create printed boxes sized for sealed creatine sachets, with room on the packaging for serving size and pack count. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Creatine Sachet Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -11437,7 +11437,7 @@
       "description": "Package sealed herbal supplement bottles in a branded carton. Plan the artwork around blend names and approved product details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Herbal Supplement Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -11551,7 +11551,7 @@
       "description": "Get custom printed packaging for liquid supplement dropper bottles. Include bottle volume and approved artwork when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Liquid Supplement Dropper Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -11665,7 +11665,7 @@
       "description": "Request branded packaging for sealed supplement samples. Use the printed panels to show the trial sizes and sample lineup. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Supplement Sample Kit Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -17136,7 +17136,7 @@
       "description": "Get custom printed packaging for sealed OTC product packs. Include your approved artwork and dosage panels when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom OTC Medicine Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -17250,7 +17250,7 @@
       "description": "Request branded packaging for sealed blister cards. Use the printed panels to show card count and your approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Blister Pack Cartons — custom printed packaging from Box Studio"
         }
       ],
@@ -17364,7 +17364,7 @@
       "description": "Create printed boxes sized for sealed test components, with room on the packaging for kit contents and enclosed instructions. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Diagnostic Kit Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -17478,7 +17478,7 @@
       "description": "Package assembled first aid supplies in a branded carton. Plan the artwork around kit contents and pack size. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom First Aid Kit Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -17592,7 +17592,7 @@
       "description": "Get custom printed packaging for packaged compact medical devices. Include model information and included accessories when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Medical Device Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -17706,7 +17706,7 @@
       "description": "Request branded packaging for sealed eye drop bottles. Use the printed panels to show bottle volume and approved label artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Eye Drop Cartons — custom printed packaging from Box Studio"
         }
       ],
@@ -17820,7 +17820,7 @@
       "description": "Create printed boxes sized for sealed ointment tubes, with room on the packaging for tube size and your approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Ointment Tube Cartons — custom printed packaging from Box Studio"
         }
       ],
@@ -17934,7 +17934,7 @@
       "description": "Package nasal spray bottles and caps in a branded carton. Plan the artwork around bottle volume and approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Nasal Spray Cartons — custom printed packaging from Box Studio"
         }
       ],
@@ -18048,7 +18048,7 @@
       "description": "Get custom printed packaging for sealed wound dressings. Include pack count and dressing dimensions when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Wound Dressing Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18162,7 +18162,7 @@
       "description": "Request branded packaging for packaged medical supply components. Use the printed panels to show kit contents and item counts. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom Medical Supply Kit Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18276,7 +18276,7 @@
       "description": "Request branded packaging for folded T-shirts. Use the printed panels to show sizes and collection artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom T-Shirt Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18390,7 +18390,7 @@
       "description": "Create printed boxes sized for single pairs or sock multipacks, with room on the packaging for sizing and colorways. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Sock Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18504,7 +18504,7 @@
       "description": "Package folded ties and bow ties in a branded carton. Plan the artwork around fabric patterns and gift details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Tie Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18618,7 +18618,7 @@
       "description": "Get custom printed packaging for single garments or underwear multipacks. Include size, cut, and fabric details when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Underwear Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18732,7 +18732,7 @@
       "description": "Request branded packaging for rolled belts and buckles. Use the printed panels to show belt size and color. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Belt Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18846,7 +18846,7 @@
       "description": "Create printed boxes sized for folded scarves, with room on the packaging for fabric, patterns, and collection details. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Scarf Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -18960,7 +18960,7 @@
       "description": "Package eyewear cases or frames in a branded carton. Plan the artwork around frame details and style references. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Eyewear Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -19074,7 +19074,7 @@
       "description": "Get custom printed packaging for folded glove pairs. Include size and material information when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Glove Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -19188,7 +19188,7 @@
       "description": "Request branded packaging for folded baby clothing sets. Use the printed panels to show size and garments included. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Baby Clothing Gift Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -19302,7 +19302,7 @@
       "description": "Create printed boxes sized for coordinated folded apparel, with room on the packaging for the garments included and gifting artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/luxury makeup.webp",
+          "src": "/images/industries/luxury-makeup.webp",
           "alt": "Custom Apparel Gift Set Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25226,7 +25226,7 @@
       "description": "Package sealed CBD tincture bottles in a branded carton. Plan the artwork around dropper height and approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Oil and Tincture Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25340,7 +25340,7 @@
       "description": "Get custom printed packaging for sealed CBD gummy jars or pouches. Include count and approved product details when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Gummy Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25454,7 +25454,7 @@
       "description": "Request branded packaging for sealed CBD capsule bottles. Use the printed panels to show bottle size and approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Capsule Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25568,7 +25568,7 @@
       "description": "Create printed boxes sized for sealed CBD softgel bottles, with room on the packaging for pack count and approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Softgel Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25682,7 +25682,7 @@
       "description": "Package sealed CBD cream jars or tubes in a branded carton. Plan the artwork around container dimensions and approved artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Cream Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25796,7 +25796,7 @@
       "description": "Get custom printed packaging for CBD balm tins and jars. Include lid dimensions and approved artwork when planning your carton artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Balm Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -25910,7 +25910,7 @@
       "description": "Request branded packaging for CBD roll-on bottles. Use the printed panels to show bottle and applicator dimensions. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Roll-On Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -26024,7 +26024,7 @@
       "description": "Create printed boxes sized for sealed CBD samples, with room on the packaging for component sizes and approved set artwork. Box Studio manufactures custom printed packaging to your dimensions, with options for paperboard, kraft, windows, foil, and embossing.",
       "images": [
         {
-          "src": "/images/industries/health and pharma.webp",
+          "src": "/images/industries/health-and-pharma.webp",
           "alt": "Custom CBD Sample Kit Boxes — custom printed packaging from Box Studio"
         }
       ],
@@ -41874,7 +41874,7 @@
       "metaTitle": "Custom Perfume Boxes & Fragrance Packaging | Box Studio",
       "metaDescription": "Browse perfume & fragrance packaging from Box Studio. Open a product page to review structure details and request a production quote.",
       "heroBg": "#efeaf6",
-      "image": "/images/industries/fragrance perfume packaging.webp",
+      "image": "/images/industries/fragrance-perfume-packaging.webp",
       "alt": "Perfume & Fragrance Packaging from Box Studio",
       "intro": "Browse custom perfume & fragrance packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.",
       "descriptionHeading": "Custom perfume and fragrance packaging",
@@ -42120,7 +42120,7 @@
       "metaTitle": "Custom Supplement Boxes & Wellness Packaging | Box Studio",
       "metaDescription": "Browse supplements & wellness packaging from Box Studio. Open a product page to review structure details and request a production quote.",
       "heroBg": "#eaf1ea",
-      "image": "/images/industries/health and pharma.webp",
+      "image": "/images/industries/health-and-pharma.webp",
       "alt": "Supplements & Wellness Packaging from Box Studio",
       "intro": "Browse custom supplements & wellness packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.",
       "descriptionHeading": "Custom supplement and wellness packaging",
@@ -42530,7 +42530,7 @@
       "metaTitle": "Custom Pharmaceutical & Healthcare Boxes | Box Studio",
       "metaDescription": "Browse healthcare & pharmaceuticals packaging from Box Studio. Open a product page to review structure details and request a production quote.",
       "heroBg": "#e8eef6",
-      "image": "/images/industries/health and pharma.webp",
+      "image": "/images/industries/health-and-pharma.webp",
       "alt": "Healthcare & Pharmaceuticals Packaging from Box Studio",
       "intro": "Browse custom healthcare & pharmaceuticals packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.",
       "descriptionHeading": "Custom healthcare and pharmaceutical packaging",
@@ -42612,7 +42612,7 @@
       "metaTitle": "Custom Apparel Boxes & Clothing Packaging | Box Studio",
       "metaDescription": "Browse apparel & fashion packaging from Box Studio. Open a product page to review structure details and request a production quote.",
       "heroBg": "#f1ebe8",
-      "image": "/images/industries/luxury makeup.webp",
+      "image": "/images/industries/luxury-makeup.webp",
       "alt": "Apparel & Fashion Packaging from Box Studio",
       "intro": "Browse custom apparel & fashion packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.",
       "descriptionHeading": "Custom apparel and fashion packaging",
@@ -43104,7 +43104,7 @@
       "metaTitle": "Custom CBD Boxes & Product Packaging | Box Studio",
       "metaDescription": "Browse cbd products packaging from Box Studio. Open a product page to review structure details and request a production quote.",
       "heroBg": "#eaf2eb",
-      "image": "/images/industries/health and pharma.webp",
+      "image": "/images/industries/health-and-pharma.webp",
       "alt": "CBD Products Packaging from Box Studio",
       "intro": "Browse custom cbd products packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.",
       "descriptionHeading": "Custom CBD product packaging",

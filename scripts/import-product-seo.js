@@ -26,7 +26,7 @@ function slugify(value) {
 const INDUSTRY_META = {
   'Cosmetics & Makeup': {
     slug: 'cosmetics-and-makeup-boxes',
-    image: '/images/industries/cosmetic packaging.webp',
+    image: '/images/industries/cosmetic-packaging.jpg',
     metaTitle: 'Custom Cosmetic Boxes & Makeup Packaging | Box Studio',
   },
   Skincare: {
@@ -36,7 +36,7 @@ const INDUSTRY_META = {
   },
   'Perfume & Fragrance': {
     slug: 'perfume-and-fragrance-boxes',
-    image: '/images/industries/fragrance perfume packaging.webp',
+    image: '/images/industries/fragrance-perfume-packaging.webp',
     metaTitle: 'Custom Perfume Boxes & Fragrance Packaging | Box Studio',
   },
   'Candles & Home Fragrance': {
@@ -51,7 +51,7 @@ const INDUSTRY_META = {
   },
   'Supplements & Wellness': {
     slug: 'supplements-and-wellness-boxes',
-    image: '/images/industries/health and pharma.webp',
+    image: '/images/industries/health-and-pharma.webp',
     metaTitle: 'Custom Supplement Boxes & Wellness Packaging | Box Studio',
   },
   'Chocolate & Confectionery': {
@@ -76,12 +76,12 @@ const INDUSTRY_META = {
   },
   'Healthcare & Pharmaceuticals': {
     slug: 'healthcare-and-pharmaceuticals-boxes',
-    image: '/images/industries/health and pharma.webp',
+    image: '/images/industries/health-and-pharma.webp',
     metaTitle: 'Custom Pharmaceutical & Healthcare Boxes | Box Studio',
   },
   'Apparel & Fashion': {
     slug: 'apparel-and-fashion-boxes',
-    image: '/images/industries/luxury makeup.webp',
+    image: '/images/industries/luxury-makeup.webp',
     metaTitle: 'Custom Apparel Boxes & Clothing Packaging | Box Studio',
   },
   'Electronics & Tech Accessories': {
@@ -111,7 +111,7 @@ const INDUSTRY_META = {
   },
   'CBD Products': {
     slug: 'cbd-products-boxes',
-    image: '/images/industries/health and pharma.webp',
+    image: '/images/industries/health-and-pharma.webp',
     metaTitle: 'Custom CBD Boxes & Product Packaging | Box Studio',
   },
   Cigars: {

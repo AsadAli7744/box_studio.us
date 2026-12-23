@@ -6,7 +6,7 @@ export const metadata = buildPageMetadata({
   description:
     'See how Box Studio packaging boxes protect products longer on shelf, reduce damage, and help brands grow with stronger presentation and production-ready structure.',
   path: '/beautiful-future',
-  image: absoluteSeoUrl('/images/new_page/campaign-hero.webp'),
+  image: absoluteSeoUrl('/images/new-page/campaign-hero.webp'),
 });
 
 export default function Page() {

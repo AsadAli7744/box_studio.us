@@ -6,14 +6,7 @@ export const metadata = buildPageMetadata({
   description:
     'Explore packaging materials — SBS/C2S paperboard, kraft, corrugated flute, greyboard, specialty wraps, and more. Match board to your product, then request a quote.',
   path: '/shop-by-material',
-  image: absoluteSeoUrl('/images/home hero/premium-packaging-desktop.webp'),
-  keywords: [
-    'packaging materials',
-    'kraft packaging',
-    'paperboard boxes',
-    'corrugated boxes',
-    'custom box materials',
-  ],
+  image: absoluteSeoUrl('/images/home-hero/premium-packaging-desktop.webp'),
 });
 
 export default function Page() {

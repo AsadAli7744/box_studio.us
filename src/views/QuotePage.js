@@ -12,6 +12,7 @@ import { downloadTextFile, submitQuoteRequest } from '../services/submissions';
 import { buildQuoteSummary } from '../utils/summary';
 import { FILE_ACCEPT } from '../utils/files';
 import { STANDARD_MOQ_ANSWER, STANDARD_MOQ_LABEL } from '../data/productSeoGuide';
+import { finishes, getFinish, getMaterial, materials } from '../data/catalog';
 import { selectionFromProduct, withPreservedContact } from '../utils/quoteDraft';
 
 export default function QuotePage({ initialProductSlug = '' }) {
@@ -27,6 +28,15 @@ export default function QuotePage({ initialProductSlug = '' }) {
   const product = quote.customDesign ? null : getProduct(quote.productSlug);
   const artwork = quote.files[0];
   const productSlug = String(initialProductSlug || '').trim();
+  const materialOptions = (product?.materialIds || [])
+    .map((id) => getMaterial(id))
+    .filter(Boolean);
+  const finishOptions = (product?.finishIds || [])
+    .map((id) => getFinish(id))
+    .filter(Boolean);
+  const visibleMaterials = materialOptions.length ? materialOptions : materials;
+  const visibleFinishes = finishOptions.length ? finishOptions : finishes;
+  const selectedFinishIds = Array.isArray(quote.finishIds) ? quote.finishIds : [];
 
   usePageMeta({
     title: 'Request a Custom Packaging Quote | MOQ 1,000 pcs | Box Studio',
@@ -34,12 +44,6 @@ export default function QuotePage({ initialProductSlug = '' }) {
       'Request a custom packaging quote. Share product type, size, material, finish, quantity (MOQ 1,000 pcs), and artwork. Box Studio confirms structure, proof, and production timing.',
     path: '/quote',
     image: absoluteUrl('/images/hero-smooth.png'),
-    keywords: [
-      'custom packaging quote',
-      'order custom boxes',
-      'packaging MOQ',
-      'request packaging quote',
-    ],
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -92,6 +96,9 @@ export default function QuotePage({ initialProductSlug = '' }) {
     }
     const typeValue = productType || product?.industry || '';
     if (!typeValue && !product?.name) next.productType = 'Select a product type.';
+    const materialChoice = String(quote.materialId || '').trim();
+    if (!materialChoice) next.material = 'Select a board or material.';
+    if (!selectedFinishIds.length) next.finish = 'Select at least one finish.';
     setErrors(next);
     setSubmitError('');
     if (Object.keys(next).length || fileErrors.length) return;
@@ -109,11 +116,16 @@ export default function QuotePage({ initialProductSlug = '' }) {
       .filter(Boolean)
       .join('\n');
 
+    const material = getMaterial(materialChoice);
+    const materialName = materialChoice === 'advice' ? 'I need advice' : material?.name || '';
+    const finishNames = selectedFinishIds.includes('advice')
+      ? 'I need advice'
+      : selectedFinishIds.map((id) => getFinish(id)?.name).filter(Boolean).join(', ');
     const draftForSummary = {
       ...quote,
       notes: notesWithBrief,
-      finishIds: [],
-      materialId: '',
+      finishIds: selectedFinishIds.filter((id) => id !== 'advice'),
+      materialId: materialChoice === 'advice' ? '' : materialChoice,
       length: '',
       width: '',
       height: '',
@@ -135,10 +147,10 @@ export default function QuotePage({ initialProductSlug = '' }) {
         formData.append('height', '');
         formData.append('unit', quote.unit || 'mm');
         formData.append('dimensionsUnsure', '1');
-        formData.append('materialId', '');
-        formData.append('materialName', '');
-        formData.append('finishIds', '');
-        formData.append('finishNames', '');
+        formData.append('materialId', materialChoice === 'advice' ? '' : materialChoice);
+        formData.append('materialName', materialName);
+        formData.append('finishIds', selectedFinishIds.filter((id) => id !== 'advice').join(','));
+        formData.append('finishNames', finishNames);
         formData.append('sampleRequest', sampleRequest ? '1' : '0');
         formData.append('notes', notesWithBrief);
         formData.append('productSlug', quote.productSlug || '');
@@ -185,7 +197,7 @@ export default function QuotePage({ initialProductSlug = '' }) {
       <form className="quote-card" onSubmit={onSubmit} noValidate>
         <h2>Get a Quote</h2>
         <p className="quote-card-lead">
-          Required: name, email or phone, product type, and quantity.
+          Required: name, email or phone, product type, board or material, finish, and quantity.
         </p>
         <p className="quote-moq-note">
           {STANDARD_MOQ_LABEL}. {STANDARD_MOQ_ANSWER}
@@ -260,6 +272,56 @@ export default function QuotePage({ initialProductSlug = '' }) {
               </select>
               {errors.productType ? <small>{errors.productType}</small> : null}
             </label>
+
+            <label>
+              Board or material *
+              <select
+                name="materialId"
+                value={quote.materialId || ''}
+                onChange={(event) => setField('materialId', event.target.value)}
+              >
+                <option value="">Select a board or material</option>
+                {visibleMaterials.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+                <option value="advice">I need advice</option>
+              </select>
+              {errors.material ? <small>{errors.material}</small> : null}
+            </label>
+
+            <fieldset className="quote-fieldset">
+              <legend>Finish *</legend>
+              <div className="quote-finish-grid">
+                {visibleFinishes.map((item) => (
+                  <label key={item.id} className="quote-check">
+                    <input
+                      type="checkbox"
+                      checked={selectedFinishIds.includes(item.id)}
+                      onChange={() => {
+                        const next = selectedFinishIds.includes(item.id)
+                          ? selectedFinishIds.filter((id) => id !== item.id)
+                          : [...selectedFinishIds.filter((id) => id !== 'advice'), item.id];
+                        setField('finishIds', next);
+                      }}
+                    />
+                    {item.name}
+                  </label>
+                ))}
+                <label className="quote-check">
+                  <input
+                    type="checkbox"
+                    checked={selectedFinishIds.includes('advice')}
+                    onChange={() =>
+                      setField('finishIds', selectedFinishIds.includes('advice') ? [] : ['advice'])
+                    }
+                  />
+                  I need advice
+                </label>
+              </div>
+              {errors.finish ? <small>{errors.finish}</small> : null}
+            </fieldset>
 
             <label>
               Quantity (pcs) *

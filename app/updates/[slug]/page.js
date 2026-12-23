@@ -27,6 +27,10 @@ export async function generateMetadata({ params }) {
     description: article.subtitle,
     path: `/updates/${article.slug}`,
     image: absoluteSeoUrl(article.heroImage),
+    ogType: 'article',
+    publishedTime: article.publishedAt,
+    modifiedTime: article.modifiedAt || article.publishedAt,
+    author: article.author,
   });
 }
 
