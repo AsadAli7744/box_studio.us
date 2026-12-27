@@ -5,7 +5,7 @@ import { CiCircleChevDown } from 'react-icons/ci';
 import { DEFAULT_HOME_FAQS } from '../data/catalogContent';
 import styles from './HomeFaq.module.css';
 
-export default function HomeFaq({ faqs }) {
+export default function HomeFaq({ faqs, heading }) {
   const items = Array.isArray(faqs) && faqs.length ? faqs : DEFAULT_HOME_FAQS;
   const baseId = useId();
   const [openIndexes, setOpenIndexes] = useState(() => new Set());
@@ -32,7 +32,11 @@ export default function HomeFaq({ faqs }) {
       <div className={styles.inner}>
         <header className={styles.header}>
           <h2 id="home-faq-heading">
-            Top <span>FAQs</span>
+            {heading || (
+              <>
+                Top <span>FAQs</span>
+              </>
+            )}
           </h2>
         </header>
 

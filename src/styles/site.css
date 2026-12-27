@@ -1712,6 +1712,32 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   font-size: clamp(1rem, 1.25vw, 1.12rem);
   line-height: 1.75;
 }
+.catalog-industry-description-copy h2,
+.catalog-industry-description-copy h3 {
+  margin: 0.4rem 0 0;
+  color: #12241f;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.catalog-industry-description-copy ul {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.7;
+}
+.catalog-industry-description-copy li + li {
+  margin-top: 0.45rem;
+}
+.page-content-section {
+  display: grid;
+  gap: 0.85rem;
+}
+.page-content-section + .page-content-section {
+  margin-top: 1.6rem;
+}
 .catalog-industry-description-link {
   display: inline-flex;
   align-items: center;

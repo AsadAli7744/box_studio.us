@@ -177,9 +177,9 @@ export function buildIndustryKeywords(industryName, productNames = []) {
 /** Hub / marketing page SEO presets (exact public labels preserved in H1s elsewhere). */
 export const HUB_SEO = {
   home: {
-    metaTitle: 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
+    metaTitle: 'Custom Box Packaging Made for Your Brand | Box Studio',
     metaDescription:
-      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
+      'Custom box packaging made to your size, print and finish. Box Studio makes custom boxes for retail, cosmetics and more in bulk. Request a quote today.',
     keywords: [
       'custom packaging boxes',
       'custom printed boxes',
@@ -192,9 +192,9 @@ export const HUB_SEO = {
     ],
   },
   industries: {
-    metaTitle: 'Shop By Industry | Custom Packaging Boxes by Market | Box Studio',
+    metaTitle: 'Custom Boxes for All Industries We Serve | Box Studio',
     metaDescription:
-      'Shop custom packaging by industry — cosmetics & skincare, makeup, hair care, fragrance, foodservice, bakery, chocolate, healthcare, and more. Open a path and request a quote.',
+      'Custom boxes for industries we serve: beauty, food, bakery, health, apparel and jewelry. Wholesale packaging with logo printing. Get a free quote today.',
     keywords: [
       'shop by industry packaging',
       'custom packaging by industry',

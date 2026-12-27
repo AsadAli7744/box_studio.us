@@ -15,33 +15,33 @@ import styles from './HowItWorksAdvanced.module.css';
 const STEPS = [
   {
     icon: PiClipboardTextDuotone,
-    title: 'Submit quote request',
-    text: 'Share your requirements, box style, dimensions, and quantity.',
+    title: 'Share Your Requirements',
+    text: 'Tell us about your product, dimensions, preferred box style, order quantity, and intended use so we can assess your packaging needs.',
   },
   {
     icon: PiChatCircleDotsDuotone,
-    title: 'We reach out & finalize pricing',
-    text: 'Our team connects with you, understands your needs, and finalizes the best pricing.',
+    title: 'Choose Box Specifications',
+    text: 'Select suitable materials, box structures, dimensions, printing options, and finishes based on your product and brand requirements.',
   },
   {
     icon: PiCubeFocusDuotone,
-    title: 'Box mockup is prepared',
-    text: 'We create a digital or physical mockup for your approval.',
+    title: 'Review Your Quote',
+    text: 'Receive pricing based on your selected specifications, order quantity, and customization requirements before you confirm the project.',
   },
   {
     icon: PiFactoryDuotone,
-    title: 'Order preparation',
-    text: 'Once approved, we begin production with premium materials and precision.',
+    title: 'Approve Your Artwork',
+    text: 'Submit your design or discuss artwork support, then review the proposed layout and approve the final proof before production.',
   },
   {
     icon: PiSealCheckDuotone,
-    title: 'Quality check',
-    text: 'Every box goes through a strict quality check to ensure it meets our high standards.',
+    title: 'Begin Box Production',
+    text: 'Once you approve the artwork and order details, your custom boxes move into production according to the agreed project specifications.',
   },
   {
     icon: PiPackageDuotone,
-    title: 'Delivered to client',
-    text: 'Your custom packaging is safely packed and delivered on time, every time.',
+    title: 'Receive Your Order',
+    text: 'Your completed packaging goes through the required quality checks before dispatch, with delivery arrangements based on your confirmed order.',
   },
 ];
 
@@ -59,9 +59,9 @@ export default function HowItWorksAdvanced({ config } = {}) {
   const [visible, setVisible] = useState(false);
   const eyebrow = config?.eyebrow || 'How it works';
   const heading = config?.heading || 'From quote request to delivery';
-  const lead =
-    config?.lead ||
-    'Watch each stage light up — from quote to proof to delivery — so the process stays clear before production starts.';
+  const lead = config && Object.prototype.hasOwnProperty.call(config, 'lead')
+    ? config.lead
+    : 'Watch each stage light up — from quote to proof to delivery — so the process stays clear before production starts.';
   const ctaLabel = config?.ctaLabel || 'Start with a quote';
   const ctaHref = config?.ctaHref || '/quote';
   const EyebrowTag = pickTag(config?.eyebrowTag, 'p');
@@ -123,9 +123,11 @@ export default function HowItWorksAdvanced({ config } = {}) {
           <HeadingTag id="how-it-works-advanced-heading" style={fontSizeStyle(config?.headingFontSize)}>
             {heading}
           </HeadingTag>
-          <LeadTag className={styles.lead} style={fontSizeStyle(config?.leadFontSize)}>
-            {lead}
-          </LeadTag>
+          {lead ? (
+            <LeadTag className={styles.lead} style={fontSizeStyle(config?.leadFontSize)}>
+              {lead}
+            </LeadTag>
+          ) : null}
         </header>
 
         <div className={styles.stage}>

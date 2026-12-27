@@ -1,17 +1,16 @@
 import HomePage from '../src/views/HomePage';
-import { getPublicCatalog } from '../src/server/publicCatalog';
+import { getPageMeta } from '../src/data/pageMetas';
 import { absoluteSeoUrl, buildPageMetadata } from '../src/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
-  const catalog = await getPublicCatalog();
-  const seo = catalog?.home?.seo || {};
+  const seo = getPageMeta('/') || {};
   return buildPageMetadata({
-    title: seo.metaTitle || 'Custom Cosmetic Packaging & Printed Boxes | Box Studio',
+    title: seo.metaTitle || 'Custom Box Packaging Made for Your Brand | Box Studio',
     description:
       seo.metaDescription ||
-      'Get custom printed cosmetic boxes for makeup, skincare, and fragrance. Choose your carton size, foil stamping, and embossing. Request a quote from Box Studio.',
+      'Custom box packaging made to your size, print and finish. Box Studio makes custom boxes for retail, cosmetics and more in bulk. Request a quote today.',
     path: '/',
     image: absoluteSeoUrl('/images/home-hero/premium-packaging-desktop.webp'),
   });

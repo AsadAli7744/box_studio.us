@@ -16,9 +16,9 @@ import {
 
 export const metadata = {
   ...buildPageMetadata({
-    title: 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
+    title: 'Custom Box Packaging Made for Your Brand | Box Studio',
     description:
-      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
+      'Custom box packaging made to your size, print and finish. Box Studio makes custom boxes for retail, cosmetics and more in bulk. Request a quote today.',
     path: '/',
     image: absoluteSeoUrl('/images/hcp-home/hero-fantasy-eyes.webp'),
   }),

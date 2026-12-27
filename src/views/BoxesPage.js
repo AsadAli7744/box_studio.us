@@ -6,6 +6,8 @@ import CtaArrow from '../components/CtaArrow';
 import HomeFaq from '../components/HomeFaq';
 import ProductCard from '../components/ProductCard';
 import { getIndustryDescription, getIndustryDetailFaqs, getIndustryGroup } from '../data/industries';
+import { getPageContent } from '../data/pageContent';
+import PageContentBlocks from '../components/PageContentBlocks';
 import { absoluteUrl } from '../data/site';
 import { useCatalog } from '../context/CatalogContext';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -46,16 +48,23 @@ export default function BoxesPage({
   const path = industry
     ? `/${industry.pathSlug || industry.slug}`
     : '/industries';
+  const pageContent = industry ? getPageContent(path) : null;
   const title = industry
-    ? (industry.title || `${industry.name} Packaging`)
+    ? (pageContent?.h1 || industry.title || `${industry.name} Packaging`)
     : 'Shop By Industry';
   const progressivelyLoad = true;
   const visibleResults = progressivelyLoad ? results.slice(0, visibleCount) : results;
   const hasMore = progressivelyLoad && visibleCount < results.length;
-  const industryFaqs = industry ? getIndustryDetailFaqs(industry) : [];
-  const industryDescription = industry ? getIndustryDescription(industry) : null;
+  const industryFaqs = pageContent
+    ? pageContent.faqs || []
+    : industry
+      ? getIndustryDetailFaqs(industry)
+      : [];
+  const industryDescription = industry && !pageContent ? getIndustryDescription(industry) : null;
   const industryIntro = industry
-    ? (industry.intro || `Browse custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.`)
+    ? ((pageContent?.intro || []).join(' ')
+      || industry.intro
+      || `Browse custom ${industry.name.toLowerCase()} packaging from Box Studio. Review structures and finishes, then request a production quote. Minimum order quantity (MOQ) is 1,000 pcs.`)
     : '';
   const industryImage = industry?.heroImage || industry?.image || '/images/premium-products-in-six-elegant-arches.png';
   const industryAlt = industry?.alt || `${title} from Box Studio`;
@@ -207,6 +216,22 @@ export default function BoxesPage({
           )}
         </div>
       </div>
+      {industry && pageContent?.sections?.length ? (
+        <section
+          className="catalog-industry-description"
+          aria-label={`${title} details`}
+        >
+          <div className="catalog-industry-description-inner">
+            <div className="catalog-industry-description-copy">
+              <PageContentBlocks sections={pageContent.sections} />
+            </div>
+            <Link href="/quote" className="catalog-industry-description-link">
+              Get a quote
+              <CtaArrow />
+            </Link>
+          </div>
+        </section>
+      ) : null}
       {industry && industryDescription ? (
         <section
           className="catalog-industry-description"
@@ -242,7 +267,9 @@ export default function BoxesPage({
           </div>
         </section>
       ) : null}
-      {industry && industryFaqs.length ? <HomeFaq faqs={industryFaqs} /> : null}
+      {industry && industryFaqs.length ? (
+        <HomeFaq faqs={industryFaqs} heading={pageContent?.faqHeading || undefined} />
+      ) : null}
     </div>
   );
 }

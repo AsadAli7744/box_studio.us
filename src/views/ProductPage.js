@@ -9,6 +9,7 @@ import RelatedSlider from '../components/RelatedSlider';
 import { trackEvent } from '../components/Analytics';
 import { finishes, getFinish, getInsert, getMaterial, materials } from '../data/catalog';
 import { buildProductSeoGuide, getProductCommerceNotes } from '../data/productSeoGuide';
+import { getPageContent } from '../data/pageContent';
 import { absoluteUrl, site } from '../data/site';
 import { useCatalog } from '../context/CatalogContext';
 import { useLoading } from '../context/LoadingContext';
@@ -323,8 +324,20 @@ function labelList(ids = [], lookup) {
     .filter(Boolean);
 }
 
-function buildDetailBlocks(product, seoGuide) {
+function buildDetailBlocks(product, seoGuide, pageContent) {
   const blocks = [];
+  if (pageContent?.sections?.length) {
+    pageContent.sections.forEach((section) => {
+      if (section.heading) blocks.push({ type: 'h2', text: section.heading });
+      (section.blocks || []).forEach((block) => {
+        if (block.type === 'ul') blocks.push({ type: 'ul', items: block.items || [] });
+        else if (block.type === 'h3') blocks.push({ type: 'h3', text: block.text });
+        else if (block.text) blocks.push({ type: 'p', text: block.text });
+      });
+    });
+    return blocks;
+  }
+
   const sections = seoGuide?.descriptionSections || [];
 
   if (sections.length) {
@@ -387,8 +400,11 @@ function buildDetailBlocks(product, seoGuide) {
   return blocks;
 }
 
-function ProductDetailScrollSection({ product, seoGuide }) {
-  const blocks = useMemo(() => buildDetailBlocks(product, seoGuide), [product, seoGuide]);
+function ProductDetailScrollSection({ product, seoGuide, pageContent }) {
+  const blocks = useMemo(
+    () => buildDetailBlocks(product, seoGuide, pageContent),
+    [product, seoGuide, pageContent],
+  );
   if (!blocks.length) return null;
 
   return (
@@ -396,19 +412,25 @@ function ProductDetailScrollSection({ product, seoGuide }) {
       className="product-detail-scroll"
       aria-labelledby="product-detail-scroll-heading"
     >
-      <div className="product-detail-scroll-head">
-        <div className="product-detail-scroll-head-copy">
-          <h2 id="product-detail-scroll-heading">Product details</h2>
-          <p>
-            Specifications, materials, finishing, and ordering notes for{' '}
-            <span>{product.name}</span>. Scroll the panel below to read the full brief.
-          </p>
-        </div>
-        <div className="product-detail-scroll-hint" aria-hidden="true">
-          <span />
-          Scroll for more
-        </div>
-      </div>
+        {pageContent ? (
+          <h2 id="product-detail-scroll-heading" className="sr-only">
+            {pageContent.h1}
+          </h2>
+        ) : (
+          <div className="product-detail-scroll-head">
+            <div className="product-detail-scroll-head-copy">
+              <h2 id="product-detail-scroll-heading">Product details</h2>
+              <p>
+                Specifications, materials, finishing, and ordering notes for{' '}
+                <span>{product.name}</span>. Scroll the panel below to read the full brief.
+              </p>
+            </div>
+            <div className="product-detail-scroll-hint" aria-hidden="true">
+              <span />
+              Scroll for more
+            </div>
+          </div>
+        )}
 
       <div className="product-detail-scroll-body">
         <div
@@ -455,15 +477,18 @@ function ProductDetailScrollSection({ product, seoGuide }) {
         <div className="product-detail-scroll-fade" aria-hidden="true" />
       </div>
 
-      <p className="product-detail-scroll-foot">
-        Final materials, finishes, and timelines are confirmed on your order and artwork approval.
-      </p>
+      {pageContent ? null : (
+        <p className="product-detail-scroll-foot">
+          Final materials, finishes, and timelines are confirmed on your order and artwork approval.
+        </p>
+      )}
     </section>
   );
 }
 
-function ProductFaqSection({ product, seoGuide }) {
+function ProductFaqSection({ product, seoGuide, pageContent }) {
   const faqItems = useMemo(() => {
+    if (pageContent) return pageContent.faqs || [];
     const list = [...(seoGuide?.aeoFaqs || []), ...(product.faqs || [])];
     const seen = new Set();
     return list.filter((item) => {
@@ -472,15 +497,15 @@ function ProductFaqSection({ product, seoGuide }) {
       seen.add(key);
       return true;
     });
-  }, [product, seoGuide]);
+  }, [product, seoGuide, pageContent]);
 
   if (!faqItems.length) return null;
 
   return (
     <section className="product-faq-section" aria-labelledby="product-faq-heading">
       <div className="product-faq-intro">
-        <h2 id="product-faq-heading">Frequently asked questions</h2>
-        <p>About {product.name} — ordering, customisation, and timelines.</p>
+        <h2 id="product-faq-heading">{pageContent?.faqHeading || 'Frequently asked questions'}</h2>
+        {pageContent ? null : <p>About {product.name} — ordering, customisation, and timelines.</p>}
       </div>
       <div className="product-faq-list">
         <Accordion items={faqItems} />
@@ -535,9 +560,12 @@ export default function ProductPage() {
         { label: product.name },
       ]
     : [];
+  const pageContent = product ? getPageContent(`/${product.slug}`) : null;
   const seoGuide = product ? buildProductSeoGuide(product) : null;
   const faqEntities = product
-    ? [...(seoGuide?.aeoFaqs || []), ...(product.faqs || [])]
+    ? (pageContent
+        ? pageContent.faqs || []
+        : [...(seoGuide?.aeoFaqs || []), ...(product.faqs || [])])
         .filter((item, index, list) => list.findIndex((entry) => entry.q === item.q) === index)
         .map((item) => ({
           '@type': 'Question',
@@ -569,10 +597,14 @@ export default function ProductPage() {
                 product.keywords
                 || seoGuide?.searchPhrases?.slice(0, 12).join(', '),
             },
-            {
-              '@type': 'FAQPage',
-              mainEntity: faqEntities,
-            },
+            ...(faqEntities.length
+              ? [
+                  {
+                    '@type': 'FAQPage',
+                    mainEntity: faqEntities,
+                  },
+                ]
+              : []),
             breadcrumbJson(crumbs),
           ],
         }
@@ -598,7 +630,7 @@ export default function ProductPage() {
 
   const image = product.images[0];
   const artwork = quote.files[0];
-  const trustBrief = productTrustBrief(product);
+  const trustBrief = (pageContent?.intro || []).join(' ') || productTrustBrief(product);
   const tags = [
     product.industryLabel,
     product.applications?.[0],
@@ -732,7 +764,7 @@ export default function ProductPage() {
             className="product-trust-heading"
             fontSize={product.nameFontSize}
           >
-            {product.name}
+            {pageContent?.h1 || product.name}
           </TextTag>
           {trustBrief ? (
             <TextTag
@@ -933,10 +965,15 @@ export default function ProductPage() {
       </section>
 
       <div className="product-page-lower">
-        <ProductSpecsSection product={product} />
-        <ProductDetailScrollSection key={product.slug} product={product} seoGuide={seoGuide} />
+        {pageContent ? null : <ProductSpecsSection product={product} />}
+        <ProductDetailScrollSection
+          key={product.slug}
+          product={product}
+          seoGuide={seoGuide}
+          pageContent={pageContent}
+        />
         <RelatedSlider items={related} />
-        <ProductFaqSection product={product} seoGuide={seoGuide} />
+        <ProductFaqSection product={product} seoGuide={seoGuide} pageContent={pageContent} />
         <ProductQuoteCta product={product} />
       </div>
     </article>

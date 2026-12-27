@@ -14,6 +14,8 @@ import CtaArrow from '../components/CtaArrow';
 import TrustedByBar from '../components/TrustedByBar';
 import { useCatalog } from '../context/CatalogContext';
 import { listedIndustries } from '../data/industries';
+import { applyHomeDocumentCopy, HOME_DOCUMENT_COPY } from '../data/homePageCopy';
+import { getPageMeta } from '../data/pageMetas';
 import { absoluteUrl, site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from './HcpHomePage.module.css';
@@ -74,9 +76,9 @@ function Hero({ hero }) {
   const lead =
     hero?.copy ||
     hero?.p1 ||
-    'Box Studio designs and manufactures custom packaging for businesses across industries. Our capabilities span folding cartons, rigid boxes, mailer boxes, labels, stickers, paper bags and hang tags. From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.';
+    'Your product has its own shape, purpose, and place in the market. Your packaging should reflect each. Box Studio creates custom boxes with a logo, tailored sizes, practical structures, and brand-ready print options. From product launches to repeat wholesale orders, you get packaging that suits how you sell, ship, and present your products.';
   const quoteHref = hero?.primaryHref || hero?.ctaHref || '/quote';
-  const ctaText = hero?.primaryLabel || hero?.ctaText || 'Get a Quote';
+  const ctaText = hero?.primaryLabel || hero?.ctaText || 'Get a Free Quote';
   const heroBackground = hero?.backgroundColor || '#eef4f2';
 
   return (
@@ -116,7 +118,7 @@ function Hero({ hero }) {
           </Link>
           <a href={`mailto:${site.email}`} className={styles.heroSecondaryCta}>
             <EmailIcon />
-            <span>Email us</span>
+            <span>{hero?.secondaryLabel || 'Talk to Us'}</span>
           </a>
         </div>
       </div>
@@ -281,15 +283,15 @@ function IndustryPairs({ industries, products, section }) {
 export default function HcpHomePage() {
   const { industries: industryDefs, products, home } = useCatalog();
   const industries = listedIndustries(industryDefs);
-  const homeData = home || {};
-  const seo = homeData.seo || {};
+  const homeData = applyHomeDocumentCopy(home || {});
+  const seo = getPageMeta('/') || homeData.seo || {};
   const hero = homeData.hero || {};
 
   usePageMeta({
-    title: seo.metaTitle || 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
+    title: seo.metaTitle || 'Custom Box Packaging Made for Your Brand | Box Studio',
     description:
       seo.metaDescription ||
-      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
+      'Custom box packaging made to your size, print and finish. Box Studio makes custom boxes for retail, cosmetics and more in bulk. Request a quote today.',
     path: '/',
     image: absoluteUrl(HERO_OG),
     jsonLd: {
@@ -325,7 +327,7 @@ export default function HcpHomePage() {
         }
       />
       <HomeBlogs />
-      <HomeFaq faqs={homeData.faqs} />
+      <HomeFaq faqs={homeData.faqs} heading={HOME_DOCUMENT_COPY.faqHeading} />
     </div>
   );
 }

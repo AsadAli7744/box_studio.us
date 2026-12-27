@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { HiOutlineArrowUpRight, HiOutlineClock } from 'react-icons/hi2';
 import { PiBookmarkSimpleDuotone, PiQuotesDuotone } from 'react-icons/pi';
+import { HOME_DOCUMENT_COPY } from '../data/homePageCopy';
 import { getHighlight, getHighlightCards } from '../data/highlights';
 import styles from './HomeBlogs.module.css';
 
@@ -172,12 +173,9 @@ export default function HomeBlogs() {
     <section className={styles.section} aria-labelledby="home-blogs-heading">
       <div className={styles.inner}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>From the journal</p>
-          <h2 id="home-blogs-heading">Packaging notes worth reading</h2>
-          <p className={styles.lead}>
-            Structure, print, finishing, and shelf presence — short updates for brands planning
-            custom packaging boxes.
-          </p>
+          <p className={styles.eyebrow}>{HOME_DOCUMENT_COPY.journal.eyebrow}</p>
+          <h2 id="home-blogs-heading">{HOME_DOCUMENT_COPY.journal.heading}</h2>
+          <p className={styles.lead}>{HOME_DOCUMENT_COPY.journal.lead}</p>
         </header>
 
         <div className={styles.collage}>

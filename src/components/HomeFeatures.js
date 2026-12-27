@@ -2,36 +2,36 @@ import styles from './HomeFeatures.module.css';
 
 const IMG = '/images/why-us';
 
-const DEFAULT_EYEBROW = 'Why BoxStudio';
-const DEFAULT_HEADING = 'Why Choose BoxStudio?';
+const DEFAULT_EYEBROW = 'Why Choose Box Studio?';
+const DEFAULT_HEADING = 'Packaging That Works Better';
 const DEFAULT_LEAD =
-  'Design, production, and global delivery — a complete packaging partner for your brand.';
+  'Your packaging should fit your product, reflect your brand, and meet practical business needs.';
 
 const DEFAULT_FEATURES = [
   {
-    title: 'Design Comes Free',
-    text: 'Custom, brand-focused packaging design at no extra cost.',
+    title: 'Made for Your Products',
+    text: "Choose box dimensions, structures, and inserts that match your product's shape, weight, and protection needs.",
     image: `${IMG}/design.png`,
     imageAlt: 'Custom packaging design with dieline and foil-stamped box',
     icon: 'pen',
   },
   {
-    title: 'In-House Production',
-    text: 'Complete control for consistent quality and faster turnaround.',
+    title: 'Your Brand, Your Design',
+    text: 'Add your logo, brand colors, artwork, and custom print details to create packaging that represents your business.',
     image: `${IMG}/manufacturing.png`,
     imageAlt: 'In-house packaging manufacturing equipment',
     icon: 'layers',
   },
   {
-    title: 'Premium Packaging, Better Value',
-    text: 'Global quality with competitive manufacturing costs.',
+    title: 'Options for Every Budget',
+    text: 'Select suitable materials, finishes, and order quantities that align with your product requirements and budget.',
     image: `${IMG}/production_design.png`,
     imageAlt: 'BoxStudio branded custom packaging',
     icon: '',
   },
   {
     title: 'Global Order Support',
-    text: 'Reliable shipping and export assistance to the US and worldwide.',
+    text: 'Get your custom packaging delivered across the United States and worldwide, with shipping arrangements tailored to your destination and order requirements.',
     image: `${IMG}/global.png`,
     imageAlt: 'Global shipping and order support',
     icon: 'globe',

@@ -16,6 +16,7 @@ import {
   clipSeoText,
 } from './seoContent.js';
 import { productOgImagePath, resolveProductImage } from './productImages.js';
+import { getPageMeta } from './pageMetas.js';
 
 function slugify(value) {
   return String(value || '')
@@ -543,17 +544,20 @@ export function buildIndustrySeoCopy(industry) {
 export function getShopIndustryDefinitions() {
   return SHOP_BY_INDUSTRY.map((industry) => {
     const productNames = (industry.products || []).map((item) => item.name).filter(Boolean);
+    const pathSlug = industryPathSlugFromName(industry.name);
+    const pageMeta = getPageMeta(`/${pathSlug}`);
     return {
       slug: industry.slug,
       name: industry.name,
       title: industry.title,
-      metaTitle: buildIndustryMetaTitle(industry.name, industry.title),
-      metaDescription: buildIndustryMetaDescription(industry.name, industry.blurb, productNames),
+      metaTitle: pageMeta?.metaTitle || buildIndustryMetaTitle(industry.name, industry.title),
+      metaDescription:
+        pageMeta?.metaDescription || buildIndustryMetaDescription(industry.name, industry.blurb, productNames),
       keywords: buildIndustryKeywords(industry.name, productNames).join(', '),
       image: industry.image,
       heroImage: industry.heroImage || industry.image,
       heroBg: industry.heroBg,
-      pathSlug: industryPathSlugFromName(industry.name),
+      pathSlug,
       listed: true,
       blurb: industry.blurb,
     };
@@ -587,13 +591,15 @@ export function buildShopCatalogSeed() {
     const pathSlug = industryPathSlugFromName(industry.name);
     const seo = buildIndustrySeoCopy(industry);
     const productNames = (industry.products || []).map((item) => item.name).filter(Boolean);
-    const metaDescription = buildIndustryMetaDescription(industry.name, industry.blurb, productNames);
+    const pageMeta = getPageMeta(`/${pathSlug}`);
+    const metaDescription =
+      pageMeta?.metaDescription || buildIndustryMetaDescription(industry.name, industry.blurb, productNames);
     return {
       slug: industry.slug,
       name: industry.name,
       title: industry.title,
       pathSlug,
-      metaTitle: buildIndustryMetaTitle(industry.name, industry.title),
+      metaTitle: pageMeta?.metaTitle || buildIndustryMetaTitle(industry.name, industry.title),
       metaDescription,
       keywords: (seo.keywords || buildIndustryKeywords(industry.name, productNames)).join(', '),
       heroBg: industry.heroBg,
@@ -620,7 +626,8 @@ export function buildShopCatalogSeed() {
       const note = String(item.note || '').trim();
       const short = buildProductCardShort(item.name, industry.name, note);
       const description = buildProductSeoDescription(item.name, industry.name, note);
-      const meta = buildProductMetaDescription(item.name, industry.name, note);
+      const pageMeta = getPageMeta(`/${slug}`);
+      const meta = pageMeta?.metaDescription || buildProductMetaDescription(item.name, industry.name, note);
       const keywords = buildProductKeywords(item.name, industry.name).join(', ');
       return {
         slug,
@@ -629,7 +636,7 @@ export function buildShopCatalogSeed() {
         structure: 'straight-tuck-end-box',
         short,
         meta,
-        metaTitle: buildProductMetaTitle(item.name),
+        metaTitle: pageMeta?.metaTitle || buildProductMetaTitle(item.name),
         keywords,
         moq: '1,000 pcs',
         description,

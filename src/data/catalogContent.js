@@ -6,6 +6,7 @@ import {
   industrySlugFromCategory,
 } from './industries';
 import { getProduct, products as structureProducts } from './products';
+import { HOME_DOCUMENT_FAQS } from './homePageCopy';
 
 export const RESERVED_SLUGS = new Set([
   'about',
@@ -289,59 +290,26 @@ export function applyIndustrySlugRemapToProducts(products = [], slugMap = {}) {
   return { items, changed };
 }
 
-export const DEFAULT_HOME_FAQS = [
-  {
-    q: '1. What types of custom packaging does Box Studio make?',
-    a: "We make a wide range of custom packaging, including rigid boxes, folding cartons, corrugated mailer boxes, kraft boxes, labels, stickers, paper bags, hang tags and other printed packaging. Each order can be developed around the product's dimensions, packaging structure, materials and branding requirements.",
-  },
-  {
-    q: '2. What is the minimum order quantity for custom packaging?',
-    a: 'Our minimum order quantity depends on the type of packaging. Rigid boxes start at 500 pieces, while folding cartons, mailer boxes and most other packaging products start at 1,000 pieces. Roll labels have a minimum of 5,000 pieces. We also welcome larger-volume and bulk orders. Orders below the applicable minimum quantity are not accepted.',
-  },
-  {
-    q: '3. Can Box Studio design my packaging from scratch?',
-    a: "Yes. You don't need to arrive with a finished packaging design. You can share your logo, product details, reference images or even just an initial idea. We can develop the packaging design from scratch or work on improving an existing design. Customers with print-ready artwork can also proceed directly with their supplied files.",
-  },
-  {
-    q: '4. Do you provide 3D mockups and physical samples?',
-    a: 'After an order is confirmed, we prepare the packaging design and 3D mockup at no additional charge. Physical samples can also be arranged where the product and production process allow. Sampling is generally included, although additional charges may apply when significant manual work is involved or a customer requests substantial changes after a sample has been made. Some products are manufactured directly and cannot be sampled.',
-  },
-  {
-    q: '5. How long does custom packaging production take?',
-    a: "Production time depends on the product, order quantity and finishing requirements. Some orders take around 5–7 days, while others may require up to 15 days. We'll confirm the expected production timeline based on your order before production begins.",
-  },
-  {
-    q: '6. Do you ship custom packaging internationally?',
-    a: 'Box Studio primarily works with U.S.-based companies and brands and also accepts orders worldwide. All current production takes place in Karachi, Pakistan. Customers are responsible for arranging and paying for shipping separately. If you need assistance, we can connect you with shipping companies or obtain freight quotations on your behalf once production is complete and the shipment\'s actual weight and volume are available. Payments must be made by wire transfer to our official company bank account for the required banking and export documentation.',
-  },
-  {
-    q: '7. What is your refund and shipping policy?',
-    a: 'Shipping is arranged and paid by the client and is not included in the production price. Once production begins after proof approval, orders are non-refundable. Finished packaging must be received or shipping arranged within 15 days of the production-complete notice, or the order may be disposed of without further notice. Full details are on our Refund & Shipping Policy page.',
-  },
-  {
-    q: '8. How do I reach Box Studio customer service?',
-    a: 'Contact customer service by email at info@boxstudio.us or by phone at +1 225-483-5392. Our team can help with quote questions, artwork and proof approval, production status, and shipping coordination assistance. We respond in English during ordinary business hours.',
-  },
-];
+export const DEFAULT_HOME_FAQS = HOME_DOCUMENT_FAQS;
 
 export const DEFAULT_HOME_PAGE = {
   seo: {
-    metaTitle: 'Custom Packaging Boxes | Printed Cosmetic & Brand Packaging | Box Studio',
+    metaTitle: 'Custom Box Packaging Made for Your Brand | Box Studio',
     metaDescription:
-      'Design and order custom printed packaging boxes for cosmetics, skincare, makeup, fragrance, food, and retail brands. Sized to your product — request a quote (MOQ 1,000 pcs).',
+      'Custom box packaging made to your size, print and finish. Box Studio makes custom boxes for retail, cosmetics and more in bulk. Request a quote today.',
   },
   hero: {
     kicker: '',
     heading: 'Custom Packaging Design & Manufacturing for Businesses',
-    copy: 'Box Studio designs and manufactures custom packaging for businesses across industries. Our capabilities span folding cartons, rigid boxes, mailer boxes, labels, stickers, paper bags and hang tags. From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.',
-    p1: 'Box Studio designs and manufactures custom packaging for businesses across industries. Our capabilities span folding cartons, rigid boxes, mailer boxes, labels, stickers, paper bags and hang tags. From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.',
-    p2: 'From structural design and material selection to printing, finishing and production, we work with you to develop packaging that meets your product specifications and business requirements.',
+    copy: 'Your product has its own shape, purpose, and place in the market. Your packaging should reflect each. Box Studio creates custom boxes with a logo, tailored sizes, practical structures, and brand-ready print options. From product launches to repeat wholesale orders, you get packaging that suits how you sell, ship, and present your products.',
+    p1: 'Your product has its own shape, purpose, and place in the market. Your packaging should reflect each. Box Studio creates custom boxes with a logo, tailored sizes, practical structures, and brand-ready print options. From product launches to repeat wholesale orders, you get packaging that suits how you sell, ship, and present your products.',
+    p2: 'Your product has its own shape, purpose, and place in the market. Your packaging should reflect each. Box Studio creates custom boxes with a logo, tailored sizes, practical structures, and brand-ready print options. From product launches to repeat wholesale orders, you get packaging that suits how you sell, ship, and present your products.',
     backgroundColor: '#eef4f2',
-    ctaText: 'Get a Quote',
+    ctaText: 'Get a Free Quote',
     ctaHref: '/quote',
-    primaryLabel: 'Get a Quote',
+    primaryLabel: 'Get a Free Quote',
     primaryHref: '/quote',
-    secondaryLabel: 'Email us',
+    secondaryLabel: 'Talk to Us',
     secondaryHref: '',
     desktopImage: '',
     mobileImage: '',
@@ -351,10 +319,10 @@ export const DEFAULT_HOME_PAGE = {
   },
   industriesPage: DEFAULT_INDUSTRIES_PAGE,
   industriesSection: {
-    eyebrow: 'Shop by industry',
-    heading: 'Browse packaging by industry',
-    lead: 'Pick an industry to explore structures, finishes, and quote-ready options.',
-    intro: 'Pick an industry to explore structures, finishes, and quote-ready options.',
+    eyebrow: 'Industries We Serve',
+    heading: 'Custom Boxes for Every Industry',
+    lead: 'Your packaging needs depend on your product, market, and customers. Box Studio serves businesses across beauty, food, fashion, retail, healthcare, and more. Explore industry-specific custom boxes, from protective shipping mailers to premium retail packaging, with structures and prints that suit your products.',
+    intro: 'Your packaging needs depend on your product, market, and customers. Box Studio serves businesses across beauty, food, fashion, retail, healthcare, and more. Explore industry-specific custom boxes, from protective shipping mailers to premium retail packaging, with structures and prints that suit your products.',
     linkText: 'Shop By Industry',
     linkHref: '/industries',
     bannerHeadline: 'Cosmetics, Skincare, Fragrance, Food, Healthcare, Jewelry, Apparel, and more.',
@@ -368,9 +336,9 @@ export const DEFAULT_HOME_PAGE = {
     items: [
       {
         id: 'mailer-boxes',
-        label: 'Best Seller',
-        heading: 'Custom',
-        headingAccent: 'Mailer Boxes',
+        label: '',
+        heading: 'Custom Mailer Boxes',
+        headingAccent: '',
         copy:
           'Sturdy, print-ready mailer boxes with tape-free interlocking styles. Sized to your product and branded for unboxing that sells.',
         ctaLabel: 'Get a quote',
@@ -380,9 +348,9 @@ export const DEFAULT_HOME_PAGE = {
       },
       {
         id: 'rigid-boxes',
-        label: 'Premium Pick',
-        heading: 'Custom',
-        headingAccent: 'Rigid Boxes',
+        label: '',
+        heading: 'Custom Rigid Boxes',
+        headingAccent: '',
         copy:
           'Magnetic closure and lid-base rigid formats for gifts, kits, and luxury launches. Clean edges, soft-touch options, and proof-led production.',
         ctaLabel: 'Get a quote',
@@ -392,11 +360,11 @@ export const DEFAULT_HOME_PAGE = {
       },
       {
         id: 'folding-cartons',
-        label: 'High Volume',
-        heading: 'Custom',
-        headingAccent: 'Folding Cartons',
+        label: '',
+        heading: 'Custom Folding Cartons',
+        headingAccent: '',
         copy:
-          'Die-cut friendly cartons for cosmetics, skincare, and retail lines. Match board, print, and finishing to your brand system.',
+          'Die-cut-friendly cartons for cosmetics, skincare, and retail lines. Match board, print, and finishing to your brand system.',
         ctaLabel: 'Get a quote',
         ctaHref: '/quote',
         image: '/images/cat-makeup-lineup.jpg',
@@ -405,8 +373,8 @@ export const DEFAULT_HOME_PAGE = {
       {
         id: 'gift-sets',
         label: 'Seasonal Favorite',
-        heading: 'Custom',
-        headingAccent: 'Gift Sets',
+        heading: 'Custom Gift Sets',
+        headingAccent: '',
         copy:
           'Drawer styles, sleeves, and set packaging built for presentation. Ideal for launches, kits, and holiday collections.',
         ctaLabel: 'Get a quote',
@@ -417,35 +385,35 @@ export const DEFAULT_HOME_PAGE = {
     ],
   },
   featuresSection: {
-    eyebrow: 'Why BoxStudio',
-    heading: 'Why Choose BoxStudio?',
+    eyebrow: 'Why Choose Box Studio?',
+    heading: 'Packaging That Works Better',
     lead:
-      'Design, production, and global delivery — a complete packaging partner for your brand.',
+      'Your packaging should fit your product, reflect your brand, and meet practical business needs.',
     items: [
       {
-        title: 'Design Comes Free',
-        text: 'Custom, brand-focused packaging design at no extra cost.',
+        title: 'Made for Your Products',
+        text: "Choose box dimensions, structures, and inserts that match your product's shape, weight, and protection needs.",
         image: '/images/why-us/design.png',
         imageAlt: 'Custom packaging design with dieline and foil-stamped box',
         icon: 'pen',
       },
       {
-        title: 'In-House Production',
-        text: 'Complete control for consistent quality and faster turnaround.',
+        title: 'Your Brand, Your Design',
+        text: 'Add your logo, brand colors, artwork, and custom print details to create packaging that represents your business.',
         image: '/images/why-us/manufacturing.png',
         imageAlt: 'In-house packaging manufacturing equipment',
         icon: 'layers',
       },
       {
-        title: 'Premium Packaging, Better Value',
-        text: 'Global quality with competitive manufacturing costs.',
+        title: 'Options for Every Budget',
+        text: 'Select suitable materials, finishes, and order quantities that align with your product requirements and budget.',
         image: '/images/why-us/production-design.png',
         imageAlt: 'BoxStudio branded custom packaging',
         icon: '',
       },
       {
         title: 'Global Order Support',
-        text: 'Reliable shipping and export assistance to the US and worldwide.',
+        text: 'Get your custom packaging delivered across the United States and worldwide, with shipping arrangements tailored to your destination and order requirements.',
         image: '/images/why-us/global.png',
         imageAlt: 'Global shipping and order support',
         icon: 'globe',
@@ -453,41 +421,40 @@ export const DEFAULT_HOME_PAGE = {
     ],
   },
   howItWorksSection: {
-    eyebrow: 'How it works',
-    heading: 'From quote request to delivery',
-    lead:
-      'Watch each stage light up — from quote to proof to delivery — so the process stays clear before production starts.',
+    eyebrow: 'How It Works',
+    heading: 'A Simple Process for Custom Boxes',
+    lead: '',
     ctaLabel: 'Start with a quote',
     ctaHref: '/quote',
     steps: [
       {
-        title: 'Submit quote request',
-        text: 'Share your requirements, box style, dimensions, and quantity.',
+        title: 'Share Your Requirements',
+        text: 'Tell us about your product, dimensions, preferred box style, order quantity, and intended use so we can assess your packaging needs.',
       },
       {
-        title: 'We reach out & finalize pricing',
-        text: 'Our team connects with you, understands your needs, and finalizes the best pricing.',
+        title: 'Choose Box Specifications',
+        text: 'Select suitable materials, box structures, dimensions, printing options, and finishes based on your product and brand requirements.',
       },
       {
-        title: 'Box mockup is prepared',
-        text: 'We create a digital or physical mockup for your approval.',
+        title: 'Review Your Quote',
+        text: 'Receive pricing based on your selected specifications, order quantity, and customization requirements before you confirm the project.',
       },
       {
-        title: 'Order preparation',
-        text: 'Once approved, we begin production with premium materials and precision.',
+        title: 'Approve Your Artwork',
+        text: 'Submit your design or discuss artwork support, then review the proposed layout and approve the final proof before production.',
       },
       {
-        title: 'Quality check',
-        text: 'Every box goes through a strict quality check to ensure it meets our high standards.',
+        title: 'Begin Box Production',
+        text: 'Once you approve the artwork and order details, your custom boxes move into production according to the agreed project specifications.',
       },
       {
-        title: 'Delivered to client',
-        text: 'Your custom packaging is safely packed and delivered on time, every time.',
+        title: 'Receive Your Order',
+        text: 'Your completed packaging goes through the required quality checks before dispatch, with delivery arrangements based on your confirmed order.',
       },
     ],
   },
   testimonialsSection: {
-    heading: 'What our customers say',
+    heading: 'What Customers Say About Working With Box Studio',
     items: [
       {
         id: 'solomun',

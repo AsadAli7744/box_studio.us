@@ -6,6 +6,9 @@ import HomeFaq from '../components/HomeFaq';
 import { useCatalog } from '../context/CatalogContext';
 import { listedIndustries, INDUSTRY_PAGE_FAQS } from '../data/industries';
 import { DEFAULT_INDUSTRIES_PAGE } from '../data/catalogContent';
+import { getPageContent } from '../data/pageContent';
+import { getPageMeta } from '../data/pageMetas';
+import PageContentBlocks from '../components/PageContentBlocks';
 import { absoluteUrl } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import CtaArrow from '../components/CtaArrow';
@@ -72,12 +75,15 @@ export default function IndustriesPage() {
   const { industries: industryDefs, home } = useCatalog();
   const industries = listedIndustries(industryDefs);
   const industriesPage = home?.industriesPage || {};
+  const pageContent = getPageContent('/industries');
+
+  const pageMeta = getPageMeta('/industries') || {};
 
   usePageMeta({
-    title: 'Shop By Industry | Custom Packaging Boxes by Market | Box Studio',
+    title: pageMeta.metaTitle || 'Custom Boxes for All Industries We Serve | Box Studio',
     description:
-      industriesPage.copy ||
-      'Shop custom packaging by industry — cosmetics & skincare, makeup, hair care, fragrance, foodservice, bakery, chocolate, healthcare, and more. Open a path and request a quote.',
+      pageMeta.metaDescription ||
+      'Custom boxes for industries we serve: beauty, food, bakery, health, apparel and jewelry. Wholesale packaging with logo printing. Get a free quote today.',
     path: '/industries',
     image: absoluteUrl(industriesPage.image || '/images/premium-products-in-six-elegant-arches.png'),
   });
@@ -99,14 +105,15 @@ export default function IndustriesPage() {
             className={styles.heroHeading}
             fontSize={industriesPage.headingFontSize}
           >
-            {industriesPage.heading || 'Shop By Industry'}
+            {pageContent?.h1 || industriesPage.heading || 'Shop By Industry'}
           </TextTag>
           <TextTag
             tag={industriesPage.copyTag || 'p'}
             className={styles.heroLead}
             fontSize={industriesPage.copyFontSize}
           >
-            {industriesPage.copy ||
+            {(pageContent?.intro || []).join(' ') ||
+              industriesPage.copy ||
               'Packaging shaped around the product it holds. Browse by industry, then open the formats that fit your brand and production needs.'}
           </TextTag>
           <TextLink href={industriesPage.ctaHref || '/quote'}>
@@ -157,13 +164,27 @@ export default function IndustriesPage() {
           </div>
         </div>
       </section>
+      {pageContent?.sections?.length ? (
+        <section className={`${styles.section} ${styles.copySection}`} aria-label="Industry packaging overview">
+          <div className={`${styles.sectionInner} ${styles.copyInner}`}>
+            <PageContentBlocks sections={pageContent.sections} />
+          </div>
+        </section>
+      ) : null}
       <div className={styles.featureWrap}>
         <FadeImages
           images={closingImages}
           alt="Custom gift-set and folding carton packaging for beauty and skincare brands."
         />
       </div>
-      <HomeFaq faqs={(industriesPage.faqs?.length ? industriesPage.faqs : null) || INDUSTRY_PAGE_FAQS || DEFAULT_INDUSTRIES_PAGE.faqs} />
+      <HomeFaq
+        faqs={
+          pageContent?.faqs?.length
+            ? pageContent.faqs
+            : (industriesPage.faqs?.length ? industriesPage.faqs : null) || INDUSTRY_PAGE_FAQS || DEFAULT_INDUSTRIES_PAGE.faqs
+        }
+        heading={pageContent?.faqHeading || undefined}
+      />
     </div>
   );
 }
