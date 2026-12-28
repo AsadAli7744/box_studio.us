@@ -2,26 +2,28 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { absoluteUrl } from '../data/site';
 import { useCatalog } from '../context/CatalogContext';
 import { useLoading } from '../context/LoadingContext';
 import { useRequest } from '../context/RequestContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { trackEvent } from '../components/Analytics';
-import { downloadTextFile, submitQuoteRequest } from '../services/submissions';
+import { submitQuoteRequest } from '../services/submissions';
 import { buildQuoteSummary } from '../utils/summary';
+import { saveQuoteThanks } from '../utils/quoteThanks';
 import { FILE_ACCEPT } from '../utils/files';
 import { STANDARD_MOQ_ANSWER, STANDARD_MOQ_LABEL } from '../data/productSeoGuide';
 import { finishes, getFinish, getMaterial, materials } from '../data/catalog';
 import { selectionFromProduct, withPreservedContact } from '../utils/quoteDraft';
 
 export default function QuotePage({ initialProductSlug = '' }) {
+  const router = useRouter();
   const { quote, updateQuote, addFiles, removeFile } = useRequest();
   const { industries, getProduct } = useCatalog();
   const { withLoading } = useLoading();
   const [errors, setErrors] = useState({});
   const [fileErrors, setFileErrors] = useState([]);
-  const [summary, setSummary] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [sampleRequest, setSampleRequest] = useState(false);
   const [productType, setProductType] = useState('');
@@ -66,7 +68,6 @@ export default function QuotePage({ initialProductSlug = '' }) {
 
   function setField(key, value) {
     updateQuote({ [key]: value, prepared: false });
-    setSummary('');
     setSubmitError('');
   }
 
@@ -75,7 +76,6 @@ export default function QuotePage({ initialProductSlug = '' }) {
     if (!file) return;
     quote.files.forEach((item) => removeFile(item.id));
     setFileErrors(addFiles([file]));
-    setSummary('');
     setSubmitError('');
   }
 
@@ -158,13 +158,21 @@ export default function QuotePage({ initialProductSlug = '' }) {
         formData.append('summary', text);
         if (artwork?.file) formData.append('artwork', artwork.file, artwork.name);
         await submitQuoteRequest(formData);
-        setSummary(text);
         updateQuote({ prepared: true });
         trackEvent('quote_submit', {
           product_slug: quote.productSlug || 'custom',
           has_artwork: Boolean(quote.files.length),
           quantity: quantityNumber,
         });
+        saveQuoteThanks({
+          name: quote.name,
+          email,
+          phone,
+          productName: product?.name || typeLabel || '',
+          quantity: quantityValue,
+          summary: text,
+        });
+        router.push('/quote/thanks');
       } catch (error) {
         setSubmitError(error.message || 'The quote request could not be submitted.');
       }
@@ -203,15 +211,7 @@ export default function QuotePage({ initialProductSlug = '' }) {
           {STANDARD_MOQ_LABEL}. {STANDARD_MOQ_ANSWER}
         </p>
 
-        {summary ? (
-          <div className="quote-ready">
-            <p>Your quote request was submitted. Our team will review it and follow up.</p>
-            <button type="button" className="quote-submit" onClick={() => downloadTextFile('box-studio-quote-request.txt', summary)}>
-              Download a copy
-            </button>
-          </div>
-        ) : (
-          <>
+        <>
             <label>
               Name *
               <input
@@ -258,7 +258,6 @@ export default function QuotePage({ initialProductSlug = '' }) {
                 value={productType || product?.industry || ''}
                 onChange={(event) => {
                   setProductType(event.target.value);
-                  setSummary('');
                   setSubmitError('');
                 }}
               >
@@ -383,7 +382,6 @@ export default function QuotePage({ initialProductSlug = '' }) {
             </small>
             <button type="submit" className="quote-submit">Submit Quote Request</button>
           </>
-        )}
       </form>
     </div>
   );

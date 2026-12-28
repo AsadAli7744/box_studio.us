@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Accordion from '../components/Accordion';
 import { breadcrumbJson } from '../components/Breadcrumbs';
 import ProductSpecsSection from '../components/ProductSpecsSection';
@@ -18,6 +18,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { submitQuoteRequest } from '../services/submissions';
 import { FILE_ACCEPT } from '../utils/files';
 import { selectionFromProduct, withPreservedContact } from '../utils/quoteDraft';
+import { saveQuoteThanks } from '../utils/quoteThanks';
 import { buildQuoteSummary } from '../utils/summary';
 import NotFoundPage from './NotFoundPage';
 
@@ -538,6 +539,7 @@ function ProductQuoteCta({ product }) {
 }
 
 export default function ProductPage() {
+  const router = useRouter();
   const { slug } = useParams();
   const { getProduct } = useCatalog();
   const product = getProduct(slug);
@@ -546,7 +548,6 @@ export default function ProductPage() {
   const [errors, setErrors] = useState({});
   const [fileErrors, setFileErrors] = useState([]);
   const [submitError, setSubmitError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
   const related = product?.related
     ? product.related
         .map((link) => ({ ...link, product: getProduct(link.slug) }))
@@ -621,7 +622,6 @@ export default function ProductPage() {
         step: 'specs',
       });
     });
-    setSubmitted(false);
     setErrors({});
     setSubmitError('');
   }, [product, updateQuote]);
@@ -649,7 +649,6 @@ export default function ProductPage() {
   function setField(key, value) {
     updateQuote({ [key]: value, prepared: false });
     setSubmitError('');
-    setSubmitted(false);
   }
 
   function toggleFinish(id) {
@@ -665,7 +664,6 @@ export default function ProductPage() {
     quote.files.forEach((item) => removeFile(item.id));
     setFileErrors(addFiles([file]));
     setSubmitError('');
-    setSubmitted(false);
   }
 
   async function onInquirySubmit(event) {
@@ -740,7 +738,6 @@ export default function ProductPage() {
         formData.append('summary', text);
         if (artwork?.file) formData.append('artwork', artwork.file, artwork.name);
         await submitQuoteRequest(formData);
-        setSubmitted(true);
         updateQuote({ prepared: true });
         trackEvent('quote_submit', {
           product_slug: product.slug,
@@ -748,6 +745,15 @@ export default function ProductPage() {
           quantity: quantityNumber,
           source: 'product_hero',
         });
+        saveQuoteThanks({
+          name: quote.name,
+          email,
+          phone,
+          productName: product.name,
+          quantity: quantityValue,
+          summary: text,
+        });
+        router.push('/quote/thanks');
       } catch (error) {
         setSubmitError(error.message || 'The quote request could not be submitted.');
       }
@@ -810,12 +816,7 @@ export default function ProductPage() {
               ) : null}
             </div>
 
-            {submitted ? (
-              <div className="product-hero-success">
-                <p>Your quote request was submitted. Our team will review it and follow up.</p>
-              </div>
-            ) : (
-              <form className="product-hero-form" onSubmit={onInquirySubmit} noValidate>
+            <form className="product-hero-form" onSubmit={onInquirySubmit} noValidate>
                 <div className="product-hero-form-grid">
                   <label>
                     Quantity *
@@ -959,7 +960,6 @@ export default function ProductPage() {
                   Submit Quote Request
                 </button>
               </form>
-            )}
           </div>
         </div>
       </section>
