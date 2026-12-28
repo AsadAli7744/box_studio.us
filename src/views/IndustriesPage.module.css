@@ -402,13 +402,22 @@
   }
 
   .heroCopy {
+    align-items: center;
     max-width: none;
     padding: 0.25rem 0.15rem 0;
+    text-align: center;
   }
 
   .heroCopy h1,
-  .heroHeading {
+  .heroHeading,
+  .heroCopy p:last-of-type,
+  .heroLead {
     max-width: none;
+  }
+
+  .textLink {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
@@ -418,9 +427,21 @@
   }
 
   .intro,
-  .closing {
+  .closing,
+  .copyInner {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    text-align: center;
+  }
+
+  .copyInner ul {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+
+  .card h3,
+  .cardTitle {
+    text-align: center;
   }
 
   .intro h2,

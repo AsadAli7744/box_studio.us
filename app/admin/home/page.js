@@ -1,4 +1,7 @@
-import HomeCmsEditor from '../../../src/components/admin/HomeCmsEditor';
+import { redirect } from 'next/navigation';
+
+// CMS screen paused for now. Quote requests are the admin portal.
+// import HomeCmsEditor from '../../../src/components/admin/HomeCmsEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,5 +11,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <HomeCmsEditor />;
+  redirect('/admin');
+  // return <HomeCmsEditor />;
 }

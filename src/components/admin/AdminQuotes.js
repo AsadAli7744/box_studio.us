@@ -15,7 +15,7 @@ export default function AdminQuotes({ headers, busy, setBusy, setError, setStatu
   const [quotes, setQuotes] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [detail, setDetail] = useState(null);
-  const [artworkUrl, setArtworkUrl] = useState('');
+  const [artwork, setArtwork] = useState(null);
 
   async function loadQuotes() {
     setBusy(true);
@@ -28,6 +28,7 @@ export default function AdminQuotes({ headers, busy, setBusy, setError, setStatu
       setStatus(`${(data.quotes || []).length} quote request${(data.quotes || []).length === 1 ? '' : 's'}`);
     } catch (error) {
       setError(error.message);
+      setStatus('');
       setQuotes([]);
     } finally {
       setBusy(false);
@@ -37,7 +38,7 @@ export default function AdminQuotes({ headers, busy, setBusy, setError, setStatu
   async function openQuote(id) {
     setBusy(true);
     setError('');
-    setArtworkUrl('');
+    setArtwork(null);
     try {
       const response = await fetch(`/api/quotes/${encodeURIComponent(id)}`, {
         headers: headers(),
@@ -53,7 +54,7 @@ export default function AdminQuotes({ headers, busy, setBusy, setError, setStatu
           cache: 'no-store',
         });
         const artData = await artResponse.json();
-        if (artResponse.ok) setArtworkUrl(artData.url || '');
+        if (artResponse.ok) setArtwork(artData);
       }
     } catch (error) {
       setError(error.message);
@@ -176,10 +177,12 @@ export default function AdminQuotes({ headers, busy, setBusy, setError, setStatu
                   <p className="admin-note">
                     {detail.artwork.name} · {Math.round((detail.artwork.size || 0) / 1024)} KB
                   </p>
-                  {artworkUrl ? (
+                  {artwork?.url ? (
                     <div className="admin-quote-artwork">
-                      <img src={artworkUrl} alt={detail.artwork.name || 'Uploaded artwork'} />
-                      <a className="btn btn-dark" href={artworkUrl} target="_blank" rel="noopener noreferrer">
+                      {String(artwork.contentType || detail.artwork.contentType || '').startsWith('image/') ? (
+                        <img src={artwork.url} alt={detail.artwork.name || 'Uploaded artwork'} />
+                      ) : null}
+                      <a className="btn btn-dark" href={artwork.url} target="_blank" rel="noopener noreferrer">
                         Open / download
                       </a>
                     </div>

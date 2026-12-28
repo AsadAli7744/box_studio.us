@@ -4054,6 +4054,26 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   display: flex;
   flex-direction: column;
   grid-template-columns: none;
+  min-height: 100vh;
+}
+.admin-quotes-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.admin-quotes-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.admin-quotes-bar-meta p {
+  margin: 0;
 }
 .admin-section-bar {
   display: flex;
@@ -6119,5 +6139,92 @@ legend { font-family: var(--font-display); font-size: 1.6rem; padding: 0; }
   .product-specs-card-icon {
     width: 2.15rem;
     height: 2.15rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .catalog-industry-hero-copy,
+  .catalog-industry-description-inner,
+  .catalog-industry-description-copy,
+  .page-content-section,
+  .product-trust-inner,
+  .product-hero-intro,
+  .product-specs-intro,
+  .product-detail-scroll-head-copy,
+  .product-detail-scroll-panel,
+  .quote-story,
+  .faq-section,
+  .not-found {
+    text-align: center;
+  }
+
+  .catalog-industry-hero-copy {
+    align-items: center;
+  }
+
+  .catalog-industry-hero h1,
+  .catalog-industry-hero-copy > p:last-of-type,
+  .product-trust-copy,
+  .product-hero-lead,
+  .product-specs-intro p,
+  .quote-story > p {
+    max-width: none;
+  }
+
+  .catalog-industry-hero-link,
+  .catalog-industry-description-link {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .catalog-industry-description-copy ul,
+  .page-content-section ul {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+
+  .product-hero-tags {
+    justify-content: center;
+  }
+
+  .product-specs-intro h2::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .product-specs-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .product-detail-scroll-head,
+  .product-detail-scroll-head-copy {
+    text-align: center;
+  }
+
+  .product-detail-scroll-h2 {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .product-detail-scroll-list li {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .product-card-info {
+    align-items: center;
+    text-align: center;
+  }
+
+  .quote-guide-list li {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .not-found {
+    margin-left: auto;
+    margin-right: auto;
   }
 }

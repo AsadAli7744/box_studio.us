@@ -271,7 +271,7 @@ export function HcpHomeHeader() {
               >
                 <div className={styles.megaBody}>
                   <div className={styles.categoryGrid}>
-                    {industries.slice(0, -1).map((industry) => (
+                    {industries.slice(0, 15).map((industry) => (
                       <Link
                         key={industry.slug}
                         href={industry.href}

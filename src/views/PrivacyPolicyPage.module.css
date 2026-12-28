@@ -173,6 +173,24 @@
   transform: translate(3px, -3px);
 }
 
+@media (max-width: 900px) {
+  .heroInner,
+  .section,
+  .sections {
+    text-align: center;
+  }
+
+  .heroInner h1,
+  .lede {
+    max-width: none;
+  }
+
+  .section ul {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+}
+
 @media (max-width: 680px) {
   .heroInner h1 {
     max-width: none;

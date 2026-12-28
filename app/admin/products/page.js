@@ -1,4 +1,7 @@
-import ProductsCmsEditor from '../../../src/components/admin/ProductsCmsEditor';
+import { redirect } from 'next/navigation';
+
+// CMS screen paused for now. Quote requests are the admin portal.
+// import ProductsCmsEditor from '../../../src/components/admin/ProductsCmsEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,5 +11,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <ProductsCmsEditor />;
+  redirect('/admin');
+  // return <ProductsCmsEditor />;
 }

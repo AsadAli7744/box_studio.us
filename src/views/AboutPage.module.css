@@ -312,6 +312,14 @@
   .heroCard {
     margin-top: 0;
     padding: 2.5rem 1.5rem 3rem;
+    text-align: center;
+  }
+
+  .heroCard h2,
+  .heroCard p {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .heroBackdrop {
@@ -342,6 +350,27 @@
 
   .featureMedia {
     min-height: 260px;
+  }
+
+  .featureCopy {
+    text-align: center;
+  }
+
+  .featureCopy h2,
+  .featureCopy p {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .textLink {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .proofInner,
+  .proofList {
+    text-align: center;
   }
 
   .proofList {

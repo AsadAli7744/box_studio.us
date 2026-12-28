@@ -1,15 +1,26 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import AdminQuotes from '../components/admin/AdminQuotes';
+
+const STORAGE_KEY = 'boxstudio-admin-login';
 
 export default function AdminPage() {
-  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [locked, setLocked] = useState(true);
   const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [usernameDraft, setUsernameDraft] = useState('');
   const [passwordDraft, setPasswordDraft] = useState('');
+
+  function authHeaders() {
+    return {
+      'x-admin-user': username,
+      'x-admin-key': password,
+    };
+  }
 
   async function unlock(user = usernameDraft, secret = passwordDraft) {
     setBusy(true);
@@ -30,11 +41,12 @@ export default function AdminPage() {
       }
       if (!response.ok) throw new Error(data.error || 'Could not open admin.');
       window.sessionStorage.setItem(
-        'boxstudio-admin-login',
+        STORAGE_KEY,
         JSON.stringify({ username: user, password: secret }),
       );
+      setUsername(user);
+      setPassword(secret);
       setLocked(false);
-      router.replace('/admin/home');
     } catch (loadError) {
       setError(loadError.message);
     } finally {
@@ -42,9 +54,23 @@ export default function AdminPage() {
     }
   }
 
+  function logout() {
+    try {
+      window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+    setUsername('');
+    setPassword('');
+    setPasswordDraft('');
+    setStatus('');
+    setError('');
+    setLocked(true);
+  }
+
   useEffect(() => {
     try {
-      const stored = JSON.parse(window.sessionStorage.getItem('boxstudio-admin-login') || '{}');
+      const stored = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) || '{}');
       if (stored.username && stored.password) {
         setUsernameDraft(stored.username);
         setPasswordDraft(stored.password);
@@ -70,7 +96,7 @@ export default function AdminPage() {
             <span className="admin-brand-tag">The next generation packaging</span>
           </p>
           <h1>Admin</h1>
-          <p>Sign in to open the CMS.</p>
+          <p>Sign in to review quote requests.</p>
           <label className="admin-field">
             <span>Username</span>
             <input
@@ -97,5 +123,30 @@ export default function AdminPage() {
     );
   }
 
-  return null;
+  return (
+    <div className="admin-app admin-quotes-app">
+      <header className="admin-quotes-bar">
+        <div>
+          <p className="admin-brand">
+            BOX STUDIO
+            <span className="admin-brand-tag">Quote requests</span>
+          </p>
+        </div>
+        <div className="admin-quotes-bar-meta">
+          {error ? <p className="admin-error" role="alert">{error}</p> : null}
+          {!error && status ? <p className="admin-status">{status}</p> : null}
+          <button type="button" className="btn btn-ghost" onClick={logout}>
+            Logout
+          </button>
+        </div>
+      </header>
+      <AdminQuotes
+        headers={authHeaders}
+        busy={busy}
+        setBusy={setBusy}
+        setError={setError}
+        setStatus={setStatus}
+      />
+    </div>
+  );
 }

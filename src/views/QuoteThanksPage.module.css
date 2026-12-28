@@ -378,8 +378,30 @@
     width: min(720px, calc(100% - 8vw));
   }
 
-  .heroTitle {
+  .hero,
+  .panel {
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroTitle,
+  .heroCopy {
     max-width: none;
+  }
+
+  .mark {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .steps li {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .actions,
+  .contact {
+    justify-content: center;
   }
 
   .boxArt {

@@ -54,6 +54,8 @@ export const HOME_DOCUMENT_COPY = {
       headingAccent: '',
       copy: 'Drawer styles, sleeves, and set packaging built for presentation. Ideal for launches, kits, and holiday collections.',
       ctaLabel: 'Get a quote',
+      image: '/images/packaging/premium-gift-sets.webp',
+      imageAlt: 'Custom gift set packaging from Box Studio',
     },
     'folding-cartons': {
       label: '',
@@ -61,6 +63,8 @@ export const HOME_DOCUMENT_COPY = {
       headingAccent: '',
       copy: 'Die-cut-friendly cartons for cosmetics, skincare, and retail lines. Match board, print, and finishing to your brand system.',
       ctaLabel: 'Get a quote',
+      image: '/images/packaging/premium-folding-cartons.webp',
+      imageAlt: 'Custom folding carton packaging from Box Studio',
     },
     'rigid-boxes': {
       label: '',
@@ -68,6 +72,8 @@ export const HOME_DOCUMENT_COPY = {
       headingAccent: '',
       copy: 'Magnetic closure and lid-base rigid formats for gifts, kits, and luxury launches. Clean edges, soft-touch options, and proof-led production.',
       ctaLabel: 'Get a quote',
+      image: '/images/packaging/custom-rigid-boxes.webp',
+      imageAlt: 'Custom rigid packaging boxes from Box Studio',
     },
     'mailer-boxes': {
       label: '',
@@ -75,6 +81,8 @@ export const HOME_DOCUMENT_COPY = {
       headingAccent: '',
       copy: 'Sturdy, print-ready mailer boxes with tape-free interlocking styles. Sized to your product and branded for unboxing that sells.',
       ctaLabel: 'Get a quote',
+      image: '/images/packaging/premium-mailer-boxes.webp',
+      imageAlt: 'Custom printed mailer boxes from Box Studio',
     },
   },
   featuresSection: {
@@ -171,7 +179,12 @@ export function applyHomeDocumentCopy(home = {}) {
     },
     showcaseSection: {
       ...(source.showcaseSection || {}),
-      items: showcaseItems.map((item, index) => {
+      items: (showcaseItems.length ? showcaseItems : [
+        { id: 'mailer-boxes' },
+        { id: 'rigid-boxes' },
+        { id: 'folding-cartons' },
+        { id: 'gift-sets' },
+      ]).map((item, index) => {
         const fallbackIds = ['mailer-boxes', 'rigid-boxes', 'folding-cartons', 'gift-sets'];
         const copy = HOME_DOCUMENT_COPY.showcaseById[item?.id] || HOME_DOCUMENT_COPY.showcaseById[fallbackIds[index]];
         return copy ? { ...item, ...copy } : item;

@@ -173,6 +173,17 @@
   }
 }
 
+@media (max-width: 900px) {
+  .question {
+    text-align: center;
+  }
+
+  .answer,
+  .answer p {
+    text-align: center;
+  }
+}
+
 @media (max-width: 640px) {
   .inner {
     width: min(820px, calc(100% - 1.35rem));

@@ -1,4 +1,7 @@
-import IndustriesCmsEditor from '../../../src/components/admin/IndustriesCmsEditor';
+import { redirect } from 'next/navigation';
+
+// CMS screen paused for now. Quote requests are the admin portal.
+// import IndustriesCmsEditor from '../../../src/components/admin/IndustriesCmsEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,5 +11,6 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <IndustriesCmsEditor />;
+  redirect('/admin');
+  // return <IndustriesCmsEditor />;
 }

@@ -7,10 +7,12 @@ import styles from './CmsNavbar.module.css';
 const STORAGE_KEY = 'boxstudio-admin-login';
 
 const LINKS = [
-  { href: '/admin/home', label: 'Home CMS' },
-  { href: '/admin/industries', label: 'Industries CMS' },
-  { href: '/admin/products', label: 'Products CMS' },
-  { href: '/admin/about', label: 'About CMS' },
+  // CMS screens are paused. The admin portal currently shows quote requests.
+  // { href: '/admin/home', label: 'Home CMS' },
+  // { href: '/admin/industries', label: 'Industries CMS' },
+  // { href: '/admin/products', label: 'Products CMS' },
+  // { href: '/admin/about', label: 'About CMS' },
+  { href: '/admin', label: 'Quotes' },
 ];
 
 export default function CmsNavbar({

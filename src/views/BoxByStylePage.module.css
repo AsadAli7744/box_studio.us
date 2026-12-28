@@ -81,6 +81,12 @@
   text-align: left;
 }
 
+@media (max-width: 900px) {
+  .brand {
+    text-align: center;
+  }
+}
+
 .badge {
   flex: 0 0 auto;
   padding: 0.28rem 0.55rem;

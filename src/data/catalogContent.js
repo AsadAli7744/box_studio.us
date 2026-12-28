@@ -343,7 +343,7 @@ export const DEFAULT_HOME_PAGE = {
           'Sturdy, print-ready mailer boxes with tape-free interlocking styles. Sized to your product and branded for unboxing that sells.',
         ctaLabel: 'Get a quote',
         ctaHref: '/quote',
-        image: '/images/g-mailer-closed.jpg',
+        image: '/images/packaging/premium-mailer-boxes.webp',
         imageAlt: 'Custom printed mailer boxes from Box Studio',
       },
       {
@@ -355,7 +355,7 @@ export const DEFAULT_HOME_PAGE = {
           'Magnetic closure and lid-base rigid formats for gifts, kits, and luxury launches. Clean edges, soft-touch options, and proof-led production.',
         ctaLabel: 'Get a quote',
         ctaHref: '/quote',
-        image: '/images/category-rigid-boxes.jpg',
+        image: '/images/packaging/custom-rigid-boxes.webp',
         imageAlt: 'Custom rigid packaging boxes from Box Studio',
       },
       {
@@ -367,7 +367,7 @@ export const DEFAULT_HOME_PAGE = {
           'Die-cut-friendly cartons for cosmetics, skincare, and retail lines. Match board, print, and finishing to your brand system.',
         ctaLabel: 'Get a quote',
         ctaHref: '/quote',
-        image: '/images/cat-makeup-lineup.jpg',
+        image: '/images/packaging/premium-folding-cartons.webp',
         imageAlt: 'Custom folding carton packaging from Box Studio',
       },
       {
@@ -379,7 +379,7 @@ export const DEFAULT_HOME_PAGE = {
           'Drawer styles, sleeves, and set packaging built for presentation. Ideal for launches, kits, and holiday collections.',
         ctaLabel: 'Get a quote',
         ctaHref: '/quote',
-        image: '/images/g-gift-closed.jpg',
+        image: '/images/packaging/premium-gift-sets.webp',
         imageAlt: 'Custom gift set packaging from Box Studio',
       },
     ],

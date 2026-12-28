@@ -254,11 +254,14 @@
 
   .intro {
     grid-column: 1 / -1;
+    align-items: center;
     padding: 0 0 0.35rem;
+    text-align: center;
   }
 
-  .heading {
-    max-width: 14ch;
+  .heading,
+  .lead {
+    max-width: none;
   }
 
   .cardWide {
@@ -292,7 +295,27 @@
     min-height: 220px;
   }
 
-  .cardTitle {
-    max-width: 16ch;
+  .card {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cardTitle,
+  .cardText,
+  .cardWide .cardTitle,
+  .cardWide .cardText {
+    max-width: none;
+  }
+
+  .bullets {
+    max-width: none;
+  }
+
+  .bullets li {
+    padding-left: 0;
+  }
+
+  .bullets li::before {
+    display: none;
   }
 }
