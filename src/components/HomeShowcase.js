@@ -24,6 +24,9 @@ export default function HomeShowcase({ config }) {
     ? config.items.slice(0, 4)
     : defaults.items;
   const [active, setActive] = useState(0);
+  const [imageReady, setImageReady] = useState(false);
+  const imageKey = items.map((slide) => slide?.image || '').join('|');
+  const activeImage = items[active]?.image || '';
 
   const goTo = useCallback((index) => {
     if (!items.length) return;
@@ -32,12 +35,40 @@ export default function HomeShowcase({ config }) {
   }, [items.length]);
 
   useEffect(() => {
-    if (items.length < 2) return undefined;
-    const timer = window.setInterval(() => {
+    imageKey.split('|').forEach((src) => {
+      if (!src) return;
+      const image = new window.Image();
+      image.src = src;
+    });
+  }, [imageKey]);
+
+  useEffect(() => {
+    if (!activeImage) {
+      setImageReady(true);
+      return undefined;
+    }
+    let cancelled = false;
+    setImageReady(false);
+    const image = new window.Image();
+    const markReady = () => {
+      if (!cancelled) setImageReady(true);
+    };
+    image.onload = markReady;
+    image.onerror = markReady;
+    image.src = activeImage;
+    if (image.complete) markReady();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeImage]);
+
+  useEffect(() => {
+    if (!imageReady || items.length < 2) return undefined;
+    const timer = window.setTimeout(() => {
       setActive((current) => (current + 1) % items.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [items.length]);
+    }, 9000);
+    return () => window.clearTimeout(timer);
+  }, [active, imageReady, items.length]);
 
   useEffect(() => {
     if (active > items.length - 1) setActive(0);
@@ -56,15 +87,19 @@ export default function HomeShowcase({ config }) {
           aria-live="polite"
         >
           <div className={styles.media}>
-            {item.image ? (
-              <img
-                key={item.image}
-                src={item.image}
-                alt={item.imageAlt || ''}
-                loading="eager"
-                decoding="async"
-              />
-            ) : null}
+            {items.map((slide, index) => (
+              slide.image ? (
+                <img
+                  key={slide.image}
+                  src={slide.image}
+                  alt={index === active ? (slide.imageAlt || '') : ''}
+                  aria-hidden={index === active ? undefined : true}
+                  className={index === active ? styles.isActive : styles.isIdle}
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : null
+            ))}
           </div>
           <div className={styles.copy}>
             {item.label ? (

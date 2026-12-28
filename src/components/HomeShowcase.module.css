@@ -31,6 +31,7 @@
 }
 
 .media {
+  position: relative;
   min-width: 0;
   border-radius: var(--theme-radius-md, 16px);
   overflow: hidden;
@@ -44,7 +45,21 @@
   max-height: 400px;
   object-fit: contain;
   object-position: center;
+}
+
+.media img.isActive {
+  position: relative;
+  opacity: 1;
   animation: showcase-fade 0.35s ease;
+}
+
+.media img.isIdle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .copy {
@@ -233,6 +248,10 @@
     background: transparent;
   }
 
+  .media img.isIdle {
+    height: 100%;
+  }
+
   .copy {
     gap: 0.7rem;
     justify-items: center;
@@ -302,7 +321,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .media img,
+  .media img.isActive,
   .copy {
     animation: none;
   }
