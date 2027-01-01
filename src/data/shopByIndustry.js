@@ -26,7 +26,7 @@ function slugify(value) {
     .replace(/(^-|-$)/g, '');
 }
 
-/** @typedef {{ name: string, note?: string }} ShopProductSeed */
+/** @typedef {{ name: string, note?: string, image?: string, imageAlt?: string, gallery?: { src: string, alt: string }[] }} ShopProductSeed */
 /** @typedef {{
  *   slug: string,
  *   name: string,
@@ -50,15 +50,150 @@ export const SHOP_BY_INDUSTRY = [
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/cosmetic-packaging-8x7.webp',
     heroBg: '#f4ebe8',
     products: [
-      { name: 'Cosmetic Packaging Boxes', note: 'Main industry landing page for cosmetic brands.' },
-      { name: 'Skincare Packaging Boxes', note: 'Skincare ranges and product collections.' },
-      { name: 'Serum & Dropper Bottle Boxes', note: 'Small cartons and bottle inserts.' },
-      { name: 'Face Cream & Moisturizer Boxes', note: 'Jars, tubes and cream products.' },
-      { name: 'Facial Kit & Skincare Set Boxes', note: 'Multi-product kits and routines.' },
-      { name: 'Cosmetic Gift Set Boxes', note: 'Premium gift and promotional sets.' },
-      { name: 'Cosmetic Sample & Discovery Boxes', note: 'Trial-size and sampler collections.' },
-      { name: 'Cosmetic Labels & Stickers', note: 'Product labels, seals and branded stickers.' },
-      { name: 'Cosmetic Paper Bags', note: 'Retail and gift bags.' },
+      {
+        name: 'Cosmetic Packaging Boxes',
+        note: 'Main industry landing page for cosmetic brands.',
+        image: '/images/products/cosmetic-packaging-boxes.webp',
+        imageAlt: 'Burgundy, ivory and blush cosmetic boxes with gold foil logos and fluted embossing',
+        gallery: [
+          {
+            src: '/images/products/cosmetic-packaging-boxes-open.webp',
+            alt: 'Open cosmetic folding carton with marbled interior print next to a closed lipstick box',
+          },
+          {
+            src: '/images/products/cosmetic-packaging-boxes-detail.webp',
+            alt: 'Close-up of a burgundy cosmetic box with gold foil and fluted embossing',
+          },
+        ],
+      },
+      {
+        name: 'Skincare Packaging Boxes',
+        note: 'Skincare ranges and product collections.',
+        image: '/images/products/skincare-packaging-boxes.webp',
+        imageAlt: 'Sage, forest green and ivory skincare boxes in linen-textured board with gold foil',
+        gallery: [
+          {
+            src: '/images/products/skincare-packaging-boxes-range.webp',
+            alt: 'Flat lay of six skincare boxes in sage, ivory and forest green',
+          },
+          {
+            src: '/images/products/skincare-packaging-boxes-detail.webp',
+            alt: 'Close-up of a sage linen-textured skincare box with botanical embossing and gold foil',
+          },
+        ],
+      },
+      {
+        name: 'Serum & Dropper Bottle Boxes',
+        note: 'Small cartons and bottle inserts.',
+        image: '/images/products/serum-and-dropper-bottle-boxes.webp',
+        imageAlt: 'Ivory and dark brown serum boxes with gold foil sunburst, one open around a dropper bottle',
+        gallery: [
+          {
+            src: '/images/products/serum-and-dropper-bottle-boxes-insert.webp',
+            alt: 'Rigid serum box with a fitted insert holding an amber dropper bottle',
+          },
+          {
+            src: '/images/products/serum-and-dropper-bottle-boxes-detail.webp',
+            alt: 'Close-up of a dark serum box with a gold foil sunburst design',
+          },
+        ],
+      },
+      {
+        name: 'Face Cream & Moisturizer Boxes',
+        note: 'Jars, tubes and cream products.',
+        image: '/images/products/face-cream-and-moisturizer-boxes.webp',
+        imageAlt: 'Pale blue face cream carton beside a navy rigid box with a cream jar in a fitted insert',
+        gallery: [
+          {
+            src: '/images/products/face-cream-and-moisturizer-boxes-range.webp',
+            alt: 'Stack of navy, pale blue and white face cream boxes with embossed rings',
+          },
+          {
+            src: '/images/products/face-cream-and-moisturizer-boxes-detail.webp',
+            alt: 'Close-up of a navy face cream box with silver foil logo and embossed rings',
+          },
+        ],
+      },
+      {
+        name: 'Facial Kit & Skincare Set Boxes',
+        note: 'Multi-product kits and routines.',
+        image: '/images/products/facial-kit-and-skincare-set-boxes.webp',
+        imageAlt: 'Open magnetic-style facial kit box with skincare products held in a fitted insert',
+        gallery: [
+          {
+            src: '/images/products/facial-kit-and-skincare-set-boxes-closed.webp',
+            alt: 'Purple and lilac rigid facial kit boxes with rose gold foil logos',
+          },
+          {
+            src: '/images/products/facial-kit-and-skincare-set-boxes-detail.webp',
+            alt: 'Close-up of a rigid facial kit box lid with rose gold foil and embossed arches',
+          },
+        ],
+      },
+      {
+        name: 'Cosmetic Gift Set Boxes',
+        note: 'Premium gift and promotional sets.',
+        image: '/images/products/cosmetic-gift-set-boxes.webp',
+        imageAlt: 'Burgundy and blush lid-and-base cosmetic gift boxes with satin ribbon bows',
+        gallery: [
+          {
+            src: '/images/products/cosmetic-gift-set-boxes-open.webp',
+            alt: 'Open cosmetic gift set box with marbled lining and four beauty products',
+          },
+          {
+            src: '/images/products/cosmetic-gift-set-boxes-detail.webp',
+            alt: 'Close-up of a burgundy gift box with satin ribbon bow and gold foil logo',
+          },
+        ],
+      },
+      {
+        name: 'Cosmetic Sample & Discovery Boxes',
+        note: 'Trial-size and sampler collections.',
+        image: '/images/products/cosmetic-sample-and-discovery-boxes.webp',
+        imageAlt: 'Teal discovery set box with gold foil lid and five labelled sample vials',
+        gallery: [
+          {
+            src: '/images/products/cosmetic-sample-and-discovery-boxes-drawer.webp',
+            alt: 'Drawer-style discovery box sliding open to show sample vials',
+          },
+          {
+            src: '/images/products/cosmetic-sample-and-discovery-boxes-detail.webp',
+            alt: 'Close-up of labelled sample vials seated in a fitted discovery box insert',
+          },
+        ],
+      },
+      {
+        name: 'Cosmetic Labels & Stickers',
+        note: 'Product labels, seals and branded stickers.',
+        image: '/images/products/cosmetic-labels-and-stickers.webp',
+        imageAlt: 'Roll of printed cosmetic labels with a labelled dropper bottle and round stickers',
+        gallery: [
+          {
+            src: '/images/products/cosmetic-labels-and-stickers-sheet.webp',
+            alt: 'Sheet of cosmetic labels in several shapes with round sticker seals',
+          },
+          {
+            src: '/images/products/cosmetic-labels-and-stickers-detail.webp',
+            alt: 'Close-up of a cosmetic label roll with gold foil details',
+          },
+        ],
+      },
+      {
+        name: 'Cosmetic Paper Bags',
+        note: 'Retail and gift bags.',
+        image: '/images/products/cosmetic-paper-bags.webp',
+        imageAlt: 'Green and ivory cosmetic paper bags with rope handles and gold foil logos',
+        gallery: [
+          {
+            src: '/images/products/cosmetic-paper-bags-range.webp',
+            alt: 'Three cosmetic paper bags in green, ivory and blush with tissue paper',
+          },
+          {
+            src: '/images/products/cosmetic-paper-bags-detail.webp',
+            alt: 'Close-up of a green paper bag with gold eyelets, rope handles and foil logo',
+          },
+        ],
+      },
     ],
   },
   {
@@ -71,15 +206,150 @@ export const SHOP_BY_INDUSTRY = [
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/luxury-makeup-8x7.webp',
     heroBg: '#f1ebe8',
     products: [
-      { name: 'Makeup Packaging Boxes', note: 'Main makeup packaging page.' },
-      { name: 'Lipstick & Lip Gloss Boxes', note: 'Small folding cartons and presentation boxes.' },
-      { name: 'Foundation & Concealer Boxes', note: 'Cartons for bottles, tubes and containers.' },
-      { name: 'Mascara & Eyeliner Boxes', note: 'Compact cartons.' },
-      { name: 'Eyeshadow Palette Boxes', note: 'Palette cartons and inserts.' },
-      { name: 'Blush & Highlighter Boxes', note: 'Compact product packaging.' },
-      { name: 'Makeup Kit & Gift Set Boxes', note: 'Multi-item kits.' },
-      { name: 'False Eyelash Packaging', note: 'Boxes, sleeves and backing cards.' },
-      { name: 'Makeup Bags, Labels & Stickers', note: 'Where these products are supplied.' },
+      {
+        name: 'Makeup Packaging Boxes',
+        note: 'Main makeup packaging page.',
+        image: '/images/products/makeup-packaging-boxes.webp',
+        imageAlt: 'Black, ivory and red makeup boxes with gold foil art deco pattern and a lipstick',
+        gallery: [
+          {
+            src: '/images/products/makeup-packaging-boxes-range.webp',
+            alt: 'Flat lay of black, red and ivory printed makeup boxes',
+          },
+          {
+            src: '/images/products/makeup-packaging-boxes-drawer.webp',
+            alt: 'Black makeup drawer box sliding open to show a compact and lipstick',
+          },
+        ],
+      },
+      {
+        name: 'Lipstick & Lip Gloss Boxes',
+        note: 'Small folding cartons and presentation boxes.',
+        image: '/images/products/lipstick-and-lip-gloss-boxes.webp',
+        imageAlt: 'Lipstick boxes in five shades from blush to deep red with embossed waves',
+        gallery: [
+          {
+            src: '/images/products/lipstick-and-lip-gloss-boxes-display.webp',
+            alt: 'Red counter display box filled with lip gloss cartons',
+          },
+          {
+            src: '/images/products/lipstick-and-lip-gloss-boxes-open.webp',
+            alt: 'Open coral lipstick box with marbled interior and a lipstick rising out',
+          },
+        ],
+      },
+      {
+        name: 'Foundation & Concealer Boxes',
+        note: 'Cartons for bottles, tubes and containers.',
+        image: '/images/products/foundation-and-concealer-boxes.webp',
+        imageAlt: 'Foundation box with a die-cut window beside a concealer box and foundation bottle',
+        gallery: [
+          {
+            src: '/images/products/foundation-and-concealer-boxes-shades.webp',
+            alt: 'Five foundation boxes fanned out from light to deep shades',
+          },
+          {
+            src: '/images/products/foundation-and-concealer-boxes-gift.webp',
+            alt: 'Dark brown lid-and-base foundation box with contour line pattern',
+          },
+        ],
+      },
+      {
+        name: 'Mascara & Eyeliner Boxes',
+        note: 'Compact cartons.',
+        image: '/images/products/mascara-and-eyeliner-boxes.webp',
+        imageAlt: 'Stack of slim mascara boxes in black, white, blue and lime',
+        gallery: [
+          {
+            src: '/images/products/mascara-and-eyeliner-boxes-tubes.webp',
+            alt: 'Round paper tube boxes for mascara in four colors',
+          },
+          {
+            src: '/images/products/mascara-and-eyeliner-boxes-cards.webp',
+            alt: 'Eyeliner packs on printed hanging cards',
+          },
+        ],
+      },
+      {
+        name: 'Eyeshadow Palette Boxes',
+        note: 'Palette cartons and inserts.',
+        image: '/images/products/eyeshadow-palette-boxes.webp',
+        imageAlt: 'Open eyeshadow palette box with twelve shades and a mirror',
+        gallery: [
+          {
+            src: '/images/products/eyeshadow-palette-boxes-sleeve.webp',
+            alt: 'Eyeshadow palette carton with a geometric pattern beside a small open palette',
+          },
+          {
+            src: '/images/products/eyeshadow-palette-boxes-stack.webp',
+            alt: 'Stack of printed eyeshadow palette boxes in five designs',
+          },
+        ],
+      },
+      {
+        name: 'Blush & Highlighter Boxes',
+        note: 'Compact product packaging.',
+        image: '/images/products/blush-and-highlighter-boxes.webp',
+        imageAlt: 'White floral blush box with a round window beside an open highlighter compact',
+        gallery: [
+          {
+            src: '/images/products/blush-and-highlighter-boxes-round.webp',
+            alt: 'Round and hexagonal floral blush boxes stacked with an open compact',
+          },
+          {
+            src: '/images/products/blush-and-highlighter-boxes-range.webp',
+            alt: 'Six floral blush boxes arranged around a blush compact',
+          },
+        ],
+      },
+      {
+        name: 'Makeup Kit & Gift Set Boxes',
+        note: 'Multi-item kits.',
+        image: '/images/products/makeup-kit-and-gift-set-boxes.webp',
+        imageAlt: 'Navy three-drawer makeup kit box with gold foil stars',
+        gallery: [
+          {
+            src: '/images/products/makeup-kit-and-gift-set-boxes-open.webp',
+            alt: 'Burgundy makeup gift box with double-opening lid and fitted products',
+          },
+          {
+            src: '/images/products/makeup-kit-and-gift-set-boxes-case.webp',
+            alt: 'Ivory makeup case box with a green handle and metal clasp',
+          },
+        ],
+      },
+      {
+        name: 'False Eyelash Packaging',
+        note: 'Boxes, sleeves and backing cards.',
+        image: '/images/products/false-eyelash-packaging.webp',
+        imageAlt: 'Open black eyelash box with rose foil sunburst lid and a pair of lashes',
+        gallery: [
+          {
+            src: '/images/products/false-eyelash-packaging-range.webp',
+            alt: 'Eyelash boxes in pink, lilac, black and white, open and closed',
+          },
+          {
+            src: '/images/products/false-eyelash-packaging-card.webp',
+            alt: 'Hexagonal eyelash box beside a display card with three lash styles',
+          },
+        ],
+      },
+      {
+        name: 'Makeup Bags, Labels & Stickers',
+        note: 'Where these products are supplied.',
+        image: '/images/products/makeup-bags-labels-and-stickers.webp',
+        imageAlt: 'Cream zip makeup bag with printed logo, hang tag, lipstick and compact',
+        gallery: [
+          {
+            src: '/images/products/makeup-bags-labels-and-stickers-stickers.webp',
+            alt: 'Sheet of printed makeup labels and round stickers',
+          },
+          {
+            src: '/images/products/makeup-bags-labels-and-stickers-bag.webp',
+            alt: 'Yellow polka dot paper bag with a zip makeup pouch and labelled jar',
+          },
+        ],
+      },
     ],
   },
   {
@@ -91,14 +361,134 @@ export const SHOP_BY_INDUSTRY = [
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/haircare-packaging-8x7.webp',
     heroBg: '#e9f3f7',
     products: [
-      { name: 'Hair Care Packaging Boxes', note: 'Main category.' },
-      { name: 'Shampoo & Conditioner Packaging', note: 'Cartons and coordinated sets.' },
-      { name: 'Hair Oil & Hair Serum Boxes', note: 'Small bottle cartons.' },
-      { name: 'Hair Mask & Treatment Boxes', note: 'Jars, tubes and kits.' },
-      { name: 'Hair Color Kit Boxes', note: 'Multi-component product kits.' },
-      { name: 'Hair Extension Packaging', note: 'Presentation boxes, sleeves and bags.' },
-      { name: 'Hair Care Gift Sets', note: 'Multi-product sets.' },
-      { name: 'Hair Care Labels', note: 'Product labels and seals.' },
+      {
+        name: 'Hair Care Packaging Boxes',
+        note: 'Main category.',
+        image: '/images/products/hair-care-packaging-boxes.webp',
+        imageAlt: 'Teal, terracotta and amber hair care boxes with a pump bottle',
+        gallery: [
+          {
+            src: '/images/products/hair-care-packaging-boxes-range.webp',
+            alt: 'Flat lay of hair care boxes with a wooden comb and hair swatch',
+          },
+          {
+            src: '/images/products/hair-care-packaging-boxes-open.webp',
+            alt: 'Open terracotta hair care set box with three products in an insert',
+          },
+        ],
+      },
+      {
+        name: 'Shampoo & Conditioner Packaging',
+        note: 'Cartons and coordinated sets.',
+        image: '/images/products/shampoo-and-conditioner-packaging.webp',
+        imageAlt: 'Blue window box holding shampoo and conditioner bottles',
+        gallery: [
+          {
+            src: '/images/products/shampoo-and-conditioner-packaging-hexagon.webp',
+            alt: 'Three hexagonal shampoo and conditioner boxes on blue stands',
+          },
+          {
+            src: '/images/products/shampoo-and-conditioner-packaging-carrier.webp',
+            alt: 'Hair care carrier box with a handle holding three bottles',
+          },
+        ],
+      },
+      {
+        name: 'Hair Oil & Hair Serum Boxes',
+        note: 'Small bottle cartons.',
+        image: '/images/products/hair-oil-and-hair-serum-boxes.webp',
+        imageAlt: 'Green hair serum box with gold botanical foil, a hexagonal box and a dropper bottle',
+        gallery: [
+          {
+            src: '/images/products/hair-oil-and-hair-serum-boxes-tubes.webp',
+            alt: 'Brown paper tube boxes with gold lines, one open with a hair oil bottle',
+          },
+          {
+            src: '/images/products/hair-oil-and-hair-serum-boxes-open.webp',
+            alt: 'Open cream hair oil box with a dropper bottle and patterned interior',
+          },
+        ],
+      },
+      {
+        name: 'Hair Mask & Treatment Boxes',
+        note: 'Jars, tubes and kits.',
+        image: '/images/products/hair-mask-and-treatment-boxes.webp',
+        imageAlt: 'Round purple and peach hair mask boxes beside an open cream jar',
+        gallery: [
+          {
+            src: '/images/products/hair-mask-and-treatment-boxes-sachets.webp',
+            alt: 'Counter display box filled with hair mask sachets',
+          },
+          {
+            src: '/images/products/hair-mask-and-treatment-boxes-range.webp',
+            alt: 'Three hair treatment boxes around a bowl of hair mask',
+          },
+        ],
+      },
+      {
+        name: 'Hair Color Kit Boxes',
+        note: 'Multi-component product kits.',
+        image: '/images/products/hair-color-kit-boxes.webp',
+        imageAlt: 'Copper and ruby hair color boxes with a color tube and mixing bowl',
+        gallery: [
+          {
+            src: '/images/products/hair-color-kit-boxes-open.webp',
+            alt: 'Open hair color kit box with tubes, mixing bowl and brush',
+          },
+          {
+            src: '/images/products/hair-color-kit-boxes-shades.webp',
+            alt: 'Wall of hair color boxes in twelve packs showing six shades',
+          },
+        ],
+      },
+      {
+        name: 'Hair Extension Packaging',
+        note: 'Presentation boxes, sleeves and bags.',
+        image: '/images/products/hair-extension-packaging.webp',
+        imageAlt: 'Black hair extension box with a window showing blonde hair beside an ivory box',
+        gallery: [
+          {
+            src: '/images/products/hair-extension-packaging-cards.webp',
+            alt: 'Hair extensions hanging from printed header cards',
+          },
+          {
+            src: '/images/products/hair-extension-packaging-open.webp',
+            alt: 'Open blush hair extension box with brown hair laid inside',
+          },
+        ],
+      },
+      {
+        name: 'Hair Care Gift Sets',
+        note: 'Multi-product sets.',
+        image: '/images/products/hair-care-gift-sets.webp',
+        imageAlt: 'Round botanical hair care gift box with a ribbon bow and pump bottle',
+        gallery: [
+          {
+            src: '/images/products/hair-care-gift-sets-cabinet.webp',
+            alt: 'Cabinet-style hair care gift box with double doors and two shelves',
+          },
+          {
+            src: '/images/products/hair-care-gift-sets-range.webp',
+            alt: 'Four hair care gift boxes with ribbons and printed bands',
+          },
+        ],
+      },
+      {
+        name: 'Hair Care Labels',
+        note: 'Product labels and seals.',
+        image: '/images/products/hair-care-labels.webp',
+        imageAlt: 'Four hair care bottles with printed teal, yellow, navy and pink labels',
+        gallery: [
+          {
+            src: '/images/products/hair-care-labels-strips.webp',
+            alt: 'Strips of printed hair care labels in five colors',
+          },
+          {
+            src: '/images/products/hair-care-labels-rolls.webp',
+            alt: 'Rolls of printed hair care labels with a labelled bottle and jar',
+          },
+        ],
+      },
     ],
   },
   {
@@ -111,14 +501,134 @@ export const SHOP_BY_INDUSTRY = [
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/fragrance-perfume-packaging-8x7.webp',
     heroBg: '#efeaf6',
     products: [
-      { name: 'Perfume Packaging Boxes', note: 'Main fragrance page.' },
-      { name: 'Luxury Perfume & Cologne Boxes', note: 'Premium rigid and folding cartons.' },
-      { name: 'Perfume Gift Set Boxes', note: 'Multi-product presentation sets.' },
-      { name: 'Fragrance Discovery & Sample Set Boxes', note: 'Miniatures and sampler collections.' },
-      { name: 'Essential Oil Packaging Boxes', note: 'Small bottle cartons.' },
-      { name: 'Essential Oil Gift & Sample Kit Boxes', note: 'Multi-bottle sets and discovery kits.' },
-      { name: 'Diffuser Packaging Boxes', note: 'Protective cartons and inserts.' },
-      { name: 'Fragrance Labels & Paper Bags', note: 'Supporting branded products.' },
+      {
+        name: 'Perfume Packaging Boxes',
+        note: 'Main fragrance page.',
+        image: '/images/products/perfume-packaging-boxes.webp',
+        imageAlt: 'White fluted perfume box beside an amber perfume bottle on a deep green background',
+        gallery: [
+          {
+            src: '/images/products/perfume-packaging-boxes-open.webp',
+            alt: 'Open perfume box showing the bottle inside',
+          },
+          {
+            src: '/images/products/perfume-packaging-boxes-range.webp',
+            alt: 'Perfume boxes in different shapes and colors',
+          },
+        ],
+      },
+      {
+        name: 'Luxury Perfume & Cologne Boxes',
+        note: 'Premium rigid and folding cartons.',
+        image: '/images/products/luxury-perfume-and-cologne-boxes.webp',
+        imageAlt: 'Navy rigid cologne box with copper foil logo beside an open box and cologne bottle',
+        gallery: [
+          {
+            src: '/images/products/luxury-perfume-and-cologne-boxes-cabinet.webp',
+            alt: 'Door-opening rigid cologne box with the bottle standing inside',
+          },
+          {
+            src: '/images/products/luxury-perfume-and-cologne-boxes-tubes.webp',
+            alt: 'White fluted round cologne boxes with gold lids',
+          },
+        ],
+      },
+      {
+        name: 'Perfume Gift Set Boxes',
+        note: 'Multi-product presentation sets.',
+        image: '/images/products/perfume-gift-set-boxes.webp',
+        imageAlt: 'Open perfume gift set box with a perfume bottle and matching body care products',
+        gallery: [
+          {
+            src: '/images/products/perfume-gift-set-boxes-ribbon.webp',
+            alt: 'Perfume gift box tied with a ribbon bow',
+          },
+          {
+            src: '/images/products/perfume-gift-set-boxes-drawer.webp',
+            alt: 'Purple two-drawer perfume gift box with floral foil artwork',
+          },
+        ],
+      },
+      {
+        name: 'Fragrance Discovery & Sample Set Boxes',
+        note: 'Miniatures and sampler collections.',
+        image: '/images/products/fragrance-discovery-and-sample-set-boxes.webp',
+        imageAlt: 'Open fragrance discovery set box with a row of sample vials',
+        gallery: [
+          {
+            src: '/images/products/fragrance-discovery-and-sample-set-boxes-sleeves.webp',
+            alt: 'Slide-out sleeve boxes holding fragrance sample vials',
+          },
+          {
+            src: '/images/products/fragrance-discovery-and-sample-set-boxes-wallet.webp',
+            alt: 'Fold-out fragrance sample card holding six colored vials',
+          },
+        ],
+      },
+      {
+        name: 'Essential Oil Packaging Boxes',
+        note: 'Small bottle cartons.',
+        image: '/images/products/essential-oil-packaging-boxes.webp',
+        imageAlt: 'Lavender, eucalyptus and orange essential oil boxes with amber bottles',
+        gallery: [
+          {
+            src: '/images/products/essential-oil-packaging-boxes-display.webp',
+            alt: 'Green counter display box filled with essential oil cartons',
+          },
+          {
+            src: '/images/products/essential-oil-packaging-boxes-open.webp',
+            alt: 'Open green essential oil carton with an amber bottle rising out',
+          },
+        ],
+      },
+      {
+        name: 'Essential Oil Gift & Sample Kit Boxes',
+        note: 'Multi-bottle sets and discovery kits.',
+        image: '/images/products/essential-oil-gift-and-sample-kit-boxes.webp',
+        imageAlt: 'Open green essential oil kit box holding eight amber bottles with colored caps',
+        gallery: [
+          {
+            src: '/images/products/essential-oil-gift-and-sample-kit-boxes-case.webp',
+            alt: 'Yellow essential oil carry case box with an orange slice pattern',
+          },
+          {
+            src: '/images/products/essential-oil-gift-and-sample-kit-boxes-tray.webp',
+            alt: 'Essential oil sample kit with six bottles beside its printed lid',
+          },
+        ],
+      },
+      {
+        name: 'Diffuser Packaging Boxes',
+        note: 'Protective cartons and inserts.',
+        image: '/images/products/diffuser-packaging-boxes.webp',
+        imageAlt: 'White diffuser box with a window beside a reed diffuser on a navy background',
+        gallery: [
+          {
+            src: '/images/products/diffuser-packaging-boxes-open.webp',
+            alt: 'Open olive green diffuser carton with a white reed diffuser',
+          },
+          {
+            src: '/images/products/diffuser-packaging-boxes-round.webp',
+            alt: 'Round and hexagonal diffuser boxes with a reed diffuser on top',
+          },
+        ],
+      },
+      {
+        name: 'Fragrance Labels & Paper Bags',
+        note: 'Supporting branded products.',
+        image: '/images/products/fragrance-labels-and-paper-bags.webp',
+        imageAlt: 'Burgundy perfume paper bag with gold foil logo beside a labelled perfume bottle',
+        gallery: [
+          {
+            src: '/images/products/fragrance-labels-and-paper-bags-sheet.webp',
+            alt: 'Sheet of printed fragrance labels and round stickers',
+          },
+          {
+            src: '/images/products/fragrance-labels-and-paper-bags-range.webp',
+            alt: 'Three perfume paper bags with a roll of printed labels',
+          },
+        ],
+      },
     ],
   },
   {
@@ -131,17 +641,182 @@ export const SHOP_BY_INDUSTRY = [
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/food-restaurant-packaging-8x7.webp',
     heroBg: '#f1efe6',
     products: [
-      { name: 'Pizza Boxes', note: 'Standard and custom printed pizza cartons.' },
-      { name: 'Burger Boxes', note: 'Clamshell-style burger cartons.' },
-      { name: 'French Fries & Side Boxes', note: 'Fries, wedges and side portions.' },
-      { name: 'Fried Chicken & Meal Boxes', note: 'Meal boxes and food trays.' },
-      { name: 'Sandwich & Wrap Boxes', note: 'Sandwich, sub and wrap cartons.' },
-      { name: 'Takeaway Food Boxes', note: 'General takeaway cartons.' },
-      { name: 'Noodle & Chinese Takeout Boxes', note: 'Folded food pails/cartons where supported.' },
-      { name: 'Food Trays & Snack Trays', note: 'Serving and takeaway trays.' },
-      { name: 'Food Paper Bags', note: 'Takeaway and carry bags.' },
-      { name: 'Food Wrapping Paper', note: 'Printed food wraps, subject to food-contact suitability.' },
-      { name: 'Cup Sleeves', note: 'Printed sleeves for hot beverage cups, if supplied.' },
+      {
+        name: 'Pizza Boxes',
+        note: 'Standard and custom printed pizza cartons.',
+        image: '/images/products/pizza-boxes.webp',
+        imageAlt: 'Open red pizza box with a printed lid and a pepperoni pizza inside',
+        gallery: [
+          {
+            src: '/images/products/pizza-boxes-stack.webp',
+            alt: 'Stack of printed white and kraft pizza boxes',
+          },
+          {
+            src: '/images/products/pizza-boxes-kraft.webp',
+            alt: 'Kraft pizza box and lid seen from above with a pizza',
+          },
+        ],
+      },
+      {
+        name: 'Burger Boxes',
+        note: 'Clamshell-style burger cartons.',
+        image: '/images/products/burger-boxes.webp',
+        imageAlt: 'Open red burger clamshell box with a cheeseburger inside',
+        gallery: [
+          {
+            src: '/images/products/burger-boxes-kraft.webp',
+            alt: 'Closed kraft burger clamshell box beside a cheeseburger',
+          },
+          {
+            src: '/images/products/burger-boxes-range.webp',
+            alt: 'Striped burger boxes with a fries carton and a burger',
+          },
+        ],
+      },
+      {
+        name: 'French Fries & Side Boxes',
+        note: 'Fries, wedges and side portions.',
+        image: '/images/products/french-fries-and-side-boxes.webp',
+        imageAlt: 'Two striped fries cartons filled with french fries',
+        gallery: [
+          {
+            src: '/images/products/french-fries-and-side-boxes-tray.webp',
+            alt: 'Gingham fries tray with two dip cups seen from above',
+          },
+          {
+            src: '/images/products/french-fries-and-side-boxes-tubs.webp',
+            alt: 'Printed paper tubs filled with fries and onion rings',
+          },
+        ],
+      },
+      {
+        name: 'Fried Chicken & Meal Boxes',
+        note: 'Meal boxes and food trays.',
+        image: '/images/products/fried-chicken-and-meal-boxes.webp',
+        imageAlt: 'Red and white striped fried chicken bucket filled with drumsticks',
+        gallery: [
+          {
+            src: '/images/products/fried-chicken-and-meal-boxes-carry.webp',
+            alt: 'Yellow family meal box with a carry handle and fried chicken',
+          },
+          {
+            src: '/images/products/fried-chicken-and-meal-boxes-meal.webp',
+            alt: 'Three-compartment meal box with chicken, fries and coleslaw',
+          },
+        ],
+      },
+      {
+        name: 'Sandwich & Wrap Boxes',
+        note: 'Sandwich, sub and wrap cartons.',
+        image: '/images/products/sandwich-and-wrap-boxes.webp',
+        imageAlt: 'Triangular sandwich boxes with windows showing filled sandwiches',
+        gallery: [
+          {
+            src: '/images/products/sandwich-and-wrap-boxes-sub.webp',
+            alt: 'Green sub sandwich box with printed liner paper',
+          },
+          {
+            src: '/images/products/sandwich-and-wrap-boxes-wraps.webp',
+            alt: 'Two sub sandwiches wrapped in printed paper with branded bands',
+          },
+        ],
+      },
+      {
+        name: 'Takeaway Food Boxes',
+        note: 'General takeaway cartons.',
+        image: '/images/products/takeaway-food-boxes.webp',
+        imageAlt: 'Open white takeaway box with a printed lid and fresh salad',
+        gallery: [
+          {
+            src: '/images/products/takeaway-food-boxes-stack.webp',
+            alt: 'Stack of kraft and green takeaway boxes with printed logos',
+          },
+          {
+            src: '/images/products/takeaway-food-boxes-compartments.webp',
+            alt: 'Takeaway box with compartments for salad, rice and chicken',
+          },
+        ],
+      },
+      {
+        name: 'Noodle & Chinese Takeout Boxes',
+        note: 'Folded food pails/cartons where supported.',
+        image: '/images/products/noodle-and-chinese-takeout-boxes.webp',
+        imageAlt: 'White takeout pail beside an open black noodle box with chopsticks',
+        gallery: [
+          {
+            src: '/images/products/noodle-and-chinese-takeout-boxes-range.webp',
+            alt: 'Red, yellow and white patterned noodle boxes',
+          },
+          {
+            src: '/images/products/noodle-and-chinese-takeout-boxes-bowl.webp',
+            alt: 'Noodle bowl with prawns and egg seen from above beside a printed box',
+          },
+        ],
+      },
+      {
+        name: 'Food Trays & Snack Trays',
+        note: 'Serving and takeaway trays.',
+        image: '/images/products/food-trays-and-snack-trays.webp',
+        imageAlt: 'Gingham nacho tray and yellow hot dog tray filled with food',
+        gallery: [
+          {
+            src: '/images/products/food-trays-and-snack-trays-stack.webp',
+            alt: 'Stack of printed food trays beside a tray of popcorn',
+          },
+          {
+            src: '/images/products/food-trays-and-snack-trays-hot-dogs.webp',
+            alt: 'Kraft hot dog trays with blue gingham liners seen from above',
+          },
+        ],
+      },
+      {
+        name: 'Food Paper Bags',
+        note: 'Takeaway and carry bags.',
+        image: '/images/products/food-paper-bags.webp',
+        imageAlt: 'Kraft food paper bag with baguettes beside a small white snack bag',
+        gallery: [
+          {
+            src: '/images/products/food-paper-bags-carry.webp',
+            alt: 'Cream takeaway paper bag with handles beside a coffee cup',
+          },
+          {
+            src: '/images/products/food-paper-bags-flat-lay.webp',
+            alt: 'Teal and kraft food paper bags seen from above with bread',
+          },
+        ],
+      },
+      {
+        name: 'Food Wrapping Paper',
+        note: 'Printed food wraps, subject to food-contact suitability.',
+        image: '/images/products/food-wrapping-paper.webp',
+        imageAlt: 'Burger on printed food wrapping paper beside a paper roll',
+        gallery: [
+          {
+            src: '/images/products/food-wrapping-paper-wrapped.webp',
+            alt: 'Two burgers wrapped in gingham and kraft printed paper with stickers',
+          },
+          {
+            src: '/images/products/food-wrapping-paper-sheets.webp',
+            alt: 'Sheets of printed food wrapping paper with a sub sandwich',
+          },
+        ],
+      },
+      {
+        name: 'Cup Sleeves',
+        note: 'Printed sleeves for hot beverage cups, if supplied.',
+        image: '/images/products/cup-sleeves.webp',
+        imageAlt: 'Two coffee cups with printed orange and kraft cup sleeves',
+        gallery: [
+          {
+            src: '/images/products/cup-sleeves-stack.webp',
+            alt: 'Coffee cup beside a stack of printed cup sleeves',
+          },
+          {
+            src: '/images/products/cup-sleeves-range.webp',
+            alt: 'Three coffee cups with teal, orange and yellow printed sleeves',
+          },
+        ],
+      },
     ],
   },
   {
@@ -154,17 +829,149 @@ export const SHOP_BY_INDUSTRY = [
     heroImage: '/images/industries/box-studio-industry-heroes-8x7/bakery-desserts-8x7.webp',
     heroBg: '#f5efe6',
     products: [
-      { name: 'Cake Boxes', note: 'Whole cake and celebration cake cartons.' },
-      { name: 'Cupcake Boxes', note: 'Single and multi-cupcake boxes with inserts.' },
-      { name: 'Pastry & Dessert Boxes', note: 'Pastries, slices and plated desserts for takeaway.' },
-      { name: 'Donut Boxes', note: 'Single and multi-donut cartons.' },
-      { name: 'Cookie & Biscuit Boxes', note: 'Retail and gift cartons.' },
-      { name: 'Macaron Boxes', note: 'Multi-piece boxes with inserts.' },
-      { name: 'Bakery Gift Boxes', note: 'Premium bakery presentation.' },
-      { name: 'Bakery Paper Bags', note: 'Bread, pastry and bakery carry bags.' },
+      {
+        name: 'Cake Boxes',
+        note: 'Whole cake and celebration cake cartons.',
+        image: '/images/products/cake-boxes.webp',
+        imageAlt: 'Pink striped cake box with a window showing a celebration cake',
+        gallery: [
+          {
+            src: '/images/products/cake-boxes-carry.webp',
+            alt: 'Pink polka dot cake carry box with a handle beside a cake slice',
+          },
+          {
+            src: '/images/products/cake-boxes-open.webp',
+            alt: 'Open cake box and striped lid seen from above with a pink drip cake',
+          },
+        ],
+      },
+      {
+        name: 'Cupcake Boxes',
+        note: 'Single and multi-cupcake boxes with inserts.',
+        image: '/images/products/cupcake-boxes.webp',
+        imageAlt: 'Open mint cupcake box holding six frosted cupcakes',
+        gallery: [
+          {
+            src: '/images/products/cupcake-boxes-single.webp',
+            alt: 'Three single cupcake boxes with windows',
+          },
+          {
+            src: '/images/products/cupcake-boxes-dozen.webp',
+            alt: 'Yellow cupcake box holding twelve cupcakes seen from above',
+          },
+        ],
+      },
+      {
+        name: 'Pastry & Dessert Boxes',
+        note: 'Pastries, slices and plated desserts for takeaway.',
+        image: '/images/products/pastry-and-dessert-boxes.webp',
+        imageAlt: 'Open navy pastry box with fruit tarts, an eclair and a croissant',
+        gallery: [
+          {
+            src: '/images/products/pastry-and-dessert-boxes-carry.webp',
+            alt: 'White pastry carry box with a handle beside a cake slice and tart',
+          },
+          {
+            src: '/images/products/pastry-and-dessert-boxes-range.webp',
+            alt: 'Three small pastry boxes and lids seen from above',
+          },
+        ],
+      },
+      {
+        name: 'Donut Boxes',
+        note: 'Single and multi-donut cartons.',
+        image: '/images/products/donut-boxes.webp',
+        imageAlt: 'Open pink donut box holding nine glazed donuts',
+        gallery: [
+          {
+            src: '/images/products/donut-boxes-window.webp',
+            alt: 'Yellow donut box with a window beside a stack of donuts',
+          },
+          {
+            src: '/images/products/donut-boxes-single.webp',
+            alt: 'Four single donut boxes seen from above',
+          },
+        ],
+      },
+      {
+        name: 'Cookie & Biscuit Boxes',
+        note: 'Retail and gift cartons.',
+        image: '/images/products/cookie-and-biscuit-boxes.webp',
+        imageAlt: 'Blue cookie box with a window beside a stack of chocolate chip cookies',
+        gallery: [
+          {
+            src: '/images/products/cookie-and-biscuit-boxes-round.webp',
+            alt: 'Round gingham and dotted biscuit boxes with cookies',
+          },
+          {
+            src: '/images/products/cookie-and-biscuit-boxes-assorted.webp',
+            alt: 'Assorted biscuit box with three compartments seen from above',
+          },
+        ],
+      },
+      {
+        name: 'Macaron Boxes',
+        note: 'Multi-piece boxes with inserts.',
+        image: '/images/products/macaron-boxes.webp',
+        imageAlt: 'Long pink macaron box holding a row of colorful macarons',
+        gallery: [
+          {
+            src: '/images/products/macaron-boxes-drawer.webp',
+            alt: 'Black two-drawer macaron box with gold foil logo',
+          },
+          {
+            src: '/images/products/macaron-boxes-round.webp',
+            alt: 'Round green macaron box and lid seen from above',
+          },
+        ],
+      },
+      {
+        name: 'Bakery Gift Boxes',
+        note: 'Premium bakery presentation.',
+        image: '/images/products/bakery-gift-boxes.webp',
+        imageAlt: 'Open burgundy bakery gift box with cupcakes, cookies, macarons and jam',
+        gallery: [
+          {
+            src: '/images/products/bakery-gift-boxes-ribbon.webp',
+            alt: 'Green and cream bakery gift box tied with a ribbon beside cookies',
+          },
+          {
+            src: '/images/products/bakery-gift-boxes-assorted.webp',
+            alt: 'Nine-compartment bakery gift box with assorted treats',
+          },
+        ],
+      },
+      {
+        name: 'Bakery Paper Bags',
+        note: 'Bread, pastry and bakery carry bags.',
+        image: '/images/products/bakery-paper-bags.webp',
+        imageAlt: 'Kraft bakery bag with baguettes beside a loaf and croissant',
+        gallery: [
+          {
+            src: '/images/products/bakery-paper-bags-carry.webp',
+            alt: 'Red gingham and blue bakery paper bags with handles',
+          },
+          {
+            src: '/images/products/bakery-paper-bags-flat.webp',
+            alt: 'Flat bread and croissant bags seen from above',
+          },
+        ],
+      },
       {
         name: 'Bakery Tissue & Greaseproof-Style Paper',
         note: 'Only list food-contact grades when verified.',
+        image: '/images/products/bakery-tissue-and-greaseproof-style-paper.webp',
+        imageAlt: 'Bakery tray lined with printed bakery paper and croissants beside a paper roll',
+        gallery: [
+          {
+            src: '/images/products/bakery-tissue-and-greaseproof-style-paper-rolls.webp',
+            alt: 'Three rolls of printed bakery paper with a stack of sheets',
+          },
+          {
+            src: '/images/products/bakery-tissue-and-greaseproof-style-paper-sheets.webp',
+            alt: 'Printed bakery paper sheets with donuts and a croissant',
+          },
+        ],
       },
     ],
   },
@@ -645,10 +1452,12 @@ export function buildShopCatalogSeed() {
             src: resolveProductImage({
               name: item.name,
               slug,
+              preferred: item.image,
               fallback: industry.image,
             }),
-            alt: `${item.name} — custom ${industry.name} packaging from Box Studio`,
+            alt: item.imageAlt || `${item.name} — custom ${industry.name} packaging from Box Studio`,
           },
+          ...(item.gallery || []),
         ],
         ogImage: productOgImagePath(slug),
         sections: [],

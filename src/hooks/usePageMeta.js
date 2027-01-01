@@ -9,6 +9,17 @@ import {
   toIsoDateTime,
 } from '../lib/seo';
 
+/**
+ * Next/React own the tags rendered from generateMetadata. Deleting one of those by hand
+ * makes React crash on the next navigation ("reading 'removeChild'" of null), so this
+ * hook marks the tags it creates and only ever deletes those.
+ */
+const OWNED_ATTR = 'data-page-meta';
+
+function removeOwnedTags() {
+  document.head.querySelectorAll(`[${OWNED_ATTR}]`).forEach((node) => node.remove());
+}
+
 function ensureMeta(attribute, key, value) {
   if (!value) return;
   const selector = `meta[${attribute}="${key}"]`;
@@ -16,19 +27,17 @@ function ensureMeta(attribute, key, value) {
   if (!node) {
     node = document.createElement('meta');
     node.setAttribute(attribute, key);
+    node.setAttribute(OWNED_ATTR, '');
     document.head.appendChild(node);
   }
   node.setAttribute('content', value);
 }
 
-function removeMeta(attribute, key) {
-  document.head.querySelectorAll(`meta[${attribute}="${key}"]`).forEach((node) => node.remove());
-}
-
-function keepSingleRobots(content) {
-  const nodes = [...document.head.querySelectorAll('meta[name="robots"]')];
-  nodes.slice(1).forEach((node) => node.remove());
+function syncRobots(content) {
   ensureMeta('name', 'robots', content);
+  document.head.querySelectorAll('meta[name="robots"]').forEach((node) => {
+    node.setAttribute('content', content);
+  });
 }
 
 /**
@@ -52,10 +61,9 @@ export function usePageMeta({
   const serialized = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
+    removeOwnedTags();
     document.title = title;
     ensureMeta('name', 'description', description);
-    removeMeta('name', 'keywords');
-    removeMeta('name', 'googlebot');
 
     ensureMeta('property', 'og:title', title);
     ensureMeta('property', 'og:description', description);
@@ -64,9 +72,7 @@ export function usePageMeta({
     ensureMeta('property', 'og:locale', 'en_US');
 
     const skipOgUrl = omitOgUrl || noIndex;
-    if (skipOgUrl) {
-      removeMeta('property', 'og:url');
-    } else if (path) {
+    if (!skipOgUrl && path) {
       ensureMeta('property', 'og:url', absoluteSeoUrl(path));
     }
 
@@ -90,11 +96,6 @@ export function usePageMeta({
         ensureMeta('name', 'author', articleAuthor);
         ensureMeta('property', 'article:author', articleAuthor);
       }
-    } else {
-      removeMeta('property', 'article:published_time');
-      removeMeta('property', 'article:modified_time');
-      removeMeta('property', 'article:author');
-      removeMeta('name', 'author');
     }
 
     const host = window.location.hostname;
@@ -103,17 +104,15 @@ export function usePageMeta({
       : indexingAllowed(host)
         ? INDEXABLE_ROBOTS
         : NOINDEX_NOFOLLOW_ROBOTS;
-    keepSingleRobots(robots);
+    syncRobots(robots);
 
-    const existingCanonical = document.head.querySelector('link[rel="canonical"]');
     const skipCanonical = omitCanonical || noIndex;
-    if (skipCanonical) {
-      if (existingCanonical) existingCanonical.remove();
-    } else if (path) {
-      let canonical = existingCanonical;
+    if (!skipCanonical && path) {
+      let canonical = document.head.querySelector('link[rel="canonical"]');
       if (!canonical) {
         canonical = document.createElement('link');
         canonical.setAttribute('rel', 'canonical');
+        canonical.setAttribute(OWNED_ATTR, '');
         document.head.appendChild(canonical);
       }
       canonical.setAttribute('href', absoluteSeoUrl(path));
